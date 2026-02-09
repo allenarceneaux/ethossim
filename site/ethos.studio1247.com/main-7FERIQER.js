@@ -22442,6 +22442,9 @@ var Wt = class n {
     }
   }
   setAnalogPosition(t, e) {
+    try {
+      (window.__ethosSimAnalog ||= [])[t] = e;
+    } catch {}
     this.Module()?.ccall(
       "setAnalogPosition",
       "void",
@@ -22559,6 +22562,9 @@ var Wt = class n {
             this.modelJson.set(void 0),
             (a.setModelJson = (h) => {
               this.modelJson.set(h);
+              try {
+                window.__ethosSimModelJson = h;
+              } catch {}
             }),
             (a.setExtPotsEnable = (h) => {
               this.extPotsEnable.set(h);
@@ -98017,6 +98023,7 @@ var $9 = {
     controls: { component: tS },
     telemetry: { component: lS },
     code: { component: QM },
+  modelViewer: { component: bS },
     modelEditor: { component: cS },
     modelJsonEditor: { component: mS },
   },
@@ -98071,6 +98078,16 @@ var $9 = {
           component: "controls",
           title: "Controls",
           position: { referencePanel: r, direction: "right" },
+        });
+      }
+      if (!e.getPanel("modelViewer")) {
+        let r = e.getPanel("display");
+        e.addPanel({
+          id: "modelViewer",
+          component: "modelViewer",
+          title: "Model Viewer",
+          params: { url: "/model-viewer.html" },
+          position: r ? { referencePanel: r, direction: "right" } : void 0,
         });
       }
       e.onDidLayoutChange(() => {
@@ -98159,6 +98176,75 @@ var $9 = {
                   )
                 : this.simulationService.stopFirmware());
           }));
+      this.installPanelsMenuItem();
+      this.installMoreMenuItem();
+    }
+    installPanelsMenuItem() {
+      let t = () => {
+        let e = document.querySelector('button[aria-label="Panels"]');
+        if (!e || e.dataset.modelViewerHook) return;
+        e.dataset.modelViewerHook = "1";
+        e.addEventListener("click", () => {
+          setTimeout(() => {
+            let i = document.querySelector(
+              ".mat-mdc-menu-panel .mat-mdc-menu-content",
+            );
+            if (!i || i.querySelector("[data-model-viewer-item=panels]"))
+              return;
+            let o = document.createElement("button");
+            o.className = "mat-mdc-menu-item mdc-list-item";
+            o.setAttribute("type", "button");
+            o.setAttribute("data-model-viewer-item", "panels");
+            o.innerHTML =
+              '<span class="mdc-list-item__ripple"></span>' +
+              '<span class="mat-mdc-menu-item-text">' +
+              '<span class="material-icons" style="margin-right:8px">3d_rotation</span>' +
+              '<span> Model Viewer </span>' +
+              "</span>";
+            o.addEventListener("click", () => {
+              this.openPanel("modelViewer", "Model Viewer", {
+                url: "/model-viewer.html",
+              });
+            });
+            i.appendChild(o);
+          }, 0);
+        });
+      };
+      t();
+      setTimeout(t, 1000);
+    }
+    installMoreMenuItem() {
+      let t = () => {
+        let e = document.querySelector('button[aria-label="More"]');
+        if (!e || e.dataset.modelViewerMoreHook) return;
+        e.dataset.modelViewerMoreHook = "1";
+        e.addEventListener("click", () => {
+          setTimeout(() => {
+            let i = document.querySelector(
+              ".mat-mdc-menu-panel .mat-mdc-menu-content",
+            );
+            if (!i || i.querySelector("[data-model-viewer-item=more]")) return;
+            let o = document.createElement("button");
+            o.className = "mat-mdc-menu-item mdc-list-item";
+            o.setAttribute("type", "button");
+            o.setAttribute("data-model-viewer-item", "more");
+            o.innerHTML =
+              '<span class="mdc-list-item__ripple"></span>' +
+              '<span class="mat-mdc-menu-item-text">' +
+              '<span class="material-icons" style="margin-right:8px">3d_rotation</span>' +
+              '<span> Model Viewer </span>' +
+              "</span>";
+            o.addEventListener("click", () => {
+              this.openPanel("modelViewer", "Model Viewer", {
+                url: "/model-viewer.html",
+              });
+            });
+            i.appendChild(o);
+          }, 0);
+        });
+      };
+      t();
+      setTimeout(t, 1000);
     }
     setRelease(t) {
       this.selectedRelease = t;
@@ -99052,7 +99138,7 @@ var $9 = {
               w(3),
               te(i.hasCurrentModel() ? 42 : -1),
               w(),
-              te(i.hasFeature("json") ? 43 : -1),
+              te(43),
               w(9),
               te(i.hasFeature("sport-telemetry") ? 52 : -1),
               w(3),

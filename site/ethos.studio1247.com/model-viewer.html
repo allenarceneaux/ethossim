@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Model Viewer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #0b0f14;
+        color: #e0e0e0;
+        font-family: Arial, sans-serif;
+      }
+      #viewer {
+        position: absolute;
+        inset: 0;
+      }
+      #hud {
+        position: absolute;
+        left: 12px;
+        bottom: 12px;
+        padding: 8px 10px;
+        background: rgba(0, 0, 0, 0.45);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 6px;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+      #hud .row {
+        display: flex;
+        gap: 8px;
+      }
+      #hud code {
+        font-family: "SFMono-Regular", ui-monospace, Menlo, monospace;
+        color: #9ad0ff;
+      }
+      #hud button {
+        margin-top: 6px;
+        padding: 4px 8px;
+        border-radius: 4px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(10, 20, 30, 0.8);
+        color: #d7e6ff;
+        font-size: 11px;
+        cursor: pointer;
+      }
+      #hud button:hover {
+        background: rgba(20, 30, 45, 0.9);
+      }
+      #node-list {
+        max-width: 320px;
+        max-height: 180px;
+        overflow: auto;
+        margin-top: 6px;
+        padding: 6px;
+        background: rgba(0, 0, 0, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 4px;
+        font-size: 11px;
+        white-space: pre-wrap;
+      }
+      #node-list.hidden {
+        display: none;
+      }
+      #channel-list {
+        max-width: 320px;
+        max-height: 180px;
+        overflow: auto;
+        margin-top: 6px;
+        padding: 6px;
+        background: rgba(0, 0, 0, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 4px;
+        font-size: 11px;
+        white-space: pre;
+      }
+      #channel-list.hidden {
+        display: none;
+      }
+      #channel-mapper {
+        max-width: 340px;
+        margin-top: 6px;
+        padding: 8px;
+        background: rgba(0, 0, 0, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 6px;
+        font-size: 11px;
+      }
+      #channel-mapper.hidden {
+        display: none;
+      }
+      .mapper-row {
+        display: grid;
+        grid-template-columns: 70px 1fr 1fr 50px;
+        gap: 6px;
+        align-items: center;
+        margin-top: 6px;
+      }
+      .mapper-row select,
+      .mapper-row label {
+        font-size: 11px;
+      }
+      .mapper-row select {
+        background: rgba(10, 20, 30, 0.8);
+        color: #d7e6ff;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 4px;
+        padding: 2px 4px;
+      }
+      #loading {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: rgba(11, 15, 20, 0.9);
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="viewer"></div>
+    <div id="loading">Loading model...</div>
+    <div id="hud">
+      <div class="row">Model: <code id="hud-model">(auto)</code></div>
+      <div class="row">Type: <code id="hud-type">(unknown)</code></div>
+      <button id="dump-nodes" type="button">List node names</button>
+      <div id="node-list" class="hidden"></div>
+      <button id="dump-channels" type="button">Show channel values</button>
+      <div id="channel-list" class="hidden"></div>
+      <button id="toggle-mapper" type="button">Edit channel map</button>
+      <div id="channel-mapper" class="hidden">
+        <div class="mapper-row">
+          <strong>Input order</strong>
+          <select id="channel-order"></select>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="mapper-row">
+          <strong>Aileron</strong>
+          <select id="map-aileron-1"></select>
+          <select id="map-aileron-2"></select>
+          <label><input id="inv-aileron" type="checkbox" /> Inv</label>
+        </div>
+        <div class="mapper-row">
+          <strong>Elevator</strong>
+          <select id="map-elevator-1"></select>
+          <select id="map-elevator-2"></select>
+          <label><input id="inv-elevator" type="checkbox" /> Inv</label>
+        </div>
+        <div class="mapper-row">
+          <strong>Rudder</strong>
+          <select id="map-rudder-1"></select>
+          <select id="map-rudder-2"></select>
+          <label><input id="inv-rudder" type="checkbox" /> Inv</label>
+        </div>
+        <div class="mapper-row">
+          <strong>Flaps</strong>
+          <select id="map-flaps-1"></select>
+          <select id="map-flaps-2"></select>
+          <label><input id="inv-flaps" type="checkbox" /> Inv</label>
+        </div>
+      </div>
+    </div>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/vendor/three/build/three.module.js"
+        }
+      }
+    </script>
+
+    <script type="module">
+      import * as THREE from "/vendor/three/build/three.module.js";
+      import { OrbitControls } from "/vendor/three/examples/jsm/controls/OrbitControls.js";
+      import { GLTFLoader } from "/vendor/three/examples/jsm/loaders/GLTFLoader.js";
+
+      (function () {
+        const DEFAULT_MODEL_URL = "/assets/models/BoxPlane.glb";
+        const DEFAULT_TEXTURE_URL = "/assets/models/BoxPlane.tga";
+        const MODEL_BY_TYPE = {
+          0: DEFAULT_MODEL_URL,
+          1: DEFAULT_MODEL_URL,
+          2: DEFAULT_MODEL_URL,
+          3: DEFAULT_MODEL_URL,
+          4: DEFAULT_MODEL_URL,
+          5: DEFAULT_MODEL_URL,
+        };
+
+        const DEFAULT_CHANNELS = {
+          aileron: [1, 0],
+          elevator: [2, 0],
+          rudder: [4, 0],
+          flaps: [8, 9],
+        };
+        const CHANNEL_ORDER_PRESETS = {
+          aetr: [4, 3, 2, 1, 5, 6, 7, 8, 9, 10],
+          raw: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+        };
+        const DEFAULT_ORDER_KEY = "aetr";
+        const DEFAULT_INVERT = {
+          aileron: false,
+          elevator: false,
+          rudder: false,
+          flaps: false,
+        };
+
+        const SURFACE_NAMES = {
+          aileronL: [
+            "aileron_l",
+            "aileronl",
+            "left_aileron",
+            "aileron-left",
+            "~cs_lma",
+          ],
+          aileronR: [
+            "aileron_r",
+            "aileronr",
+            "right_aileron",
+            "aileron-right",
+            "~cs_rma",
+          ],
+          elevatorL: [
+            "elevator_l",
+            "elevatorl",
+            "left_elevator",
+            "elev_l",
+            "~cs_lme",
+          ],
+          elevatorR: [
+            "elevator_r",
+            "elevatorr",
+            "right_elevator",
+            "elev_r",
+            "~cs_rme",
+          ],
+          rudder: ["rudder", "~cs_mmr"],
+          flapL: ["flap_l", "flapl", "left_flap", "flap-left"],
+          flapR: ["flap_r", "flapr", "right_flap", "flap-right"],
+        };
+
+        const DEG = Math.PI / 180;
+        const DEFLECTION = {
+          aileron: 22 * DEG,
+          elevator: 20 * DEG,
+          rudder: 28 * DEG,
+          flaps: 30 * DEG,
+        };
+
+        const container = document.getElementById("viewer");
+        const loading = document.getElementById("loading");
+        const hudModel = document.getElementById("hud-model");
+        const hudType = document.getElementById("hud-type");
+        const dumpButton = document.getElementById("dump-nodes");
+        const nodeList = document.getElementById("node-list");
+        const channelButton = document.getElementById("dump-channels");
+        const channelList = document.getElementById("channel-list");
+        const mapperButton = document.getElementById("toggle-mapper");
+        const mapperPanel = document.getElementById("channel-mapper");
+        const channelOrderSelect = document.getElementById("channel-order");
+        const mapperSelects = {
+          aileron: [
+            document.getElementById("map-aileron-1"),
+            document.getElementById("map-aileron-2"),
+          ],
+          elevator: [
+            document.getElementById("map-elevator-1"),
+            document.getElementById("map-elevator-2"),
+          ],
+          rudder: [
+            document.getElementById("map-rudder-1"),
+            document.getElementById("map-rudder-2"),
+          ],
+          flaps: [
+            document.getElementById("map-flaps-1"),
+            document.getElementById("map-flaps-2"),
+          ],
+        };
+        const mapperInvert = {
+          aileron: document.getElementById("inv-aileron"),
+          elevator: document.getElementById("inv-elevator"),
+          rudder: document.getElementById("inv-rudder"),
+          flaps: document.getElementById("inv-flaps"),
+        };
+
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x0b0f14);
+
+        const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 2000);
+        camera.position.set(2.6, 1.4, 3.8);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        container.appendChild(renderer.domElement);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.08;
+
+        const hemi = new THREE.HemisphereLight(0xffffff, 0x223344, 1.1);
+        scene.add(hemi);
+
+        const dir = new THREE.DirectionalLight(0xffffff, 0.9);
+        dir.position.set(4, 6, 2);
+        scene.add(dir);
+
+        const grid = new THREE.GridHelper(8, 16, 0x1e2a3a, 0x18202c);
+        grid.position.y = -0.6;
+        scene.add(grid);
+
+        let modelRoot = null;
+        let useFallbackSurfaces = false;
+        let analogCache = [];
+        let boxPlaneTexturePromise = null;
+        let surfaceRefs = {
+          aileronL: null,
+          aileronR: null,
+          elevatorL: null,
+          elevatorR: null,
+          rudder: null,
+          flapL: null,
+          flapR: null,
+        };
+
+        function getQueryParam(name) {
+          const params = new URLSearchParams(window.location.search);
+          return params.get(name);
+        }
+
+        function parseModelType() {
+          try {
+            const raw = window.parent && window.parent.__ethosSimModelJson;
+            if (!raw) return null;
+            const data = typeof raw === "string" ? JSON.parse(raw) : raw;
+            return data.model ? data.model.type : data.type;
+          } catch {
+            return null;
+          }
+        }
+
+        function getModelUrl() {
+          const override = getQueryParam("model");
+          if (override) return override;
+          const typeOverride = getQueryParam("type");
+          const type = typeOverride ? Number(typeOverride) : parseModelType();
+          if (type !== null && MODEL_BY_TYPE[type]) return MODEL_BY_TYPE[type];
+          return DEFAULT_MODEL_URL;
+        }
+
+        function findByName(root, candidates) {
+          let found = null;
+          const lowered = candidates.map((c) => c.toLowerCase());
+          root.traverse((node) => {
+            if (found || !node.name) return;
+            const name = node.name.toLowerCase();
+            if (lowered.some((c) => name.includes(c))) found = node;
+          });
+          return found;
+        }
+
+        function shouldApplyBoxPlaneTexture(label) {
+          return typeof label === "string" && label.includes("BoxPlane.glb");
+        }
+
+        function loadTgaTexture(url) {
+          return fetch(url)
+            .then((response) => {
+              if (!response.ok) throw new Error("Failed to load TGA texture");
+              return response.arrayBuffer();
+            })
+            .then((buffer) => {
+              const view = new DataView(buffer);
+              const idLength = view.getUint8(0);
+              const colorMapType = view.getUint8(1);
+              const imageType = view.getUint8(2);
+              const width = view.getUint16(12, true);
+              const height = view.getUint16(14, true);
+              const pixelDepth = view.getUint8(16);
+              const descriptor = view.getUint8(17);
+
+              if (colorMapType !== 0) {
+                throw new Error("Unsupported TGA color map");
+              }
+
+              if (imageType !== 2 && imageType !== 10) {
+                throw new Error(`Unsupported TGA type: ${imageType}`);
+              }
+
+              const bytesPerPixel = pixelDepth / 8;
+              if (bytesPerPixel !== 3 && bytesPerPixel !== 4) {
+                throw new Error("Unsupported TGA pixel depth");
+              }
+
+              const originTop = (descriptor & 0x20) !== 0;
+              const dataOffset = 18 + idLength;
+              const data = new Uint8Array(buffer, dataOffset);
+              const pixelCount = width * height;
+              const bgr = new Uint8Array(pixelCount * bytesPerPixel);
+
+              if (imageType === 2) {
+                bgr.set(data.subarray(0, bgr.length));
+              } else {
+                let src = 0;
+                let dst = 0;
+                while (dst < bgr.length && src < data.length) {
+                  const header = data[src++];
+                  const count = (header & 0x7f) + 1;
+                  if (header & 0x80) {
+                    const pixel = data.subarray(src, src + bytesPerPixel);
+                    src += bytesPerPixel;
+                    for (let i = 0; i < count; i += 1) {
+                      if (dst + bytesPerPixel > bgr.length) break;
+                      bgr.set(pixel, dst);
+                      dst += bytesPerPixel;
+                    }
+                  } else {
+                    const span = count * bytesPerPixel;
+                    bgr.set(data.subarray(src, src + span), dst);
+                    src += span;
+                    dst += span;
+                  }
+                }
+              }
+
+              const rgba = new Uint8Array(width * height * 4);
+
+              for (let y = 0; y < height; y += 1) {
+                const srcY = originTop ? y : height - 1 - y;
+                for (let x = 0; x < width; x += 1) {
+                  const srcIndex = (srcY * width + x) * bytesPerPixel;
+                  const dstIndex = (y * width + x) * 4;
+                  rgba[dstIndex] = bgr[srcIndex + 2];
+                  rgba[dstIndex + 1] = bgr[srcIndex + 1];
+                  rgba[dstIndex + 2] = bgr[srcIndex];
+                  rgba[dstIndex + 3] =
+                    bytesPerPixel === 4 ? bgr[srcIndex + 3] : 255;
+                }
+              }
+
+              const texture = new THREE.DataTexture(
+                rgba,
+                width,
+                height,
+                THREE.RGBAFormat,
+              );
+              texture.colorSpace = THREE.SRGBColorSpace;
+              texture.needsUpdate = true;
+              return texture;
+            });
+        }
+
+        function getBoxPlaneTexture() {
+          if (!boxPlaneTexturePromise) {
+            boxPlaneTexturePromise = loadTgaTexture(DEFAULT_TEXTURE_URL);
+          }
+          return boxPlaneTexturePromise;
+        }
+
+        function applyBoxPlaneTexture(root, label) {
+          if (!root || !shouldApplyBoxPlaneTexture(label)) return;
+          if (root.__boxPlaneTextureApplied) return;
+          root.__boxPlaneTextureApplied = true;
+          getBoxPlaneTexture()
+            .then((texture) => {
+              root.traverse((node) => {
+                if (!node.isMesh || !node.material) return;
+                const applyToMaterial = (material) => {
+                  material.map = texture;
+                  material.needsUpdate = true;
+                };
+                if (Array.isArray(node.material)) {
+                  node.material.forEach(applyToMaterial);
+                } else {
+                  applyToMaterial(node.material);
+                }
+              });
+            })
+            .catch((err) => {
+              console.warn("Failed to apply TGA texture", err);
+            });
+        }
+
+        function buildSurfaceRefs(root) {
+          surfaceRefs = {
+            aileronL: findByName(root, SURFACE_NAMES.aileronL),
+            aileronR: findByName(root, SURFACE_NAMES.aileronR),
+            elevatorL: findByName(root, SURFACE_NAMES.elevatorL),
+            elevatorR: findByName(root, SURFACE_NAMES.elevatorR),
+            rudder: findByName(root, SURFACE_NAMES.rudder),
+            flapL: findByName(root, SURFACE_NAMES.flapL),
+            flapR: findByName(root, SURFACE_NAMES.flapR),
+          };
+          useFallbackSurfaces = !Object.values(surfaceRefs).some(Boolean);
+        }
+
+        function listNodeNames(root) {
+          const names = [];
+          root.traverse((node) => {
+            if (node.name && node.name.trim()) names.push(node.name.trim());
+          });
+          names.sort((a, b) => a.localeCompare(b));
+          return names;
+        }
+
+        function frameModel(root) {
+          const initialBox = new THREE.Box3().setFromObject(root);
+          const initialSize = initialBox.getSize(new THREE.Vector3());
+          const initialMax = Math.max(
+            initialSize.x,
+            initialSize.y,
+            initialSize.z,
+          );
+          if (initialMax > 0) {
+            const targetSize = 3;
+            const scale = targetSize / initialMax;
+            root.scale.setScalar(scale);
+          }
+
+          const box = new THREE.Box3().setFromObject(root);
+          const size = box.getSize(new THREE.Vector3());
+          const center = box.getCenter(new THREE.Vector3());
+          root.position.sub(center);
+
+          const maxDim = Math.max(size.x, size.y, size.z) || 1;
+          const dist = maxDim * 1.6;
+          camera.near = Math.max(0.01, maxDim / 100);
+          camera.far = Math.max(2000, dist * 10);
+          camera.updateProjectionMatrix();
+          camera.position.set(dist, dist * 0.6, dist);
+          controls.target.set(0, 0, 0);
+          controls.update();
+        }
+
+        function setAxisRotation(mesh, axis, value) {
+          if (!mesh) return;
+          mesh.rotation[axis] = value;
+        }
+
+        function readAnalog(index) {
+          try {
+            const parent = window.parent;
+            const analog = parent && parent.__ethosSimAnalog;
+            if (!analog || typeof analog[index] !== "number") return 0;
+            return analog[index] / 100;
+          } catch {
+            return 0;
+          }
+        }
+
+        window.addEventListener("message", (event) => {
+          const data = event && event.data;
+          if (!data || data.type !== "ethosSimAnalog") return;
+          if (Array.isArray(data.value)) {
+            analogCache = data.value;
+          }
+        });
+
+        function readAnalogCached(index) {
+          const cached = analogCache[index];
+          if (typeof cached === "number") return cached / 100;
+          return readAnalog(index);
+        }
+
+        function readChannel(channelNumber) {
+          const order = CHANNEL_ORDER_PRESETS[channelMap.orderKey];
+          const mapped = order?.[channelNumber - 1] ?? channelNumber;
+          return readAnalogCached(mapped - 1);
+        }
+
+        function readChannelGroup(channels) {
+          let best = 0;
+          let found = false;
+          for (const ch of channels) {
+            const value = readChannel(ch);
+            if (typeof value === "number") {
+              if (!found || Math.abs(value) > Math.abs(best)) {
+                best = value;
+                found = true;
+              }
+            }
+          }
+          return found ? best : 0;
+        }
+
+        function loadChannelMap() {
+          try {
+            const raw = localStorage.getItem("ethosSimChannelMap");
+            if (!raw)
+              return {
+                channels: DEFAULT_CHANNELS,
+                invert: DEFAULT_INVERT,
+                orderKey: DEFAULT_ORDER_KEY,
+              };
+            const parsed = JSON.parse(raw);
+            return {
+              channels: { ...DEFAULT_CHANNELS, ...parsed.channels },
+              invert: { ...DEFAULT_INVERT, ...parsed.invert },
+              orderKey:
+                typeof parsed.orderKey === "string"
+                  ? parsed.orderKey
+                  : DEFAULT_ORDER_KEY,
+            };
+          } catch {
+            return {
+              channels: DEFAULT_CHANNELS,
+              invert: DEFAULT_INVERT,
+              orderKey: DEFAULT_ORDER_KEY,
+            };
+          }
+        }
+
+        function saveChannelMap(state) {
+          localStorage.setItem("ethosSimChannelMap", JSON.stringify(state));
+        }
+
+        const channelMap = loadChannelMap();
+
+        function applyMapperState() {
+          channelOrderSelect.textContent = "";
+          const orderOptions = [
+            { key: "aetr", label: "AETR (CH1-4)" },
+            { key: "raw", label: "Raw (R T E A)" },
+          ];
+          for (const option of orderOptions) {
+            const opt = document.createElement("option");
+            opt.value = option.key;
+            opt.textContent = option.label;
+            channelOrderSelect.appendChild(opt);
+          }
+          channelOrderSelect.value = channelMap.orderKey || DEFAULT_ORDER_KEY;
+          channelOrderSelect.addEventListener("change", () => {
+            channelMap.orderKey = channelOrderSelect.value;
+            saveChannelMap(channelMap);
+          });
+
+          const options = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+          for (const key of Object.keys(mapperSelects)) {
+            const selects = mapperSelects[key];
+            selects.forEach((select, idx) => {
+              select.textContent = "";
+              for (const value of options) {
+                const opt = document.createElement("option");
+                opt.value = String(value);
+                opt.textContent = value === 0 ? "-" : `CH${value}`;
+                select.appendChild(opt);
+              }
+              select.value = String(channelMap.channels[key][idx] || 0);
+              select.addEventListener("change", () => {
+                channelMap.channels[key][idx] = Number(select.value);
+                saveChannelMap(channelMap);
+              });
+            });
+            mapperInvert[key].checked = !!channelMap.invert[key];
+            mapperInvert[key].addEventListener("change", () => {
+              channelMap.invert[key] = mapperInvert[key].checked;
+              saveChannelMap(channelMap);
+            });
+          }
+        }
+
+        function updateSurfaces() {
+          const roll = readChannelGroup(channelMap.channels.aileron);
+          const pitch = readChannelGroup(channelMap.channels.elevator);
+          const yaw = readChannelGroup(channelMap.channels.rudder);
+          const flapsRaw = readChannelGroup(channelMap.channels.flaps);
+          const rollValue = channelMap.invert.aileron ? -roll : roll;
+          const pitchValue = channelMap.invert.elevator ? -pitch : pitch;
+          const yawValue = channelMap.invert.rudder ? -yaw : yaw;
+          const flapsValue = channelMap.invert.flaps ? -flapsRaw : flapsRaw;
+          const flap = (flapsValue + 1) / 2;
+
+          if (useFallbackSurfaces && modelRoot) {
+            modelRoot.rotation.x = -pitch * 0.25;
+            modelRoot.rotation.y = yaw * 0.25;
+            modelRoot.rotation.z = -roll * 0.35;
+            return;
+          }
+
+          setAxisRotation(
+            surfaceRefs.aileronL,
+            "x",
+            rollValue * DEFLECTION.aileron,
+          );
+          setAxisRotation(
+            surfaceRefs.aileronR,
+            "x",
+            -rollValue * DEFLECTION.aileron,
+          );
+          setAxisRotation(
+            surfaceRefs.elevatorL,
+            "x",
+            pitchValue * DEFLECTION.elevator,
+          );
+          setAxisRotation(
+            surfaceRefs.elevatorR,
+            "x",
+            pitchValue * DEFLECTION.elevator,
+          );
+          setAxisRotation(surfaceRefs.rudder, "y", yawValue * DEFLECTION.rudder);
+          setAxisRotation(surfaceRefs.flapL, "x", -flap * DEFLECTION.flaps);
+          setAxisRotation(surfaceRefs.flapR, "x", -flap * DEFLECTION.flaps);
+        }
+
+        function buildProceduralModel() {
+          const group = new THREE.Group();
+
+          const mat = new THREE.MeshStandardMaterial({
+            color: 0xe4e7ea,
+            metalness: 0.1,
+            roughness: 0.6,
+          });
+          const accentMat = new THREE.MeshStandardMaterial({
+            color: 0x1b1c1d,
+            metalness: 0.2,
+            roughness: 0.4,
+          });
+          const surfaceMat = new THREE.MeshStandardMaterial({
+            color: 0xf2f3f5,
+            metalness: 0.1,
+            roughness: 0.5,
+          });
+          const redMat = new THREE.MeshStandardMaterial({
+            color: 0xc1131a,
+            metalness: 0.2,
+            roughness: 0.45,
+          });
+          const darkGrayMat = new THREE.MeshStandardMaterial({
+            color: 0x5f646a,
+            metalness: 0.2,
+            roughness: 0.4,
+          });
+
+          const fuselage = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.12, 0.14, 1.9, 20),
+            mat,
+          );
+          fuselage.rotation.z = Math.PI / 2;
+          group.add(fuselage);
+
+          const cowl = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.18, 0.16, 0.35, 18),
+            accentMat,
+          );
+          cowl.rotation.z = Math.PI / 2;
+          cowl.position.set(0.95, 0, 0);
+          group.add(cowl);
+
+          const spinner = new THREE.Mesh(
+            new THREE.ConeGeometry(0.13, 0.28, 18),
+            accentMat,
+          );
+          spinner.rotation.z = Math.PI / 2;
+          spinner.position.set(1.18, 0, 0);
+          group.add(spinner);
+
+          const tailCone = new THREE.Mesh(
+            new THREE.ConeGeometry(0.08, 0.24, 16),
+            accentMat,
+          );
+          tailCone.rotation.z = -Math.PI / 2;
+          tailCone.position.set(-1.05, 0, 0);
+          group.add(tailCone);
+
+          const canopy = new THREE.Mesh(
+            new THREE.BoxGeometry(0.48, 0.16, 0.24),
+            accentMat,
+          );
+          canopy.position.set(0.18, 0.18, 0);
+          group.add(canopy);
+
+          const canopyBase = new THREE.Mesh(
+            new THREE.BoxGeometry(0.5, 0.06, 0.26),
+            darkGrayMat,
+          );
+          canopyBase.position.set(0.15, 0.1, 0);
+          group.add(canopyBase);
+
+          const wingRoot = new THREE.Mesh(
+            new THREE.BoxGeometry(0.4, 0.05, 0.65),
+            mat,
+          );
+          wingRoot.position.set(0.25, -0.02, 0);
+          group.add(wingRoot);
+
+          const wingRootStripe = new THREE.Mesh(
+            new THREE.BoxGeometry(0.38, 0.01, 0.62),
+            redMat,
+          );
+          wingRootStripe.position.set(0.25, 0.01, 0);
+          group.add(wingRootStripe);
+
+          const wingGroup = new THREE.Group();
+          const wingHalfL = new THREE.Mesh(
+            new THREE.BoxGeometry(1.3, 0.04, 0.55),
+            mat,
+          );
+          wingHalfL.position.set(0.25, -0.02, 0.8);
+          wingHalfL.rotation.x = -6 * DEG;
+          wingGroup.add(wingHalfL);
+
+          const wingHalfR = new THREE.Mesh(
+            new THREE.BoxGeometry(1.3, 0.04, 0.55),
+            mat,
+          );
+          wingHalfR.position.set(0.25, -0.02, -0.8);
+          wingHalfR.rotation.x = 6 * DEG;
+          wingGroup.add(wingHalfR);
+          group.add(wingGroup);
+
+          const tailPlane = new THREE.Mesh(
+            new THREE.BoxGeometry(0.75, 0.03, 0.26),
+            mat,
+          );
+          tailPlane.position.set(-0.78, 0.02, 0);
+          group.add(tailPlane);
+
+          const tailStripe = new THREE.Mesh(
+            new THREE.BoxGeometry(0.72, 0.01, 0.24),
+            redMat,
+          );
+          tailStripe.position.set(-0.78, 0.04, 0);
+          group.add(tailStripe);
+
+          const fin = new THREE.Mesh(
+            new THREE.BoxGeometry(0.05, 0.34, 0.24),
+            mat,
+          );
+          fin.position.set(-0.88, 0.18, 0);
+          group.add(fin);
+
+          const finStripe = new THREE.Mesh(
+            new THREE.BoxGeometry(0.01, 0.3, 0.22),
+            redMat,
+          );
+          finStripe.position.set(-0.86, 0.18, 0);
+          group.add(finStripe);
+
+          const gearLeft = new THREE.Mesh(
+            new THREE.BoxGeometry(0.05, 0.28, 0.05),
+            accentMat,
+          );
+          gearLeft.position.set(0.2, -0.2, 0.45);
+          gearLeft.rotation.z = -14 * DEG;
+          group.add(gearLeft);
+
+          const gearRight = new THREE.Mesh(
+            new THREE.BoxGeometry(0.05, 0.28, 0.05),
+            accentMat,
+          );
+          gearRight.position.set(0.2, -0.2, -0.45);
+          gearRight.rotation.z = 14 * DEG;
+          group.add(gearRight);
+
+          const wheelL = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.08, 0.08, 0.04, 16),
+            accentMat,
+          );
+          wheelL.rotation.x = Math.PI / 2;
+          wheelL.position.set(0.25, -0.33, 0.52);
+          group.add(wheelL);
+
+          const wheelR = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.08, 0.08, 0.04, 16),
+            accentMat,
+          );
+          wheelR.rotation.x = Math.PI / 2;
+          wheelR.position.set(0.25, -0.33, -0.52);
+          group.add(wheelR);
+
+          function createSurface(name, size, pivotPos, localOffset) {
+            const pivot = new THREE.Object3D();
+            pivot.position.copy(pivotPos);
+            const mesh = new THREE.Mesh(
+              new THREE.BoxGeometry(size.x, size.y, size.z),
+              surfaceMat,
+            );
+            mesh.name = name;
+            mesh.position.copy(localOffset);
+            pivot.add(mesh);
+            group.add(pivot);
+            return mesh;
+          }
+
+          createSurface(
+            "aileron_l",
+            new THREE.Vector3(0.5, 0.02, 0.14),
+            new THREE.Vector3(0.65, -0.01, 0.95),
+            new THREE.Vector3(0.25, 0, 0),
+          );
+          createSurface(
+            "aileron_r",
+            new THREE.Vector3(0.5, 0.02, 0.14),
+            new THREE.Vector3(0.65, -0.01, -0.95),
+            new THREE.Vector3(0.25, 0, 0),
+          );
+          createSurface(
+            "elevator",
+            new THREE.Vector3(0.5, 0.02, 0.14),
+            new THREE.Vector3(-0.7, 0.03, 0.12),
+            new THREE.Vector3(0.22, 0, 0),
+          );
+          createSurface(
+            "rudder",
+            new THREE.Vector3(0.02, 0.2, 0.12),
+            new THREE.Vector3(-0.9, 0.2, 0),
+            new THREE.Vector3(0, 0.08, 0.06),
+          );
+          createSurface(
+            "flap_l",
+            new THREE.Vector3(0.45, 0.02, 0.16),
+            new THREE.Vector3(0.05, -0.01, 0.75),
+            new THREE.Vector3(0.2, 0, 0),
+          );
+          createSurface(
+            "flap_r",
+            new THREE.Vector3(0.45, 0.02, 0.16),
+            new THREE.Vector3(0.05, -0.01, -0.75),
+            new THREE.Vector3(0.2, 0, 0),
+          );
+
+          return group;
+        }
+
+        function useModel(root, label) {
+          if (modelRoot) scene.remove(modelRoot);
+          modelRoot = root;
+          scene.add(modelRoot);
+          buildSurfaceRefs(modelRoot);
+          frameModel(modelRoot);
+          applyBoxPlaneTexture(modelRoot, label);
+          loading.style.display = "none";
+          hudModel.textContent = label;
+          nodeList.classList.add("hidden");
+          nodeList.textContent = "";
+          channelList.classList.add("hidden");
+          channelList.textContent = "";
+          mapperPanel.classList.add("hidden");
+        }
+
+        let loadToken = 0;
+        let lastChannelUpdate = 0;
+
+        function loadModel(url) {
+          const token = ++loadToken;
+          loading.textContent = "Loading model...";
+          loading.style.display = "grid";
+
+          if (url === "builtin" || url === "none") {
+            useModel(buildProceduralModel(), "builtin");
+            return;
+          }
+
+          const fallbackTimer = setTimeout(() => {
+            if (token !== loadToken) return;
+            loading.textContent = "Using built-in model.";
+            useModel(buildProceduralModel(), "builtin");
+          }, 6000);
+
+          const loader = new GLTFLoader();
+          loader.load(
+            url,
+            (gltf) => {
+              clearTimeout(fallbackTimer);
+              if (token !== loadToken) return;
+              useModel(gltf.scene, url);
+            },
+            null,
+            (err) => {
+              clearTimeout(fallbackTimer);
+              if (token !== loadToken) return;
+              console.error(err);
+              loading.textContent = "Using built-in model.";
+              useModel(buildProceduralModel(), "builtin");
+            },
+          );
+        }
+
+        function updateHudType() {
+          const type = parseModelType();
+          hudType.textContent = type === null ? "(unknown)" : String(type);
+        }
+
+        function resize() {
+          const w = Math.max(1, container.clientWidth || 0);
+          const h = Math.max(1, container.clientHeight || 0);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        }
+
+        const resizeObserver = new ResizeObserver(() => {
+          resize();
+        });
+        resizeObserver.observe(container);
+
+        window.addEventListener("resize", resize);
+        resize();
+        updateHudType();
+        loadModel(getModelUrl());
+
+        dumpButton.addEventListener("click", () => {
+          if (!modelRoot) return;
+          const names = listNodeNames(modelRoot);
+          nodeList.textContent = names.length
+            ? names.join("\n")
+            : "(no named nodes found)";
+          nodeList.classList.toggle("hidden");
+        });
+
+        channelButton.addEventListener("click", () => {
+          channelList.classList.toggle("hidden");
+        });
+
+        mapperButton.addEventListener("click", () => {
+          mapperPanel.classList.toggle("hidden");
+        });
+
+        function updateChannelList() {
+          if (channelList.classList.contains("hidden")) return;
+          const now = performance.now();
+          if (now - lastChannelUpdate < 150) return;
+          lastChannelUpdate = now;
+          const lines = [];
+          for (let ch = 1; ch <= 10; ch += 1) {
+            const value = readChannel(ch);
+            const scaled = Math.round(value * 100) / 100;
+            lines.push(`CH${ch}: ${scaled}`);
+          }
+          channelList.textContent = lines.join("\n");
+        }
+
+        applyMapperState();
+
+        let lastModelType = parseModelType();
+        function tick() {
+          requestAnimationFrame(tick);
+          controls.update();
+          updateSurfaces();
+
+          const currentType = parseModelType();
+          if (currentType !== lastModelType) {
+            lastModelType = currentType;
+            updateHudType();
+            loadModel(getModelUrl());
+          }
+
+          updateChannelList();
+
+          renderer.render(scene, camera);
+        }
+        tick();
+      })();
+    </script>
+  </body>
+</html>
