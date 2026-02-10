@@ -1,0 +1,191 @@
+
+
+[$$$DUMMY]
+IsPivot=Yes
+Name=$$$DUMMY
+Parent=RootFrame
+Pivot=
+
+[~CS_LME]
+IsPivot=No
+Name=~CS_LME
+Parent=~CS_LMHS
+Pivot=LME HELPER
+
+[SW HELPER]
+IsPivot=Yes
+Name=SW HELPER
+Parent=RootFrame
+Pivot=
+
+[~CS_LMHS]
+IsPivot=No
+Name=~CS_LMHS
+Parent=RootFrame
+Pivot=
+
+[~CS_LG]
+IsPivot=No
+NUP_MaxRotationXDEG=0.
+NUP_MaxRotationYDEG=-90.
+NUP_MaxRotationZDEG=0.
+Name=~CS_LG
+Parent=~CS_LMW
+Pivot=LG HELPER
+
+[RootFrame]
+IsPivot=No
+NUP_CoordinateScale=1.
+Name=RootFrame
+Parent=
+Pivot=
+
+[~CS_RMA]
+IsPivot=No
+Name=~CS_RMA
+Parent=~CS_RMW
+Pivot=RMA HELPER
+
+[~CS_LW]
+IsPivot=No
+Name=~CS_LW
+Parent=~CS_LG
+Pivot=LW HELPER
+
+[RMA HELPER]
+IsPivot=Yes
+Name=RMA HELPER
+Parent=RootFrame
+Pivot=
+
+[~CS_MMR]
+IsPivot=No
+Name=~CS_MMR
+Parent=~CS_MMVS
+Pivot=MMR HELPER
+
+[~CS_RMHS]
+IsPivot=No
+Name=~CS_RMHS
+Parent=RootFrame
+Pivot=
+
+[~CS_SG0]
+IsPivot=No
+NUP_MaxRotationXDEG=90.
+NUP_MaxRotationYDEG=0.
+NUP_MaxRotationZDEG=0.
+Name=~CS_SG
+Parent=RootFrame
+Pivot=SG HELPER
+
+[RG HELPER]
+IsPivot=Yes
+Name=RG HELPER
+Parent=RootFrame
+Pivot=
+
+[RME HELPER]
+IsPivot=Yes
+Name=RME HELPER
+Parent=RootFrame
+Pivot=
+
+[SG HELPER]
+IsPivot=Yes
+Name=SG HELPER
+Parent=RootFrame
+Pivot=
+
+[~CS_LMA]
+IsPivot=No
+Name=~CS_LMA
+Parent=~CS_LMW
+Pivot=LMA HELPER
+
+[~CS_RME]
+IsPivot=No
+Name=~CS_RME
+Parent=~CS_RMHS
+Pivot=RME HELPER
+
+[LW HELPER]
+IsPivot=Yes
+Name=LW HELPER
+Parent=RootFrame
+Pivot=
+
+[~CS_RG]
+IsPivot=No
+NUP_MaxRotationXDEG=0.
+NUP_MaxRotationYDEG=90.
+NUP_MaxRotationZDEG=0.
+Name=~CS_RG
+Parent=~CS_RMW
+Pivot=RG HELPER
+
+[~CS_MMVS]
+IsPivot=No
+Name=~CS_MMVS
+Parent=RootFrame
+Pivot=
+
+[FUSELAGE]
+IsPivot=No
+Name=FUSELAGE
+Parent=RootFrame
+Pivot=
+
+[~CS_RW]
+IsPivot=No
+Name=~CS_RW
+Parent=~CS_RG
+Pivot=RW HELPER
+
+[~CS_RMW]
+IsPivot=No
+Name=~CS_RMW
+Parent=RootFrame
+Pivot=
+
+[LME HELPER]
+IsPivot=Yes
+Name=LME HELPER
+Parent=RootFrame
+Pivot=LME HELPER
+
+[MMR HELPER]
+IsPivot=Yes
+Name=MMR HELPER
+Parent=RootFrame
+Pivot=
+
+[~CS_SW]
+IsPivot=No
+Name=~CS_SW
+Parent=~CS_SG0
+Pivot=SW HELPER
+
+[RW HELPER]
+IsPivot=Yes
+Name=RW HELPER
+Parent=RootFrame
+Pivot=
+
+[LMA HELPER]
+IsPivot=Yes
+Name=LMA HELPER
+Parent=RootFrame
+Pivot=
+
+[LG HELPER]
+IsPivot=Yes
+Name=LG HELPER
+Parent=RootFrame
+Pivot=
+
+[~CS_LMW]
+IsPivot=No
+Name=~CS_LMW
+Parent=RootFrame
+Pivot=

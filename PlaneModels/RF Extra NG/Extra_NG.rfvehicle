@@ -1,0 +1,1299 @@
+
+
+[AirplaneSoftwareRadio]
+OutputChannelsArray=INTARRAY:1~2~3~4~5~6~7~8~
+
+   SUBGROUP[OutputChannelsArray]
+
+      SUBGROUP[#1]
+         Expo=FLOAT:0.55
+         ExpoLowRates=FLOAT:0.18
+         InputFeedsArray=INTARRAY:1~
+         LowRates=FLOAT:0.6
+         Trim=FLOAT:0.
+
+         SUBGROUP[ExpoWhen]
+            Value1=FLOAT:0.
+            Value2=FLOAT:0.
+            WhenInput=INT:100
+            WhenLogic=INT:1
+         ENDGROUP[ExpoWhen]
+
+
+         SUBGROUP[LowRatesActivatedWhen]
+            Value1=FLOAT:0.
+            Value2=FLOAT:0.
+            WhenInput=INT:104
+            WhenLogic=INT:4
+         ENDGROUP[LowRatesActivatedWhen]
+
+
+         SUBGROUP[InputFeedsArray]
+
+            SUBGROUP[#1]
+               CurveInputValues=FLOATARRAY:
+               CurveOutputValues=FLOATARRAY:
+               InputChannel=INT:100
+               InputFeedType=INT:1
+               InputName=STRING:Input
+               Logic=INT:0
+               SimpleMaxPercent=FLOAT:1.
+               SimpleReversed=BOOL:No
+
+               SUBGROUP[InputActivatedWhen]
+                  Value1=FLOAT:0.
+                  Value2=FLOAT:0.
+                  WhenInput=INT:100
+                  WhenLogic=INT:1
+               ENDGROUP[InputActivatedWhen]
+
+            ENDGROUP[#1]
+
+         ENDGROUP[InputFeedsArray]
+
+      ENDGROUP[#1]
+
+
+      SUBGROUP[#2]
+         Expo=FLOAT:0.55
+         ExpoLowRates=FLOAT:0.18
+         InputFeedsArray=INTARRAY:1~
+         LowRates=FLOAT:0.6
+         Trim=FLOAT:0.
+
+         SUBGROUP[ExpoWhen]
+            Value1=FLOAT:0.
+            Value2=FLOAT:0.
+            WhenInput=INT:100
+            WhenLogic=INT:1
+         ENDGROUP[ExpoWhen]
+
+
+         SUBGROUP[LowRatesActivatedWhen]
+            Value1=FLOAT:0.
+            Value2=FLOAT:0.
+            WhenInput=INT:104
+            WhenLogic=INT:4
+         ENDGROUP[LowRatesActivatedWhen]
+
+
+         SUBGROUP[InputFeedsArray]
+
+            SUBGROUP[#1]
+               CurveInputValues=FLOATARRAY:
+               CurveOutputValues=FLOATARRAY:
+               InputChannel=INT:101
+               InputFeedType=INT:1
+               InputName=STRING:Input
+               Logic=INT:0
+               SimpleMaxPercent=FLOAT:1.
+               SimpleReversed=BOOL:No
+
+               SUBGROUP[InputActivatedWhen]
+                  Value1=FLOAT:0.
+                  Value2=FLOAT:0.
+                  WhenInput=INT:100
+                  WhenLogic=INT:1
+               ENDGROUP[InputActivatedWhen]
+
+            ENDGROUP[#1]
+
+         ENDGROUP[InputFeedsArray]
+
+      ENDGROUP[#2]
+
+
+      SUBGROUP[#3]
+         Expo=FLOAT:0.2
+         ExpoLowRates=FLOAT:0.
+         InputFeedsArray=INTARRAY:1~
+         LowRates=FLOAT:1.
+         Trim=FLOAT:0.
+
+         SUBGROUP[ExpoWhen]
+            Value1=FLOAT:0.
+            Value2=FLOAT:0.
+            WhenInput=INT:100
+            WhenLogic=INT:1
+         ENDGROUP[ExpoWhen]
+
+
+         SUBGROUP[LowRatesActivatedWhen]
+            Value1=FLOAT:0.
+            Value2=FLOAT:0.
+            WhenInput=INT:100
+            WhenLogic=INT:1
+         ENDGROUP[LowRatesActivatedWhen]
+
+
+         SUBGROUP[InputFeedsArray]
+
+            SUBGROUP[#1]
+               CurveInputValues=FLOATARRAY:
+               CurveOutputValues=FLOATARRAY:
+               InputChannel=INT:102
+               InputFeedType=INT:1
+               InputName=STRING:Input
+               Logic=INT:0
+               SimpleMaxPercent=FLOAT:1.
+               SimpleReversed=BOOL:No
+
+               SUBGROUP[InputActivatedWhen]
+                  Value1=FLOAT:0.
+                  Value2=FLOAT:0.
+                  WhenInput=INT:100
+                  WhenLogic=INT:1
+               ENDGROUP[InputActivatedWhen]
+
+            ENDGROUP[#1]
+
+         ENDGROUP[InputFeedsArray]
+
+      ENDGROUP[#3]
+
+
+      SUBGROUP[#4]
+         Expo=FLOAT:0.7
+         ExpoLowRates=FLOAT:0.55
+         InputFeedsArray=INTARRAY:1~
+         LowRates=FLOAT:0.7
+         Trim=FLOAT:0.
+
+         SUBGROUP[ExpoWhen]
+            Value1=FLOAT:0.
+            Value2=FLOAT:0.
+            WhenInput=INT:100
+            WhenLogic=INT:1
+         ENDGROUP[ExpoWhen]
+
+
+         SUBGROUP[LowRatesActivatedWhen]
+            Value1=FLOAT:0.
+            Value2=FLOAT:0.
+            WhenInput=INT:104
+            WhenLogic=INT:4
+         ENDGROUP[LowRatesActivatedWhen]
+
+
+         SUBGROUP[InputFeedsArray]
+
+            SUBGROUP[#1]
+               CurveInputValues=FLOATARRAY:
+               CurveOutputValues=FLOATARRAY:
+               InputChannel=INT:103
+               InputFeedType=INT:1
+               InputName=STRING:Input
+               Logic=INT:0
+               SimpleMaxPercent=FLOAT:1.
+               SimpleReversed=BOOL:No
+
+               SUBGROUP[InputActivatedWhen]
+                  Value1=FLOAT:0.
+                  Value2=FLOAT:0.
+                  WhenInput=INT:100
+                  WhenLogic=INT:1
+               ENDGROUP[InputActivatedWhen]
+
+            ENDGROUP[#1]
+
+         ENDGROUP[InputFeedsArray]
+
+      ENDGROUP[#4]
+
+
+      SUBGROUP[#5]
+         Expo=FLOAT:0.2
+         ExpoLowRates=FLOAT:0.
+         InputFeedsArray=INTARRAY:
+         LowRates=FLOAT:1.
+         Trim=FLOAT:0.
+
+         SUBGROUP[ExpoWhen]
+            Value1=FLOAT:0.
+            Value2=FLOAT:0.
+            WhenInput=INT:100
+            WhenLogic=INT:1
+         ENDGROUP[ExpoWhen]
+
+
+         SUBGROUP[LowRatesActivatedWhen]
+            Value1=FLOAT:0.
+            Value2=FLOAT:0.
+            WhenInput=INT:100
+            WhenLogic=INT:1
+         ENDGROUP[LowRatesActivatedWhen]
+
+
+         SUBGROUP[InputFeedsArray]
+         ENDGROUP[InputFeedsArray]
+
+      ENDGROUP[#5]
+
+
+      SUBGROUP[#6]
+         Expo=FLOAT:0.2
+         ExpoLowRates=FLOAT:0.
+         InputFeedsArray=INTARRAY:
+         LowRates=FLOAT:1.
+         Trim=FLOAT:0.
+
+         SUBGROUP[ExpoWhen]
+            Value1=FLOAT:0.
+            Value2=FLOAT:0.
+            WhenInput=INT:100
+            WhenLogic=INT:1
+         ENDGROUP[ExpoWhen]
+
+
+         SUBGROUP[LowRatesActivatedWhen]
+            Value1=FLOAT:0.
+            Value2=FLOAT:0.
+            WhenInput=INT:100
+            WhenLogic=INT:1
+         ENDGROUP[LowRatesActivatedWhen]
+
+
+         SUBGROUP[InputFeedsArray]
+         ENDGROUP[InputFeedsArray]
+
+      ENDGROUP[#6]
+
+
+      SUBGROUP[#7]
+         Expo=FLOAT:0.2
+         ExpoLowRates=FLOAT:0.
+         InputFeedsArray=INTARRAY:1~
+         LowRates=FLOAT:1.
+         Trim=FLOAT:0.
+
+         SUBGROUP[ExpoWhen]
+            Value1=FLOAT:0.
+            Value2=FLOAT:0.
+            WhenInput=INT:100
+            WhenLogic=INT:1
+         ENDGROUP[ExpoWhen]
+
+
+         SUBGROUP[LowRatesActivatedWhen]
+            Value1=FLOAT:0.
+            Value2=FLOAT:0.
+            WhenInput=INT:106
+            WhenLogic=INT:4
+         ENDGROUP[LowRatesActivatedWhen]
+
+
+         SUBGROUP[InputFeedsArray]
+
+            SUBGROUP[#1]
+               CurveInputValues=FLOATARRAY:
+               CurveOutputValues=FLOATARRAY:
+               InputChannel=INT:106
+               InputFeedType=INT:1
+               InputName=STRING:Input
+               Logic=INT:0
+               SimpleMaxPercent=FLOAT:1.
+               SimpleReversed=BOOL:No
+
+               SUBGROUP[InputActivatedWhen]
+                  Value1=FLOAT:0.
+                  Value2=FLOAT:0.
+                  WhenInput=INT:100
+                  WhenLogic=INT:1
+               ENDGROUP[InputActivatedWhen]
+
+            ENDGROUP[#1]
+
+         ENDGROUP[InputFeedsArray]
+
+      ENDGROUP[#7]
+
+
+      SUBGROUP[#8]
+         Expo=FLOAT:0.
+         ExpoLowRates=FLOAT:0.
+         InputFeedsArray=INTARRAY:
+         LowRates=FLOAT:0.
+         Trim=FLOAT:0.
+
+         SUBGROUP[ExpoWhen]
+            Value1=FLOAT:0.
+            Value2=FLOAT:0.
+            WhenInput=INT:100
+            WhenLogic=INT:0
+         ENDGROUP[ExpoWhen]
+
+
+         SUBGROUP[LowRatesActivatedWhen]
+            Value1=FLOAT:0.
+            Value2=FLOAT:0.
+            WhenInput=INT:100
+            WhenLogic=INT:0
+         ENDGROUP[LowRatesActivatedWhen]
+
+
+         SUBGROUP[InputFeedsArray]
+         ENDGROUP[InputFeedsArray]
+
+      ENDGROUP[#8]
+
+   ENDGROUP[OutputChannelsArray]
+
+
+[Main]
+AircraftType=INT:1
+AppVersionBuild=UINT64:800056
+BasedOn=STRING:Extra_NG
+BreakApart Sound=STRING:Default
+CDName=STRING:RealFlight G4
+Chaff Bounces=BOOL:Yes
+Chaff Collision Threshold=FLOAT:0.4
+Chaff Color=BYTECOLOR:192,192,192,255
+Chaff Quantity=FLOAT:1.
+Chaff Scale Factor=FLOAT:1.
+Chaff Spin Amount=FLOAT:0.5
+Chaff Threshold=FLOAT:0.4
+Chaff Type=STRING:
+Collision Sound=STRING:Default
+CommentTSTRING=STRING:<No Description>
+DesignerNotes=STRING:
+DynamicsVersion=INT:600
+EnableDaytimeLights=BOOL:No
+LaunchMethod=INT:1
+Material=STRING:
+PLNVersion=INT:3
+Rolling Resistance Coefficient=FLOAT:0.2
+Scrape Sound=STRING:Default
+Surface Bump Amplitude=FLOAT:1.
+Surface Bump Frequency=FLOAT:1.
+Surface Friction Coefficient=FLOAT:1.
+Surface Material=STRING:
+SurfaceColor=BYTECOLOR:192,192,192,255
+SurfaceDustiness=FLOAT:0.01
+Version=INT:1
+
+[VehicleElectronics]
+NextHR_SIGNAL_GENERATOR_ID=INT:106
+NumReceiverChannels=INT:12
+NumReceiverChannels2=INT:15
+SignalGenerators=INTARRAY:100~102~103~104~105~
+TransmitterType=INT:2
+
+   SUBGROUP[#100]
+      ConnectTo_InternalName=INT:1
+      ServoType=INT:1
+      Speed=FLOAT:0.01
+      Type=STRING:PhysicalServo
+      UserNameTSTRING=STRING:Aileron Servo
+      Volume=FLOAT:1.
+   ENDGROUP[#100]
+
+
+   SUBGROUP[#102]
+      ConnectTo_InternalName=INT:2
+      ServoType=INT:1
+      Speed=FLOAT:0.01
+      Type=STRING:PhysicalServo
+      UserNameTSTRING=STRING:Elevator Servo
+      Volume=FLOAT:1.
+   ENDGROUP[#102]
+
+
+   SUBGROUP[#103]
+      ConnectTo_InternalName=INT:4
+      ServoType=INT:1
+      Speed=FLOAT:0.01
+      Type=STRING:PhysicalServo
+      UserNameTSTRING=STRING:Rudder Servo
+      Volume=FLOAT:1.
+   ENDGROUP[#103]
+
+
+   SUBGROUP[#104]
+      ConnectTo_InternalName=INT:3
+      ServoType=INT:0
+      Speed=FLOAT:0.1
+      Type=STRING:PhysicalServo
+      UserNameTSTRING=STRING:Throttle Servo
+      Volume=FLOAT:0.
+   ENDGROUP[#104]
+
+
+   SUBGROUP[#105]
+      ConnectTo_InternalName=INT:7
+      ServoType=INT:0
+      Speed=FLOAT:0.5
+      Type=STRING:PhysicalServo
+      UserNameTSTRING=STRING:Smoke Servo
+      Volume=FLOAT:0.
+   ENDGROUP[#105]
+
+
+[BaseObject]
+AvailableItem=STRING:
+CGAdjustmentMTR=VECTOR3:0.,0.,0.
+CastShadows=BOOL:Yes
+ChildrenObjectIDs=INTARRAY:
+FadeOutEndDistance=FLOAT:0.
+FadeOutStartDistance=FLOAT:0.
+ForceProjectileCollisions=BOOL:No
+IsCollidable=BOOL:Yes
+Material=STRING:Giant Scale
+NextComponentID=INT:34
+ObjectID=INT:-1
+PhysicsDimensionsOnResetMTR=VECTOR3:2.714384,2.435203,0.906946
+PhysicsScale=FLOAT:1.
+PitchIntertia=FLOAT:100.
+PowerPlantType=INT:3
+RecieveShadows=BOOL:Yes
+RelativePosition=VECTOR3:-26.252369,61.776661,18.
+RelativeRotation=VECTOR4:0.,0.,0.866025,-0.500001
+RenderToZBufferOnly=BOOL:No
+RollIntertia=FLOAT:100.
+Scale=FLOAT:0.4
+ScriptCodeOnCreate=STRING:
+SnapToGround=BOOL:No
+SortBoost=INT:0
+StabilityModifier=FLOAT:1.
+UserName=STRING:Extra_NG
+Visible=BOOL:Yes
+YawIntertia=FLOAT:100.
+
+   SUBGROUP[SoundResonance2]
+      MaxVolume=FLOAT:0.4
+      PitchModifier=FLOAT:1.
+      PlaneResonanceResourceName=STRING:Resonance 1
+      SpeedMaxVolume=FLOAT:84.937599
+      SpeedNoVolume=FLOAT:13.4112
+   ENDGROUP[SoundResonance2]
+
+
+   SUBGROUP[SoundResonance1]
+      MaxVolume=FLOAT:0.25
+      PitchModifier=FLOAT:0.7
+      PlaneResonanceResourceName=STRING:Resonance 4
+      SpeedMaxVolume=FLOAT:59.903358
+      SpeedNoVolume=FLOAT:20.1168
+   ENDGROUP[SoundResonance1]
+
+
+[RootComponent]
+Children=INTARRAY:2~3~4~5~7~9~
+ComponentID=INT:1
+ComponentNameTSTRING=STRING:Airframe
+ComponentType=STRING:RootComponent
+
+   SUBGROUP[#2]
+      AerodynamicsPercent=FLOAT:1.
+      AirfoilSide=STRING:NACA 0016
+      AirfoilTop=STRING:NACA 0016
+      AspectRatioFactor=FLOAT:1.
+      BreakBothAtOnce=BOOL:No
+      Children=INTARRAY:11~13~14~15~26~27~28~29~30~32~33~
+      ComponentID=INT:2
+      ComponentNameTSTRING=STRING:Fuselage
+      ComponentType=STRING:Fuselage
+      DisplacementModifier_0to1=FLOAT:0.8
+      EffectVolume=FLOAT:1.
+      FloodFactor_0to1=FLOAT:0.1
+      FloodTime_SEC=INT:10
+      FrameNameMaster=STRING:RootFrame
+      FrameNameSlave=STRING:<None>
+      FrontalAreaSQMTR=FLOAT:0.083871
+      FrontalDragModification=FLOAT:1.
+      FuseCenterOfLift=FLOAT:1.
+      FuseCenterOfLiftMod_Side=FLOAT:0.
+      FuseCenterOfLiftMod_Top=FLOAT:0.
+      FuseDimensionMTR=VECTOR3:0.3302,2.15392,0.41402
+      LocationInParentMTR=VECTOR3:0.,0.625754,0.021031
+      OffsetMTR=VECTOR3:0.,0.,0.
+      ParasiticDragFactor=FLOAT:1.
+      PostStallDragFactor=FLOAT:1.
+      PostStallLiftFactor=FLOAT:1.
+      PostStallMomentFactor=FLOAT:1.
+      SideAreaSQMTR=FLOAT:0.225806
+      SnapRollBoostFactor=FLOAT:1.
+      StallSeverity=FLOAT:0.
+      StallSeverity_000=FLOAT:1.
+      StrengthMultiplier=FLOAT:1.
+      SymetricalAboutAxis=INT:0
+      WeightKG=FLOAT:5.080236
+      WettedFuselageScale=VECTOR3:1.,1.,1.
+
+      SUBGROUP[#11]
+         BackTorqueFactor=FLOAT:1.
+         Children=INTARRAY:19~
+         ClockSpinsClockwiseFromRear=BOOL:Yes
+         ClockSpinsClockwiseFromRearSlave=BOOL:Yes
+         ComponentID=INT:11
+         ComponentNameTSTRING=STRING:Engine
+         ComponentType=STRING:PropellerComponent
+         DownThrustDEG=FLOAT:0.
+         EngineToShow=STRING:None
+         EngineTorusFrame=STRING:~CS_ENGINE1
+         EngineTorusFrameSlave=STRING:
+         EngineVolume=FLOAT:1.
+         GearRatio=FLOAT:1.
+         HasReversingThrottle=BOOL:No
+         HasSpeedControlBrake=BOOL:No
+         HelicalWashFactor=FLOAT:1.
+         IsDuctedFan=BOOL:No
+         IsPusher=BOOL:No
+         LateralDragFactor=FLOAT:1.
+         LocationInParentMTR=VECTOR3:0.,-0.034442,-0.003962
+         NumBlades=INT:2
+         ParasiticDragFactor=FLOAT:1.
+         PostStallDragFactor=FLOAT:1.
+         PostStallLiftFactor=FLOAT:1.
+         PostStallMomentFactor=FLOAT:1.
+         PropDiameterMTR=FLOAT:0.7112
+         PropManufacturer=STRING:Mejzlik Carbon Fiber Narrow
+         PropPitchMTR=FLOAT:0.3048
+         PropVisualScale=FLOAT:1.
+         PropWashFactor=FLOAT:1.
+         RightThrustDEG=FLOAT:3.
+         RightThrustSlaveDEG=FLOAT:0.
+         ServoSmoke=INT:105
+         ServoSmokeRev=BOOL:No
+         ServoThrottle=INT:104
+         ServoThrottleRev=BOOL:No
+         ServoThrottleRevSlave=BOOL:No
+         ServoThrottleSlave=INT:104
+         SnapRollBoostFactor=FLOAT:1.
+         SoundProfile=STRING:DA 100 27x10 wood with carbon fibre cover
+         StallSeverity=FLOAT:0.
+         StallSeverity_000=FLOAT:1.
+         SymetricalAboutAxis=INT:0
+         TorqueGeneratorElectric=STRING:Kontronik KBM 42-20
+         TorqueGeneratorGas=STRING:DA-120 extra 330
+         TorqueGeneratorTurboProp=STRING:Lister 2100
+         TorquePercent=FLOAT:1.
+         VariablePitchMax=FLOAT:10.
+         VariablePitchMin=FLOAT:-10.
+         VariablePitchServo=INT:0
+         VariablePitchServoRev=BOOL:No
+         VariablePitchServoRevSlave=BOOL:No
+         VariablePitchServoSlave=INT:0
+
+         SUBGROUP[#19]
+            Children=INTARRAY:
+            ComponentID=INT:19
+            ComponentNameTSTRING=STRING:Smoke
+            ComponentType=STRING:Smoke
+            EjectionDirection=VECTOR4:0.,0.,-1.,0.
+            EjectionVelocityMPS=FLOAT:0.
+            LocationInParentMTR=VECTOR3:-0.039319,-0.12192,-0.210617
+            MaxEjectionVelocity_MPS=FLOAT:0.
+            MinimumSmokePercent=FLOAT:0.
+            ServoSmoke=INT:104
+            ServoSmokeRev=BOOL:No
+            ServoSmoke_OnOff=INT:105
+            ServoSmoke_OnOffRev=BOOL:No
+            SmokeColor=BYTECOLOR:255,255,255,255
+            SmokeFadeRate=FLOAT:0.5
+            SmokeLifeSpan=FLOAT:4.
+            SmokeOpactity=FLOAT:0.5
+            SmokeSize=FLOAT:0.4
+            SmokeSizeRate=FLOAT:1.5
+            SmokeTimeBetweenParticles=FLOAT:0.02
+            SymetricalAboutAxis=INT:0
+         ENDGROUP[#19]
+
+
+         SUBGROUP[SmokeInfo]
+            SmokeColor=BYTECOLOR:255,255,255,255
+            SmokeFadeRate=FLOAT:0.5
+            SmokeOpactity=FLOAT:0.15
+            SmokeSize=FLOAT:0.15
+            SmokeTimeBetweenParticles=FLOAT:0.02
+         ENDGROUP[SmokeInfo]
+
+      ENDGROUP[#11]
+
+
+      SUBGROUP[#13]
+         Children=INTARRAY:
+         ComponentID=INT:13
+         ComponentNameTSTRING=STRING:Engine
+         ComponentType=STRING:TurbineComponent
+         DownThrustDEG=FLOAT:0.
+         EngineTorusFrame=STRING:~CS_ENGINE1
+         FuelConsumptionOZpMin=FLOAT:8.
+         LocationInParentMTR=VECTOR3:0.,-0.0127,0.
+         MaxRPM=FLOAT:120000.
+         MaxThrustN=FLOAT:57.826893
+         MinRPM=FLOAT:40000.
+         MinThrustN=FLOAT:2.668934
+         RightThrustDEG=FLOAT:2.
+         ServoSmoke=INT:105
+         ServoSmokeRev=BOOL:No
+         ServoThrottle=INT:104
+         ServoThrottleRev=BOOL:No
+         ServoThrottleRevSlave=BOOL:No
+         ServoThrottleSlave=INT:104
+         SoundProfile=STRING:Turbine Engine
+         SpoolUpTimeSec=FLOAT:3.
+         SymetricalAboutAxis=INT:0
+         WeightKG=FLOAT:1.17934
+
+         SUBGROUP[SmokeInfo]
+            SmokeColor=BYTECOLOR:255,255,255,255
+            SmokeFadeRate=FLOAT:0.5
+            SmokeOpactity=FLOAT:0.15
+            SmokeSize=FLOAT:0.15
+            SmokeTimeBetweenParticles=FLOAT:0.02
+         ENDGROUP[SmokeInfo]
+
+      ENDGROUP[#13]
+
+
+      SUBGROUP[#14]
+         Children=INTARRAY:
+         ComponentID=INT:14
+         ComponentNameTSTRING=STRING:Engine
+         ComponentType=STRING:PulseJetComponent
+         DownThrustDEG=FLOAT:0.
+         EngineTorusFrame=STRING:~CS_ENGINE1
+         LocationInParentMTR=VECTOR3:0.,-0.0127,0.
+         RightThrustDEG=FLOAT:2.
+         ServoSmoke=INT:105
+         ServoSmokeRev=BOOL:No
+         ServoThrottle=INT:104
+         ServoThrottleRev=BOOL:No
+         ServoThrottleRevSlave=BOOL:No
+         ServoThrottleSlave=INT:104
+         SymetricalAboutAxis=INT:0
+         ThrustN=FLOAT:20.
+
+         SUBGROUP[SmokeInfo]
+            SmokeColor=BYTECOLOR:255,255,255,255
+            SmokeFadeRate=FLOAT:0.5
+            SmokeOpactity=FLOAT:0.15
+            SmokeSize=FLOAT:0.15
+            SmokeTimeBetweenParticles=FLOAT:0.02
+         ENDGROUP[SmokeInfo]
+
+      ENDGROUP[#14]
+
+
+      SUBGROUP[#15]
+         BreakBothAtOnce=BOOL:No
+         Children=INTARRAY:16~
+         ComponentID=INT:15
+         ComponentNameTSTRING=STRING:Main Gear
+         ComponentType=STRING:Landing Gear
+         DisplacementModifier_0to1=FLOAT:0.8
+         EffectVolume=FLOAT:1.
+         FloodFactor_0to1=FLOAT:0.9
+         FloodTime_SEC=INT:10
+         FrameNameMaster=STRING:~CS_RG
+         FrameNameSlave=STRING:~CS_LG
+         GearLengthMTR=FLOAT:0.426341
+         IsFreeCaster=BOOL:No
+         LandingGearType=INT:1
+         LocationInParentMTR=VECTOR3:0.057912,-0.574548,-0.128016
+         RotationAboutXGearDown=FLOAT:5.
+         RotationAboutXGearUp=FLOAT:2.
+         RotationAboutYGearDown=FLOAT:-41.
+         RotationAboutYGearUp=FLOAT:-45.714699
+         ServoRetract=INT:0
+         ServoRetractRev=BOOL:No
+         ServoSteer=INT:0
+         ServoSteerRev=BOOL:No
+         SteeringMaxDEG=FLOAT:0.
+         Stiffness=FLOAT:1.
+         StrengthMultiplier=FLOAT:3.
+         SymetricalAboutAxis=INT:2
+         WeightKG=FLOAT:0.226796
+
+         SUBGROUP[#16]
+            BakeStrength=FLOAT:0.
+            BreakBothAtOnce=BOOL:No
+            CamberRotation=FLOAT:0.
+            CamberThrustCoeff=FLOAT:0.1
+            Children=INTARRAY:
+            ComponentID=INT:16
+            ComponentNameTSTRING=STRING:Main Wheel
+            ComponentType=STRING:Wheel
+            DisplacementModifier_0to1=FLOAT:0.8
+            EffectVolume=FLOAT:1.
+            FloodFactor_0to1=FLOAT:0.75
+            FloodTime_SEC=INT:10
+            FrameNameMaster=STRING:~CS_RW
+            FrameNameSlave=STRING:~CS_LW
+            FrictionCoeff=FLOAT:1.
+            FrontalDragCoeff=FLOAT:1.
+            HasWheelPant=BOOL:Yes
+            LocationInParentMTR=VECTOR3:0.,0.,-0.426341
+            RollingResistanceCoeff=FLOAT:1.
+            RotationAboutY=FLOAT:0.
+            RotationAboutZ=FLOAT:0.
+            ServoBrake=INT:0
+            ServoBrakeRev=BOOL:No
+            StrengthMultiplier=FLOAT:1.
+            SymetricalAboutAxis=INT:0
+            ToeinRotation=FLOAT:0.
+            WeightKG=FLOAT:0.283495
+            WheelDiameterMTR=FLOAT:0.115188
+            WheelType=STRING:Large Foam
+            WheelWidthMTR=FLOAT:0.021082
+         ENDGROUP[#16]
+
+      ENDGROUP[#15]
+
+
+      SUBGROUP[#26]
+         Children=INTARRAY:
+         ComponentID=INT:26
+         ComponentNameTSTRING=STRING:Tail
+         ComponentType=STRING:CameraComponent
+         CurrentStabilization=INT:0
+         ExcludedFrames=STRING:
+         FixedFieldOfView=INT:90
+         ForegroundFrames=STRING:~CS_GLASS
+         GimbalFollowDeadband=FLOAT:5.
+         GimbalFollowGain=FLOAT:3.
+         GimbalFollowMaxRate=FLOAT:220.
+         GimbalFollowYaw=BOOL:Yes
+         GimbalPitchControl=INT:0
+         GimbalPitchReverse=BOOL:No
+         GimbalRotationCenter=VECTOR3:0.,0.,0.
+         GimbalRotationMaximum=VECTOR3:0.,0.,0.
+         GimbalRotationMinimum=VECTOR3:0.,0.,0.
+         GimbalStabilizionEnabled=BOOL:No
+         GimbalYawControl=INT:0
+         GimbalYawReverse=BOOL:No
+         HeadTrackingEnabled=BOOL:No
+         LocationInParentMTR=VECTOR3:0.,-1.949501,0.499872
+         MaximumFieldOfView=INT:120
+         MinimumFieldOfView=INT:30
+         NearPlaneDistanceMTR=FLOAT:0.03048
+         PanAngleDEG=FLOAT:0.
+         PanAngleSlaveDEG=FLOAT:0.
+         PitchFrame=STRING:<None>
+         RollFrame=STRING:<None>
+         RotationAngleDEG=FLOAT:0.
+         ShockMountEnabled=BOOL:No
+         ShockMountGLimit=VECTOR3:3.,3.,6.
+         ShockMountLimit=FLOAT:0.01
+         ShockMountRange=VECTOR3:0.025,0.025,0.025
+         SymetricalAboutAxis=INT:0
+         TiltAngleDEG=FLOAT:-15.
+         VRScalingPercent=FLOAT:1.
+         YawFrame=STRING:<None>
+         ZoomControlMethod=INT:2
+         ZoomServo=INT:0
+         ZoomServoRev=BOOL:No
+         ZoomServoRevSlave=BOOL:No
+         ZoomServoSlave=INT:0
+      ENDGROUP[#26]
+
+
+      SUBGROUP[#27]
+         Children=INTARRAY:
+         ComponentID=INT:27
+         ComponentNameTSTRING=STRING:Cockpit
+         ComponentType=STRING:CameraComponent
+         CurrentStabilization=INT:0
+         ExcludedFrames=STRING:
+         FixedFieldOfView=INT:90
+         ForegroundFrames=STRING:~CS_GLASS
+         GimbalFollowDeadband=FLOAT:5.
+         GimbalFollowGain=FLOAT:3.
+         GimbalFollowMaxRate=FLOAT:220.
+         GimbalFollowYaw=BOOL:Yes
+         GimbalPitchControl=INT:0
+         GimbalPitchReverse=BOOL:No
+         GimbalRotationCenter=VECTOR3:0.,0.,0.
+         GimbalRotationMaximum=VECTOR3:0.,0.,0.
+         GimbalRotationMinimum=VECTOR3:0.,0.,0.
+         GimbalStabilizionEnabled=BOOL:No
+         GimbalYawControl=INT:0
+         GimbalYawReverse=BOOL:No
+         HeadTrackingEnabled=BOOL:No
+         LocationInParentMTR=VECTOR3:0.,-1.177442,0.130454
+         MaximumFieldOfView=INT:120
+         MinimumFieldOfView=INT:30
+         NearPlaneDistanceMTR=FLOAT:0.03048
+         PanAngleDEG=FLOAT:0.
+         PanAngleSlaveDEG=FLOAT:0.
+         PitchFrame=STRING:<None>
+         RollFrame=STRING:<None>
+         RotationAngleDEG=FLOAT:0.
+         ShockMountEnabled=BOOL:No
+         ShockMountGLimit=VECTOR3:3.,3.,6.
+         ShockMountLimit=FLOAT:0.01
+         ShockMountRange=VECTOR3:0.025,0.025,0.025
+         SymetricalAboutAxis=INT:0
+         TiltAngleDEG=FLOAT:0.
+         VRScalingPercent=FLOAT:0.32
+         YawFrame=STRING:<None>
+         ZoomControlMethod=INT:2
+         ZoomServo=INT:0
+         ZoomServoRev=BOOL:No
+         ZoomServoRevSlave=BOOL:No
+         ZoomServoSlave=INT:0
+      ENDGROUP[#27]
+
+
+      SUBGROUP[#28]
+         Children=INTARRAY:
+         ComponentID=INT:28
+         ComponentNameTSTRING=STRING:Rear
+         ComponentType=STRING:CameraComponent
+         CurrentStabilization=INT:0
+         ExcludedFrames=STRING:
+         FixedFieldOfView=INT:90
+         ForegroundFrames=STRING:
+         GimbalFollowDeadband=FLOAT:5.
+         GimbalFollowGain=FLOAT:3.
+         GimbalFollowMaxRate=FLOAT:220.
+         GimbalFollowYaw=BOOL:Yes
+         GimbalPitchControl=INT:0
+         GimbalPitchReverse=BOOL:No
+         GimbalRotationCenter=VECTOR3:0.,0.,0.
+         GimbalRotationMaximum=VECTOR3:0.,0.,0.
+         GimbalRotationMinimum=VECTOR3:0.,0.,0.
+         GimbalStabilizionEnabled=BOOL:No
+         GimbalYawControl=INT:0
+         GimbalYawReverse=BOOL:No
+         HeadTrackingEnabled=BOOL:No
+         LocationInParentMTR=VECTOR3:-0.280416,0.458419,0.149962
+         MaximumFieldOfView=INT:120
+         MinimumFieldOfView=INT:30
+         NearPlaneDistanceMTR=FLOAT:0.03048
+         PanAngleDEG=FLOAT:175.
+         PanAngleSlaveDEG=FLOAT:0.
+         PitchFrame=STRING:<None>
+         RollFrame=STRING:<None>
+         RotationAngleDEG=FLOAT:0.
+         ShockMountEnabled=BOOL:No
+         ShockMountGLimit=VECTOR3:3.,3.,6.
+         ShockMountLimit=FLOAT:0.01
+         ShockMountRange=VECTOR3:0.025,0.025,0.025
+         SymetricalAboutAxis=INT:0
+         TiltAngleDEG=FLOAT:-10.
+         VRScalingPercent=FLOAT:1.
+         YawFrame=STRING:<None>
+         ZoomControlMethod=INT:2
+         ZoomServo=INT:0
+         ZoomServoRev=BOOL:No
+         ZoomServoRevSlave=BOOL:No
+         ZoomServoSlave=INT:0
+      ENDGROUP[#28]
+
+
+      SUBGROUP[#29]
+         AerodynamicsPercent=FLOAT:1.
+         AirfoilSide=STRING:NACA 0016
+         AirfoilTop=STRING:NACA 0016
+         AspectRatioFactor=FLOAT:1.
+         BreakBothAtOnce=BOOL:No
+         Children=INTARRAY:
+         ComponentID=INT:29
+         ComponentNameTSTRING=STRING:cowl
+         ComponentType=STRING:Detachable
+         DetachmentServoMaster=INT:0
+         DetachmentServoSlave=INT:0
+         DisplacementModifier_0to1=FLOAT:0.8
+         EffectVolume=FLOAT:1.
+         FloodFactor_0to1=FLOAT:0.1
+         FloodTime_SEC=INT:10
+         FrameNameMaster=STRING:~CS_COWL
+         FrameNameSlave=STRING:<None>
+         FrontalDragModification=FLOAT:1.
+         FuseCenterOfLift=FLOAT:1.
+         FuseCenterOfLiftMod_Side=FLOAT:0.
+         FuseCenterOfLiftMod_Top=FLOAT:0.
+         FuseDimensionMTR=VECTOR3:0.32258,0.34036,0.30226
+         LocationInParentMTR=VECTOR3:0.,0.,-0.064008
+         OffsetMTR=VECTOR3:0.,0.,0.
+         ParasiticDragFactor=FLOAT:1.
+         PostStallDragFactor=FLOAT:1.
+         PostStallMomentFactor=FLOAT:1.
+         SnapRollBoostFactor=FLOAT:1.
+         StallSeverity_000=FLOAT:1.
+         StrengthMultiplier=FLOAT:1.
+         SymetricalAboutAxis=INT:0
+         WeightKG=FLOAT:0.340194
+         WettedFuselageScale=VECTOR3:1.,1.,1.
+      ENDGROUP[#29]
+
+
+      SUBGROUP[#30]
+         BreakBothAtOnce=BOOL:No
+         Children=INTARRAY:31~
+         ComponentID=INT:30
+         ComponentNameTSTRING=STRING:Tail Gear
+         ComponentType=STRING:Landing Gear
+         DisplacementModifier_0to1=FLOAT:0.8
+         EffectVolume=FLOAT:1.
+         FloodFactor_0to1=FLOAT:0.9
+         FloodTime_SEC=INT:10
+         FrameNameMaster=STRING:~CS_SG
+         FrameNameSlave=STRING:<None>
+         GearLengthMTR=FLOAT:0.095
+         IsFreeCaster=BOOL:No
+         LandingGearType=INT:0
+         LocationInParentMTR=VECTOR3:0.,-2.1336,-0.126797
+         RotationAboutXGearDown=FLOAT:-56.
+         RotationAboutXGearUp=FLOAT:0.
+         RotationAboutYGearDown=FLOAT:0.
+         RotationAboutYGearUp=FLOAT:0.
+         ServoRetract=INT:0
+         ServoRetractRev=BOOL:No
+         ServoSteer=INT:103
+         ServoSteerRev=BOOL:No
+         SteeringMaxDEG=FLOAT:56.
+         Stiffness=FLOAT:1.
+         StrengthMultiplier=FLOAT:1.
+         SymetricalAboutAxis=INT:0
+         WeightKG=FLOAT:0.070874
+
+         SUBGROUP[#31]
+            BakeStrength=FLOAT:1.
+            BreakBothAtOnce=BOOL:No
+            CamberRotation=FLOAT:0.
+            CamberThrustCoeff=FLOAT:0.01
+            Children=INTARRAY:
+            ComponentID=INT:31
+            ComponentNameTSTRING=STRING:Wheel
+            ComponentType=STRING:Wheel
+            DisplacementModifier_0to1=FLOAT:0.8
+            EffectVolume=FLOAT:1.
+            FloodFactor_0to1=FLOAT:0.75
+            FloodTime_SEC=INT:10
+            FrameNameMaster=STRING:~CS_SW
+            FrameNameSlave=STRING:<None>
+            FrictionCoeff=FLOAT:1.
+            FrontalDragCoeff=FLOAT:1.
+            HasWheelPant=BOOL:No
+            LocationInParentMTR=VECTOR3:0.,0.,-0.095
+            RollingResistanceCoeff=FLOAT:1.
+            ServoBrake=INT:0
+            ServoBrakeRev=BOOL:No
+            StrengthMultiplier=FLOAT:1.
+            SymetricalAboutAxis=INT:0
+            ToeinRotation=FLOAT:0.
+            WeightKG=FLOAT:0.025515
+            WheelDiameterMTR=FLOAT:0.024
+            WheelType=STRING:Rubber Tire
+            WheelWidthMTR=FLOAT:0.01
+         ENDGROUP[#31]
+
+      ENDGROUP[#30]
+
+
+      SUBGROUP[#32]
+         AerodynamicsPercent=FLOAT:1.
+         AirfoilSide=STRING:NACA 0016
+         AirfoilTop=STRING:NACA 0016
+         AspectRatioFactor=FLOAT:1.
+         BreakBothAtOnce=BOOL:No
+         Children=INTARRAY:
+         ComponentID=INT:32
+         ComponentNameTSTRING=STRING:Canopy
+         ComponentType=STRING:Detachable
+         DetachmentServoMaster=INT:0
+         DetachmentServoSlave=INT:0
+         DisplacementModifier_0to1=FLOAT:0.8
+         EffectVolume=FLOAT:1.
+         FloodFactor_0to1=FLOAT:0.1
+         FloodTime_SEC=INT:10
+         FrameNameMaster=STRING:~CS_CANOPY
+         FrameNameSlave=STRING:<None>
+         FrontalDragModification=FLOAT:1.
+         FuseCenterOfLift=FLOAT:1.
+         FuseCenterOfLiftMod_Side=FLOAT:0.
+         FuseCenterOfLiftMod_Top=FLOAT:0.
+         FuseDimensionMTR=VECTOR3:0.32258,0.92964,0.21082
+         LocationInParentMTR=VECTOR3:0.,-0.346862,0.119482
+         OffsetMTR=VECTOR3:0.,0.,0.
+         ParasiticDragFactor=FLOAT:1.
+         PostStallDragFactor=FLOAT:1.
+         PostStallMomentFactor=FLOAT:1.
+         SnapRollBoostFactor=FLOAT:1.
+         StallSeverity_000=FLOAT:1.
+         StrengthMultiplier=FLOAT:1.
+         SymetricalAboutAxis=INT:0
+         WeightKG=FLOAT:0.184272
+         WettedFuselageScale=VECTOR3:1.,1.,1.
+      ENDGROUP[#32]
+
+
+      SUBGROUP[#33]
+         AerodynamicsPercent=FLOAT:0.
+         AirfoilSide=STRING:NACA 0016
+         AirfoilTop=STRING:NACA 0016
+         AspectRatioFactor=FLOAT:1.
+         BreakBothAtOnce=BOOL:No
+         Children=INTARRAY:
+         ComponentID=INT:33
+         ComponentNameTSTRING=STRING:pilot
+         ComponentType=STRING:MovablePod
+         DisplacementModifier_0to1=FLOAT:0.8
+         EffectVolume=FLOAT:1.
+         FloodFactor_0to1=FLOAT:0.1
+         FloodTime_SEC=INT:10
+         FrameNameMaster=STRING:~CS_HEAD
+         FrameNameSlave=STRING:<None>
+         FrontalDragModification=FLOAT:1.
+         FuseCenterOfLift=FLOAT:1.
+         FuseCenterOfLiftMod_Side=FLOAT:0.
+         FuseCenterOfLiftMod_Top=FLOAT:0.
+         FuseDimensionMTR=VECTOR3:0.01016,0.01016,0.01016
+         LocationInParentMTR=VECTOR3:0.,-1.114958,0.131674
+         OffsetMTR=VECTOR3:0.,0.,0.
+         ParasiticDragFactor=FLOAT:1.
+         PostStallDragFactor=FLOAT:1.
+         PostStallMomentFactor=FLOAT:1.
+         ReverseXRotationForSlave=BOOL:Yes
+         ReverseYRotationForSlave=BOOL:Yes
+         ReverseZRotationForSlave=BOOL:Yes
+         RotationCenterDEG=VECTOR3:0.,0.,0.
+         RotationMaxDEG=VECTOR3:20.,0.,35.
+         RotationMinDEG=VECTOR3:-20.,0.,-35.
+         SnapRollBoostFactor=FLOAT:1.
+         StallSeverity_000=FLOAT:1.
+         StrengthMultiplier=FLOAT:1.
+         SymetricalAboutAxis=INT:0
+         WeightKG=FLOAT:0.
+         WettedFuselageScale=VECTOR3:1.,1.,1.
+         xServoRotationAboutMaster=INT:102
+         xServoRotationAboutMasterRev=BOOL:Yes
+         xServoRotationAboutSlave=INT:0
+         xServoRotationAboutSlaveRev=BOOL:No
+         yServoRotationAboutMaster=INT:0
+         yServoRotationAboutMasterRev=BOOL:No
+         yServoRotationAboutSlave=INT:0
+         yServoRotationAboutSlaveRev=BOOL:No
+         zServoRotationAboutMaster=INT:100
+         zServoRotationAboutMasterRev=BOOL:Yes
+         zServoRotationAboutSlave=INT:0
+         zServoRotationAboutSlaveRev=BOOL:No
+      ENDGROUP[#33]
+
+   ENDGROUP[#2]
+
+
+   SUBGROUP[#3]
+      CapacityOZ=FLOAT:24.
+      Children=INTARRAY:
+      ComponentID=INT:3
+      ComponentNameTSTRING=STRING:Main Fuel Tank
+      ComponentType=STRING:FuelStoredEnergy
+      FuelTankHeight=FLOAT:0.125886
+      FuelTankMass=FLOAT:0.036854
+      FuelTankSize=FLOAT:20.
+      FuelTankWidth=FLOAT:0.068545
+      LocationInParentMTR=VECTOR3:0.,-0.031699,0.
+      SymetricalAboutAxis=INT:0
+   ENDGROUP[#3]
+
+
+   SUBGROUP[#4]
+      CellType=STRING:Sanyo KR-1000AE
+      Children=INTARRAY:
+      ComponentID=INT:4
+      ComponentNameTSTRING=STRING:Main Battery
+      ComponentType=STRING:BatteryStoredEnergy
+      NumCellsInParallel=INT:1
+      NumCellsInSeries=INT:7
+      SymetricalAboutAxis=INT:0
+   ENDGROUP[#4]
+
+
+   SUBGROUP[#5]
+      AirfoilAtRoot=STRING:NACA 0018
+      AirfoilAtTip=STRING:NACA 0016
+      BreakBothAtOnce=BOOL:No
+      Children=INTARRAY:
+      ChordAtRootMTR=FLOAT:0.632757
+      ChordAtTipMTR=FLOAT:0.303282
+      ComponentID=INT:5
+      ComponentNameTSTRING=STRING:Main Wing
+      ComponentType=STRING:Wing
+      ControlSurfaces=INTARRAY:6~
+      DisplacementModifier_0to1=FLOAT:0.8
+      EffectVolume=FLOAT:1.
+      FloodFactor_0to1=FLOAT:0.15
+      FloodTime_SEC=INT:120
+      FrameNameMaster=STRING:~CS_RMW
+      FrameNameSlave=STRING:~CS_LMW
+      LeadingEdgeSweepAngleDEG=FLOAT:4.
+      LengthMTR=FLOAT:1.239844
+      LocationInParentMTR=VECTOR3:0.117348,0.180746,-0.001829
+      OverallWingLift=FLOAT:1.38
+      OverallWingLift_v0600=FLOAT:1.
+      ParasiticDragFactor=FLOAT:1.
+      PostStallDragFactor=FLOAT:1.
+      PostStallLiftFactor=FLOAT:1.
+      PostStallMomentFactor=FLOAT:1.
+      RotationAboutYDEG=FLOAT:0.
+      SnapRollBoostFactor=FLOAT:1.
+      SpanLengthMTR=FLOAT:1.152652
+      StallSeverity=FLOAT:0.
+      StallSeverity_000=FLOAT:1.
+      StrengthMultiplier=FLOAT:1.
+      SubComponent=STRING:
+      SymetricalAboutAxis=INT:2
+      WashoutAtTipDEG=FLOAT:0.
+      WeightKG=FLOAT:0.680389
+      WingEffec=FLOAT:0.9
+      WingIncedenceDEG=FLOAT:0.5
+
+      SUBGROUP[#6]
+         BlowbackFactor=FLOAT:0.
+         ControlSurfaceID=INT:6
+         ControlSurfaceNameTSTRING=STRING:Aileron
+         DeflectionCenterDEG=FLOAT:0.
+         DeflectionDownDEG=FLOAT:-65.
+         DeflectionUpDEG=FLOAT:65.
+         DistanceToTipMTR=FLOAT:0.
+         FrameNameMaster=STRING:~CS_RMA
+         FrameNameSlave=STRING:~CS_LMA
+         IsSpoiler=BOOL:No
+         LengthMTR=FLOAT:1.3114
+         PercentOfChordTowardsRoot=FLOAT:0.3
+         PercentOfChordTowardsTip=FLOAT:0.44
+         ServeSlaveRev=BOOL:No
+         ServoMaster=INT:100
+         ServoMasterRev=BOOL:Yes
+         ServoSlave=INT:100
+         ServoSlaveRev=BOOL:Yes
+      ENDGROUP[#6]
+
+   ENDGROUP[#5]
+
+
+   SUBGROUP[#7]
+      AirfoilAtRoot=STRING:NACA 0013
+      AirfoilAtTip=STRING:NACA 0012
+      BreakBothAtOnce=BOOL:No
+      Children=INTARRAY:
+      ChordAtRootMTR=FLOAT:0.3848
+      ChordAtTipMTR=FLOAT:0.26828
+      ComponentID=INT:7
+      ComponentNameTSTRING=STRING:Horizontal Tail
+      ComponentType=STRING:Wing
+      ControlSurfaces=INTARRAY:8~
+      DisplacementModifier_0to1=FLOAT:0.8
+      EffectVolume=FLOAT:1.
+      FloodFactor_0to1=FLOAT:0.15
+      FloodTime_SEC=INT:120
+      FrameNameMaster=STRING:~CS_RMHS
+      FrameNameSlave=STRING:~CS_LMHS
+      LeadingEdgeSweepAngleDEG=FLOAT:6.9
+      LengthMTR=FLOAT:0.542409
+      LocationInParentMTR=VECTOR3:0.,-1.279246,0.001524
+      OverallWingLift=FLOAT:1.38
+      OverallWingLift_v0600=FLOAT:1.
+      ParasiticDragFactor=FLOAT:1.
+      PostStallDragFactor=FLOAT:1.
+      PostStallLiftFactor=FLOAT:1.
+      PostStallMomentFactor=FLOAT:1.
+      RotationAboutYDEG=FLOAT:0.
+      SnapRollBoostFactor=FLOAT:1.
+      SpanLengthMTR=FLOAT:0.505968
+      StallSeverity=FLOAT:0.
+      StallSeverity_000=FLOAT:1.
+      StrengthMultiplier=FLOAT:2.
+      SubComponent=STRING:
+      SymetricalAboutAxis=INT:2
+      WashoutAtTipDEG=FLOAT:0.
+      WeightKG=FLOAT:0.283495
+      WingEffec=FLOAT:0.9
+      WingIncedenceDEG=FLOAT:0.2
+
+      SUBGROUP[#8]
+         BlowbackFactor=FLOAT:0.
+         ControlSurfaceID=INT:8
+         ControlSurfaceNameTSTRING=STRING:Elevator
+         DeflectionCenterDEG=FLOAT:0.
+         DeflectionDownDEG=FLOAT:-50.
+         DeflectionUpDEG=FLOAT:50.
+         DistanceToTipMTR=FLOAT:0.
+         FrameNameMaster=STRING:~CS_RME
+         FrameNameSlave=STRING:~CS_LME
+         IsSpoiler=BOOL:No
+         LengthMTR=FLOAT:0.505968
+         PercentOfChordTowardsRoot=FLOAT:0.57
+         PercentOfChordTowardsTip=FLOAT:0.61
+         ServeSlaveRev=BOOL:No
+         ServoMaster=INT:102
+         ServoMasterRev=BOOL:No
+         ServoSlave=INT:102
+         ServoSlaveRev=BOOL:No
+      ENDGROUP[#8]
+
+   ENDGROUP[#7]
+
+
+   SUBGROUP[#9]
+      AirfoilAtRoot=STRING:NACA 0013
+      AirfoilAtTip=STRING:NACA 0011
+      BreakBothAtOnce=BOOL:No
+      Children=INTARRAY:
+      ChordAtRootMTR=FLOAT:0.53752
+      ChordAtTipMTR=FLOAT:0.19844
+      ComponentID=INT:9
+      ComponentNameTSTRING=STRING:Vertical Tail
+      ComponentType=STRING:Wing
+      ControlSurfaces=INTARRAY:10~
+      DisplacementModifier_0to1=FLOAT:0.8
+      EffectVolume=FLOAT:1.
+      FloodFactor_0to1=FLOAT:0.15
+      FloodTime_SEC=INT:120
+      FrameNameMaster=STRING:~CS_MMVS
+      FrameNameSlave=STRING:<None>
+      LeadingEdgeSweepAngleDEG=FLOAT:19.300011
+      LengthMTR=FLOAT:0.5026
+      LocationInParentMTR=VECTOR3:0.,-1.27193,-0.080772
+      OverallWingLift=FLOAT:1.38
+      OverallWingLift_v0600=FLOAT:1.
+      ParasiticDragFactor=FLOAT:1.
+      PostStallDragFactor=FLOAT:1.
+      PostStallLiftFactor=FLOAT:1.
+      PostStallMomentFactor=FLOAT:1.
+      RotationAboutYDEG=FLOAT:90.
+      SnapRollBoostFactor=FLOAT:1.
+      SpanLengthMTR=FLOAT:0.4953
+      StallSeverity=FLOAT:0.
+      StallSeverity_000=FLOAT:1.
+      StrengthMultiplier=FLOAT:2.
+      SubComponent=STRING:
+      SymetricalAboutAxis=INT:0
+      WashoutAtTipDEG=FLOAT:0.
+      WeightKG=FLOAT:0.099223
+      WingEffec=FLOAT:0.9
+      WingIncedenceDEG=FLOAT:-0.125
+
+      SUBGROUP[#10]
+         BlowbackFactor=FLOAT:0.
+         ControlSurfaceID=INT:10
+         ControlSurfaceNameTSTRING=STRING:Rudder
+         DeflectionCenterDEG=FLOAT:0.
+         DeflectionDownDEG=FLOAT:-40.
+         DeflectionUpDEG=FLOAT:40.
+         DistanceToTipMTR=FLOAT:0.
+         FrameNameMaster=STRING:~CS_MMR
+         FrameNameSlave=STRING:<None>
+         IsSpoiler=BOOL:No
+         LengthMTR=FLOAT:0.51022
+         PercentOfChordTowardsRoot=FLOAT:0.62
+         PercentOfChordTowardsTip=FLOAT:0.79
+         ServeSlaveRev=BOOL:No
+         ServoMaster=INT:103
+         ServoMasterRev=BOOL:No
+         ServoSlave=INT:103
+         ServoSlaveRev=BOOL:No
+      ENDGROUP[#10]
+
+   ENDGROUP[#9]
+
+
+[PlaneData]
+PLNVersion=INT:3
+
+[Transmitter]
+UseOwnRadio=BOOL:No
+UseSoftwareRadio=BOOL:Yes

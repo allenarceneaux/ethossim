@@ -1,0 +1,15 @@
+
+
+[Main]
+AppVersionBuild=UINT64:800056
+BaseVehicle=STRING:Extra_NG
+BlurEnabled=BOOL:No
+DDSFileName=STRING:C:\Users\UserFriendly\Documents\RealFlight 8\Vehicles\CustomModels\Extra_NG\extra_ng.dds
+GlowEnabled=BOOL:No
+NormalMap=STRING:C:\Users\UserFriendly\Documents\RealFlight 8\Vehicles\CustomModels\Extra_NG\extra_ng_n.tga
+Reflectivity=FLOAT:0.35
+Specular=FLOAT:1.
+SpecularMap=STRING:C:\Users\UserFriendly\Documents\RealFlight 8\Vehicles\CustomModels\Extra_NG\extra_ng_s.tga
+TGAFileName=STRING:C:\Users\UserFriendly\Documents\RealFlight 8\Vehicles\CustomModels\Extra_NG\extra_ng.tga
+TexturePath=STRING:C:\Users\UserFriendly\Documents\RealFlight 8\Vehicles\CustomModels\Extra_NG
+Version=INT:1

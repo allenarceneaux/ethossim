@@ -1,0 +1,14 @@
+
+
+[RenderInfo]
+DefaultColorScheme=STRING:extra_ng
+RealFlightG3Override=STRING:
+XK_FileName=STRING:C:\Users\UserFriendly\Documents\RealFlight 8\Vehicles\CustomModels\Extra_NG\Extra_NG.kex
+
+[Main]
+AppVersionBuild=UINT64:800056
+Version=INT:1
+
+[BaseInfo]
+KnifeEdgeOnly=BOOL:No
+Name_TSTRING=STRING:Extra_NG
