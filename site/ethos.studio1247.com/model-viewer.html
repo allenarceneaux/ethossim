@@ -297,6 +297,18 @@
               <label><input id="flip-rudder" type="checkbox" /> Flip</label>
               <span></span>
             </div>
+            <div class="mapper-row">
+              <strong>Ele Axis</strong>
+              <select id="axis-elevator"></select>
+              <label><input id="flip-elevator" type="checkbox" /> Flip</label>
+              <span></span>
+            </div>
+            <div class="mapper-row">
+              <strong>Flp Axis</strong>
+              <select id="axis-flap"></select>
+              <label><input id="flip-flap" type="checkbox" /> Flip</label>
+              <span></span>
+            </div>
             <div class="mapper-row surface-row">
               <strong>Aileron</strong>
               <div class="map-pair">
@@ -339,6 +351,17 @@
               <div class="map-pair">
                 <select id="map-flaps-2"></select>
                 <label><input id="inv-flaps-2" type="checkbox" /> Inv</label>
+              </div>
+            </div>
+            <div class="mapper-row surface-row">
+              <strong>Nozzle</strong>
+              <div class="map-pair">
+                <select id="map-nozzle-1"></select>
+                <label><input id="inv-nozzle-1" type="checkbox" /> P Inv</label>
+              </div>
+              <div class="map-pair">
+                <select id="map-nozzle-2"></select>
+                <label><input id="inv-nozzle-2" type="checkbox" /> Y Inv</label>
               </div>
             </div>
           </div>
@@ -421,6 +444,20 @@
             aileronAxis: "x",
             aileronSign: 1,
           },
+          {
+            id: "ares",
+            label: "Ares",
+            modelUrl: "/assets/models/Ares.glb",
+            textureUrl: null,
+            rudderAxis: "y",
+            rudderSign: 1,
+            aileronAxis: "z",
+            aileronSign: 1,
+            elevatorAxis: "z",
+            elevatorSign: 1,
+            flapAxis: "z",
+            flapSign: 1,
+          },
         ];
         const DEFAULT_PLANE_ID = "auto";
         const PLANE_BY_ID = Object.fromEntries(
@@ -432,6 +469,7 @@
           elevator: [2, 0],
           rudder: [4, 0],
           flaps: [8, 9],
+          nozzle: [0, 0],
         };
         const CHANNEL_ORDER_PRESETS = {
           aetr: [4, 3, 2, 1, 5, 6, 7, 8, 9, 10],
@@ -443,6 +481,7 @@
           elevator: [false, false],
           rudder: [false, false],
           flaps: [false, false],
+          nozzle: [false, false],
         };
 
         const SURFACE_NAMES = {
@@ -477,6 +516,7 @@
           rudder: ["rudder", "~cs_mmr"],
           flapL: ["flap_l", "flapl", "left_flap", "flap-left", "~cs_lmf"],
           flapR: ["flap_r", "flapr", "right_flap", "flap-right", "~cs_rmf"],
+          nozzle: ["nozzle", "vector", "thrust_vector", "tv_nozzle"],
         };
 
         const DEG = Math.PI / 180;
@@ -485,6 +525,8 @@
           elevator: 20 * DEG,
           rudder: 28 * DEG,
           flaps: 30 * DEG,
+          nozzlePitch: 35 * DEG,
+          nozzleYaw: 35 * DEG,
         };
 
         const container = document.getElementById("viewer");
@@ -508,6 +550,10 @@
         const axisRudderSelect = document.getElementById("axis-rudder");
         const flipAileron = document.getElementById("flip-aileron");
         const flipRudder = document.getElementById("flip-rudder");
+        const axisElevatorSelect = document.getElementById("axis-elevator");
+        const axisFlapSelect = document.getElementById("axis-flap");
+        const flipElevator = document.getElementById("flip-elevator");
+        const flipFlap = document.getElementById("flip-flap");
         const mapperSelects = {
           aileron: [
             document.getElementById("map-aileron-1"),
@@ -524,6 +570,10 @@
           flaps: [
             document.getElementById("map-flaps-1"),
             document.getElementById("map-flaps-2"),
+          ],
+          nozzle: [
+            document.getElementById("map-nozzle-1"),
+            document.getElementById("map-nozzle-2"),
           ],
         };
         const mapperInvertChannels = {
@@ -542,6 +592,10 @@
           flaps: [
             document.getElementById("inv-flaps-1"),
             document.getElementById("inv-flaps-2"),
+          ],
+          nozzle: [
+            document.getElementById("inv-nozzle-1"),
+            document.getElementById("inv-nozzle-2"),
           ],
         };
 
@@ -682,6 +736,7 @@
           rudder: null,
           flapL: null,
           flapR: null,
+          nozzle: null,
         };
 
         function getQueryParam(name) {
@@ -734,11 +789,21 @@
               typeof stored.aileronSign === "number"
                 ? stored.aileronSign
                 : plane.aileronSign || 1,
+            elevatorAxis: stored.elevatorAxis || plane.elevatorAxis || "x",
+            elevatorSign:
+              typeof stored.elevatorSign === "number"
+                ? stored.elevatorSign
+                : plane.elevatorSign || 1,
             rudderAxis: stored.rudderAxis || plane.rudderAxis || "y",
             rudderSign:
               typeof stored.rudderSign === "number"
                 ? stored.rudderSign
                 : plane.rudderSign || 1,
+            flapAxis: stored.flapAxis || plane.flapAxis || "x",
+            flapSign:
+              typeof stored.flapSign === "number"
+                ? stored.flapSign
+                : plane.flapSign || 1,
           };
         }
 
@@ -746,6 +811,8 @@
           const axes = ["x", "y", "z"];
           axisAileronSelect.textContent = "";
           axisRudderSelect.textContent = "";
+          axisElevatorSelect.textContent = "";
+          axisFlapSelect.textContent = "";
           for (const axis of axes) {
             const optA = document.createElement("option");
             optA.value = axis;
@@ -755,21 +822,42 @@
             optR.value = axis;
             optR.textContent = axis.toUpperCase();
             axisRudderSelect.appendChild(optR);
+            const optE = document.createElement("option");
+            optE.value = axis;
+            optE.textContent = axis.toUpperCase();
+            axisElevatorSelect.appendChild(optE);
+            const optF = document.createElement("option");
+            optF.value = axis;
+            optF.textContent = axis.toUpperCase();
+            axisFlapSelect.appendChild(optF);
           }
 
           const tuning = getPlaneTuning(plane);
+          const current = loadPlaneTuning();
+          if (!current[plane.id]) {
+            current[plane.id] = { ...tuning };
+            savePlaneTuning(current);
+          }
           axisAileronSelect.value = tuning.aileronAxis;
           axisRudderSelect.value = tuning.rudderAxis;
+          axisElevatorSelect.value = tuning.elevatorAxis;
+          axisFlapSelect.value = tuning.flapAxis;
           flipAileron.checked = tuning.aileronSign === -1;
           flipRudder.checked = tuning.rudderSign === -1;
+          flipElevator.checked = tuning.elevatorSign === -1;
+          flipFlap.checked = tuning.flapSign === -1;
 
           const update = () => {
             const current = loadPlaneTuning();
             current[plane.id] = {
               aileronAxis: axisAileronSelect.value,
               aileronSign: flipAileron.checked ? -1 : 1,
+              elevatorAxis: axisElevatorSelect.value,
+              elevatorSign: flipElevator.checked ? -1 : 1,
               rudderAxis: axisRudderSelect.value,
               rudderSign: flipRudder.checked ? -1 : 1,
+              flapAxis: axisFlapSelect.value,
+              flapSign: flipFlap.checked ? -1 : 1,
             };
             savePlaneTuning(current);
           };
@@ -778,6 +866,10 @@
           axisRudderSelect.onchange = update;
           flipAileron.onchange = update;
           flipRudder.onchange = update;
+          axisElevatorSelect.onchange = update;
+          axisFlapSelect.onchange = update;
+          flipElevator.onchange = update;
+          flipFlap.onchange = update;
         }
 
         function resolvePlaneByUrl(url) {
@@ -949,6 +1041,7 @@
             rudder: findByName(root, SURFACE_NAMES.rudder),
             flapL: findByName(root, SURFACE_NAMES.flapL),
             flapR: findByName(root, SURFACE_NAMES.flapR),
+            nozzle: findByName(root, SURFACE_NAMES.nozzle),
           };
           useFallbackSurfaces = !Object.values(surfaceRefs).some(Boolean);
         }
@@ -1384,6 +1477,18 @@
             channelMap.channels.flaps,
             channelMap.invertChannels.flaps,
           );
+          const nozzlePitch = resolveChannelValue(
+            channelMap.channels.nozzle,
+            channelMap.invertChannels.nozzle,
+            0,
+            0,
+          );
+          const nozzleYaw = resolveChannelValue(
+            channelMap.channels.nozzle,
+            channelMap.invertChannels.nozzle,
+            1,
+            0,
+          );
 
           const aileronLeftValue = aileronPair.left;
           const aileronRightValue = aileronPair.right;
@@ -1419,13 +1524,13 @@
           );
           setAxisRotation(
             surfaceRefs.elevatorL,
-            "x",
-            elevatorLeftValue * DEFLECTION.elevator,
+            tuning.elevatorAxis || "x",
+            elevatorLeftValue * DEFLECTION.elevator * (tuning.elevatorSign ?? 1),
           );
           setAxisRotation(
             surfaceRefs.elevatorR,
-            "x",
-            elevatorRightValue * DEFLECTION.elevator,
+            tuning.elevatorAxis || "x",
+            elevatorRightValue * DEFLECTION.elevator * (tuning.elevatorSign ?? 1),
           );
           const rudderAxis = tuning.rudderAxis || "y";
           const rudderSign = tuning.rudderSign ?? 1;
@@ -1434,8 +1539,20 @@
             rudderAxis,
             rudderValue * DEFLECTION.rudder * rudderSign,
           );
-          setAxisRotation(surfaceRefs.flapL, "x", flapLeft * DEFLECTION.flaps);
-          setAxisRotation(surfaceRefs.flapR, "x", flapRight * DEFLECTION.flaps);
+          const flapAxis = tuning.flapAxis || "x";
+          const flapSign = tuning.flapSign ?? 1;
+          setAxisRotation(surfaceRefs.flapL, flapAxis, flapLeft * DEFLECTION.flaps * flapSign);
+          setAxisRotation(surfaceRefs.flapR, flapAxis, flapRight * DEFLECTION.flaps * flapSign);
+          setAxisRotation(
+            surfaceRefs.nozzle,
+            "z",
+            nozzlePitch * DEFLECTION.nozzlePitch,
+          );
+          setAxisRotation(
+            surfaceRefs.nozzle,
+            "y",
+            nozzleYaw * DEFLECTION.nozzleYaw,
+          );
         }
 
         function buildProceduralModel() {
