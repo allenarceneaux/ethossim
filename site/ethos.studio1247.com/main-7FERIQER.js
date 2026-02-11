@@ -22792,6 +22792,7 @@ var Wt = class n {
     e && e.ccall("loadCustomTranslations", "void", ["string"], [t]);
   }
   log(t) {
+    if (typeof t === "string" && t.includes("Task Wakeup")) return;
     (console.log(t),
       this.consoleOutput.update(
         (e) =>

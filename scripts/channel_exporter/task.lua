@@ -4,8 +4,6 @@
 local N_CHANS = 16
 local WRITE_INTERVAL = 0.1
 local lastWrite = 0
-local TICK_INTERVAL = 1.0
-local lastTick = 0
 local config = { taskName = "Channel Exporter", taskKey = "chanexp" }
 
 local function writeInit(message)
@@ -69,18 +67,6 @@ local function writeChannels()
   f:close()
 end
 
-local function writeTick(now)
-  local f = io.open("RADIO:/logs/chanexp_tick.txt", "w")
-  if not f then
-    f = io.open("LOGS:/chanexp_tick.txt", "w")
-  end
-  if not f then
-    return
-  end
-  f:write(string.format("tick %.2f\n", now))
-  f:close()
-end
-
 local function taskWakeup()
   local now = os.clock()
   if now - lastWrite < WRITE_INTERVAL then
@@ -88,10 +74,6 @@ local function taskWakeup()
   end
   lastWrite = now
   writeChannels()
-  if now - lastTick >= TICK_INTERVAL then
-    lastTick = now
-    writeTick(now)
-  end
 end
 
 local function init()
