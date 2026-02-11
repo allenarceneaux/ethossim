@@ -13580,7 +13580,13 @@ var Sp = class n {
           if (s.dir) t.mkdirTree(`${i}/${r}`);
           else {
             let a = yield s.async("uint8array");
-            t.writeFile(`${i}/${r}`, a);
+            let l = `${i}/${r}`;
+            let d = l.lastIndexOf("/");
+            if (d > 0)
+              try {
+                t.mkdirTree(l.slice(0, d));
+              } catch {}
+            t.writeFile(l, a);
           }
         }
       return (yield tv(t, !1), o);
@@ -22577,6 +22583,9 @@ var Wt = class n {
                 g = [];
               for (let f = 0; f < u; f++) g.push(m[f]);
               this.switchesPosition.set(g);
+              try {
+                window.__ethosSimSwitchesPosition = g;
+              } catch {}
             }),
             (a.setFunctionSwitchesState = (h, u) => {
               let m = new Int8Array(a.HEAP8.buffer, h, u),
@@ -22592,6 +22601,81 @@ var Wt = class n {
               this.trimsValue.set(g);
             }),
             this.Module.set(a));
+          const board = e.board;
+          try {
+            window.__ethosSimBoard = board;
+          } catch {}
+          try {
+            if ("_setModelJsonNeeded" in a) {
+              a.ccall("setModelJsonNeeded", "void", ["boolean"], [!0]);
+              window.__ethosSimModelJsonRequested = !0;
+            }
+          } catch {}
+          try {
+            if (window.__ethosSimChannelPoller)
+              clearInterval(window.__ethosSimChannelPoller);
+            const logPaths = [
+              `/persist/${board}/ethos_channels.json`,
+              `/persist/${board}/logs/ethos_channels.json`,
+              `/persist/${board}/LOGS/ethos_channels.json`,
+              `/persist/${board}/log/ethos_channels.json`,
+              "/ethos_channels.json",
+              "/logs/ethos_channels.json",
+              "/LOGS/ethos_channels.json",
+            ];
+            window.__ethosSimChannelLogPaths = logPaths;
+            const readChannelLog = () => {
+              for (const path of logPaths) {
+                try {
+                  const raw = a.FS.readFile(path);
+                  const text =
+                    typeof raw === "string"
+                      ? raw
+                      : new TextDecoder("utf-8").decode(raw);
+                  const parsed = JSON.parse(text);
+                  if (!parsed || !Array.isArray(parsed.channels)) continue;
+                  window.__ethosSimChannels = parsed.channels;
+                  window.__ethosSimChannelsAt = performance.now();
+                  window.__ethosSimChannelsPath = path;
+                  break;
+                } catch {}
+              }
+            };
+            window.__ethosSimChannelPoller = setInterval(readChannelLog, 100);
+          } catch {}
+          try {
+            window.__ethosSimModule = a;
+            const moduleKeys = Object.getOwnPropertyNames(a || {});
+            const asmKeys = a && a.asm ? Object.getOwnPropertyNames(a.asm) : [];
+            window.__ethosSimExportsAll = {
+              module: moduleKeys,
+              asm: asmKeys,
+            };
+            window.__ethosSimExports = [...moduleKeys, ...asmKeys]
+              .filter((h, i, self) => self.indexOf(h) === i)
+              .filter((h) => /(chan|mix|out|servo)/i.test(h));
+            window.__ethosSimRestoreBackup = (url = "/sdcard.zip") => {
+              const fs = a.FS;
+              if (!fs) return Promise.resolve(false);
+              const target = `/persist/${board}`;
+              try {
+                fs.analyzePath("/persist").exists || fs.mkdir("/persist");
+              } catch {}
+              try {
+                fs.analyzePath(target).exists || fs.mkdir(target);
+              } catch {}
+              const src = `/api/download?url=${encodeURIComponent(url)}`;
+              return this.zipService
+                .downloadAndExtract(fs, src, target)
+                .then(() => true)
+                .catch((err) => {
+                  try {
+                    window.__ethosSimRestoreError = String(err || "error");
+                  } catch {}
+                  return false;
+                });
+            };
+          } catch {}
           let l = a.FS;
           (l.analyzePath("/persist").exists ||
             (console.log("Create /persist directory"), l.mkdir("/persist/")),
@@ -88472,7 +88556,12 @@ var ZM = class n {
     return this.openNodes.has(t.path);
   }
   select(t) {
-    (t.endsWith(".lua") || t.endsWith(".csv") || t.endsWith(".md")) &&
+    (t.endsWith(".lua") ||
+      t.endsWith(".csv") ||
+      t.endsWith(".md") ||
+      t.endsWith(".json") ||
+      t.endsWith(".txt") ||
+      t.endsWith(".log")) &&
       ((this._selection = ev(t, this.simulationService.getFirmwareFolder())),
       this.selected.emit(t));
   }
@@ -88603,7 +88692,9 @@ var nue = ["explorer"],
           ? s_.setModelLanguage(i.getModel(), "markdown")
           : this.source?.endsWith(".lua")
             ? s_.setModelLanguage(i.getModel(), "lua")
-            : s_.setModelLanguage(i.getModel(), "plaintext"));
+            : this.source?.endsWith(".json")
+              ? s_.setModelLanguage(i.getModel(), "json")
+              : s_.setModelLanguage(i.getModel(), "plaintext"));
     }
     onEditorInit(t) {
       (this.editor.set(t),
@@ -98357,6 +98448,10 @@ var $9 = {
           o = this.simulationService.FS();
         if (i && o)
           try {
+            try {
+              o.analyzePath(e).exists ||
+                (o.mkdirTree ? o.mkdirTree(e) : o.mkdir(e));
+            } catch {}
             return this.zipService.extract(o, i, e);
           } catch {
             return (

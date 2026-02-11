@@ -55,6 +55,42 @@
       #hud button:hover {
         background: rgba(20, 30, 45, 0.9);
       }
+      #axes-toggle {
+        margin-top: 6px;
+        padding: 4px 8px;
+        border-radius: 4px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(10, 20, 30, 0.8);
+        color: #d7e6ff;
+        font-size: 11px;
+        cursor: pointer;
+      }
+      #axes-toggle:hover {
+        background: rgba(20, 30, 45, 0.9);
+      }
+      #local-axes-toggle {
+        margin-top: 6px;
+        padding: 4px 8px;
+        border-radius: 4px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(10, 20, 30, 0.8);
+        color: #d7e6ff;
+        font-size: 11px;
+        cursor: pointer;
+      }
+      #local-axes-toggle:hover {
+        background: rgba(20, 30, 45, 0.9);
+      }
+      #plane-select {
+        margin-top: 6px;
+        width: 100%;
+        background: rgba(10, 20, 30, 0.8);
+        color: #d7e6ff;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 4px;
+        padding: 4px 6px;
+        font-size: 11px;
+      }
       #node-list {
         max-width: 320px;
         max-height: 180px;
@@ -67,26 +103,91 @@
         font-size: 11px;
         white-space: pre-wrap;
       }
+      #node-list .node-row {
+        display: grid;
+        grid-template-columns: 16px 1fr;
+        align-items: center;
+        gap: 4px;
+        margin: 2px 0;
+      }
+      #node-list .node-button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 2px 6px;
+        border-radius: 4px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(12, 18, 26, 0.8);
+        color: #d7e6ff;
+        font-size: 11px;
+        cursor: pointer;
+      }
+      #node-list .node-button.active {
+        border-color: rgba(120, 200, 255, 0.8);
+        background: rgba(20, 40, 60, 0.9);
+      }
+      #node-list .twisty {
+        width: 14px;
+        height: 14px;
+        border-radius: 3px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(10, 16, 24, 0.9);
+        color: #9ad0ff;
+        font-size: 10px;
+        line-height: 12px;
+        padding: 0;
+        cursor: pointer;
+      }
+      #node-list .twisty.hidden {
+        visibility: hidden;
+      }
+      #node-list .node-button .node-label {
+        display: inline-block;
+      }
       #node-list.hidden {
         display: none;
       }
       #channel-list {
-        max-width: 320px;
-        max-height: 180px;
-        overflow: auto;
-        margin-top: 6px;
+        min-width: 220px;
+        margin-top: 4px;
         padding: 6px;
         background: rgba(0, 0, 0, 0.55);
         border: 1px solid rgba(255, 255, 255, 0.12);
         border-radius: 4px;
         font-size: 11px;
         white-space: pre;
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(90px, 1fr);
+        gap: 12px;
+      }
+      #channel-list .channel-col {
+        white-space: pre;
+      }
+      #channel-summary {
+        font-size: 10px;
+        color: #9ad0ff;
+        margin-top: 4px;
+      }
+      #channel-debug {
+        max-width: 560px;
+        margin-top: 6px;
+        padding: 8px;
+        background: rgba(0, 0, 0, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 6px;
+        font-size: 10px;
+        color: #cde4ff;
+        white-space: pre;
+      }
+      #channel-debug.hidden {
+        display: none;
       }
       #channel-list.hidden {
         display: none;
       }
       #channel-mapper {
-        max-width: 340px;
+        max-width: 560px;
         margin-top: 6px;
         padding: 8px;
         background: rgba(0, 0, 0, 0.6);
@@ -94,19 +195,50 @@
         border-radius: 6px;
         font-size: 11px;
       }
+      #channel-mapper .mapper-grid {
+        display: flex;
+        gap: 10px;
+        align-items: stretch;
+      }
+      #channel-mapper .mapper-left {
+        flex: 0 0 260px;
+      }
+      #channel-mapper .mapper-right {
+        flex: 1 1 260px;
+      }
+      #channel-mapper .mapper-right .mapper-row {
+        margin-top: 0;
+      }
       #channel-mapper.hidden {
         display: none;
       }
       .mapper-row {
         display: grid;
-        grid-template-columns: 70px 1fr 1fr 50px;
+        grid-template-columns: 70px 1fr 1fr 90px;
         gap: 6px;
         align-items: center;
         margin-top: 6px;
       }
+      .mapper-row.surface-row {
+        grid-template-columns: 70px 1fr 1fr;
+      }
       .mapper-row select,
       .mapper-row label {
         font-size: 11px;
+      }
+      .mapper-row label {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin: 0;
+      }
+      .map-pair {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .map-pair label {
+        white-space: nowrap;
       }
       .mapper-row select {
         background: rgba(10, 20, 30, 0.8);
@@ -131,43 +263,98 @@
     <div id="hud">
       <div class="row">Model: <code id="hud-model">(auto)</code></div>
       <div class="row">Type: <code id="hud-type">(unknown)</code></div>
+      <select id="plane-select" aria-label="Plane selector"></select>
       <button id="dump-nodes" type="button">List node names</button>
       <div id="node-list" class="hidden"></div>
-      <button id="dump-channels" type="button">Show channel values</button>
-      <div id="channel-list" class="hidden"></div>
-      <button id="toggle-mapper" type="button">Edit channel map</button>
+      <button id="axes-toggle" type="button">Axes: Corner</button>
+      <button id="local-axes-toggle" type="button">Local Axes: Off</button>
+      <button id="toggle-mapper" type="button">Channel map</button>
+      <button id="toggle-debug" type="button">Channel debug</button>
       <div id="channel-mapper" class="hidden">
-        <div class="mapper-row">
-          <strong>Input order</strong>
-          <select id="channel-order"></select>
-          <span></span>
-          <span></span>
-        </div>
-        <div class="mapper-row">
-          <strong>Aileron</strong>
-          <select id="map-aileron-1"></select>
-          <select id="map-aileron-2"></select>
-          <label><input id="inv-aileron" type="checkbox" /> Inv</label>
-        </div>
-        <div class="mapper-row">
-          <strong>Elevator</strong>
-          <select id="map-elevator-1"></select>
-          <select id="map-elevator-2"></select>
-          <label><input id="inv-elevator" type="checkbox" /> Inv</label>
-        </div>
-        <div class="mapper-row">
-          <strong>Rudder</strong>
-          <select id="map-rudder-1"></select>
-          <select id="map-rudder-2"></select>
-          <label><input id="inv-rudder" type="checkbox" /> Inv</label>
-        </div>
-        <div class="mapper-row">
-          <strong>Flaps</strong>
-          <select id="map-flaps-1"></select>
-          <select id="map-flaps-2"></select>
-          <label><input id="inv-flaps" type="checkbox" /> Inv</label>
+        <div class="mapper-grid">
+          <div class="mapper-left">
+            <div class="mapper-row">
+              <strong>Input order</strong>
+              <select id="channel-order"></select>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="mapper-row">
+              <strong>Total CH</strong>
+              <select id="channel-count"></select>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="mapper-row">
+              <strong>Ail Axis</strong>
+              <select id="axis-aileron"></select>
+              <label><input id="flip-aileron" type="checkbox" /> Flip</label>
+              <span></span>
+            </div>
+            <div class="mapper-row">
+              <strong>Rud Axis</strong>
+              <select id="axis-rudder"></select>
+              <label><input id="flip-rudder" type="checkbox" /> Flip</label>
+              <span></span>
+            </div>
+            <div class="mapper-row surface-row">
+              <strong>Aileron</strong>
+              <div class="map-pair">
+                <select id="map-aileron-1"></select>
+                <label><input id="inv-aileron-1" type="checkbox" /> Inv</label>
+              </div>
+              <div class="map-pair">
+                <select id="map-aileron-2"></select>
+                <label><input id="inv-aileron-2" type="checkbox" /> Inv</label>
+              </div>
+            </div>
+            <div class="mapper-row surface-row">
+              <strong>Elevator</strong>
+              <div class="map-pair">
+                <select id="map-elevator-1"></select>
+                <label><input id="inv-elevator-1" type="checkbox" /> Inv</label>
+              </div>
+              <div class="map-pair">
+                <select id="map-elevator-2"></select>
+                <label><input id="inv-elevator-2" type="checkbox" /> Inv</label>
+              </div>
+            </div>
+            <div class="mapper-row surface-row">
+              <strong>Rudder</strong>
+              <div class="map-pair">
+                <select id="map-rudder-1"></select>
+                <label><input id="inv-rudder-1" type="checkbox" /> Inv</label>
+              </div>
+              <div class="map-pair">
+                <select id="map-rudder-2"></select>
+                <label><input id="inv-rudder-2" type="checkbox" /> Inv</label>
+              </div>
+            </div>
+            <div class="mapper-row surface-row">
+              <strong>Flaps</strong>
+              <div class="map-pair">
+                <select id="map-flaps-1"></select>
+                <label><input id="inv-flaps-1" type="checkbox" /> Inv</label>
+              </div>
+              <div class="map-pair">
+                <select id="map-flaps-2"></select>
+                <label><input id="inv-flaps-2" type="checkbox" /> Inv</label>
+              </div>
+            </div>
+          </div>
+          <div class="mapper-right">
+            <div class="mapper-row">
+              <strong>Channels</strong>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div id="channel-summary"></div>
+            <div id="channel-list"></div>
+          </div>
         </div>
       </div>
+      <div id="channel-debug" class="hidden"></div>
     </div>
 
     <script type="importmap">
@@ -185,7 +372,6 @@
 
       (function () {
         const DEFAULT_MODEL_URL = "/assets/models/BoxPlane.glb";
-        const DEFAULT_TEXTURE_URL = "/assets/models/BoxPlane.tga";
         const MODEL_BY_TYPE = {
           0: DEFAULT_MODEL_URL,
           1: DEFAULT_MODEL_URL,
@@ -194,6 +380,52 @@
           4: DEFAULT_MODEL_URL,
           5: DEFAULT_MODEL_URL,
         };
+        const PLANE_OPTIONS = [
+          {
+            id: "auto",
+            label: "Auto (type)",
+            modelUrl: null,
+            textureUrl: null,
+            rudderAxis: "y",
+            aileronAxis: "x",
+            aileronSign: 1,
+            rudderSign: 1,
+          },
+          {
+            id: "boxplane",
+            label: "BoxPlane",
+            modelUrl: "/assets/models/BoxPlane.glb",
+            textureUrl: "/assets/models/BoxPlane.tga",
+            rudderAxis: "y",
+            aileronAxis: "x",
+            aileronSign: 1,
+            rudderSign: 1,
+          },
+          {
+            id: "nexstar",
+            label: "NexSTAR",
+            modelUrl: "/assets/models/NexSTAR.glb",
+            textureUrl: "/assets/models/NexSTAR.tga",
+            rudderAxis: "z",
+            rudderSign: -1,
+            aileronAxis: "x",
+            aileronSign: 1,
+          },
+          {
+            id: "p51d",
+            label: "P-51D",
+            modelUrl: "/assets/models/P-51D.glb",
+            textureUrl: "/assets/models/P-51D.tga",
+            rudderAxis: "z",
+            rudderSign: -1,
+            aileronAxis: "x",
+            aileronSign: 1,
+          },
+        ];
+        const DEFAULT_PLANE_ID = "auto";
+        const PLANE_BY_ID = Object.fromEntries(
+          PLANE_OPTIONS.map((plane) => [plane.id, plane]),
+        );
 
         const DEFAULT_CHANNELS = {
           aileron: [1, 0],
@@ -206,11 +438,11 @@
           raw: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
         };
         const DEFAULT_ORDER_KEY = "aetr";
-        const DEFAULT_INVERT = {
-          aileron: false,
-          elevator: false,
-          rudder: false,
-          flaps: false,
+        const DEFAULT_INVERT_CHANNELS = {
+          aileron: [false, false],
+          elevator: [false, false],
+          rudder: [false, false],
+          flaps: [false, false],
         };
 
         const SURFACE_NAMES = {
@@ -243,8 +475,8 @@
             "~cs_rme",
           ],
           rudder: ["rudder", "~cs_mmr"],
-          flapL: ["flap_l", "flapl", "left_flap", "flap-left"],
-          flapR: ["flap_r", "flapr", "right_flap", "flap-right"],
+          flapL: ["flap_l", "flapl", "left_flap", "flap-left", "~cs_lmf"],
+          flapR: ["flap_r", "flapr", "right_flap", "flap-right", "~cs_rmf"],
         };
 
         const DEG = Math.PI / 180;
@@ -261,11 +493,21 @@
         const hudType = document.getElementById("hud-type");
         const dumpButton = document.getElementById("dump-nodes");
         const nodeList = document.getElementById("node-list");
-        const channelButton = document.getElementById("dump-channels");
+        const axesToggle = document.getElementById("axes-toggle");
+        const localAxesToggle = document.getElementById("local-axes-toggle");
         const channelList = document.getElementById("channel-list");
+        const channelSummary = document.getElementById("channel-summary");
+        const channelCountSelect = document.getElementById("channel-count");
         const mapperButton = document.getElementById("toggle-mapper");
         const mapperPanel = document.getElementById("channel-mapper");
+        const debugButton = document.getElementById("toggle-debug");
+        const debugPanel = document.getElementById("channel-debug");
         const channelOrderSelect = document.getElementById("channel-order");
+        const planeSelect = document.getElementById("plane-select");
+        const axisAileronSelect = document.getElementById("axis-aileron");
+        const axisRudderSelect = document.getElementById("axis-rudder");
+        const flipAileron = document.getElementById("flip-aileron");
+        const flipRudder = document.getElementById("flip-rudder");
         const mapperSelects = {
           aileron: [
             document.getElementById("map-aileron-1"),
@@ -284,11 +526,23 @@
             document.getElementById("map-flaps-2"),
           ],
         };
-        const mapperInvert = {
-          aileron: document.getElementById("inv-aileron"),
-          elevator: document.getElementById("inv-elevator"),
-          rudder: document.getElementById("inv-rudder"),
-          flaps: document.getElementById("inv-flaps"),
+        const mapperInvertChannels = {
+          aileron: [
+            document.getElementById("inv-aileron-1"),
+            document.getElementById("inv-aileron-2"),
+          ],
+          elevator: [
+            document.getElementById("inv-elevator-1"),
+            document.getElementById("inv-elevator-2"),
+          ],
+          rudder: [
+            document.getElementById("inv-rudder-1"),
+            document.getElementById("inv-rudder-2"),
+          ],
+          flaps: [
+            document.getElementById("inv-flaps-1"),
+            document.getElementById("inv-flaps-2"),
+          ],
         };
 
         const scene = new THREE.Scene();
@@ -300,27 +554,126 @@
         const renderer = new THREE.WebGLRenderer({ antialias: true });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.toneMappingExposure = 1.6;
         container.appendChild(renderer.domElement);
 
         const controls = new OrbitControls(camera, renderer.domElement);
         controls.enableDamping = true;
         controls.dampingFactor = 0.08;
 
-        const hemi = new THREE.HemisphereLight(0xffffff, 0x223344, 1.1);
+        const CAMERA_STORAGE_KEY = "ethosSimCamera";
+        function loadCameraState() {
+          try {
+            const raw = localStorage.getItem(CAMERA_STORAGE_KEY);
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            if (!Array.isArray(parsed.position) || !Array.isArray(parsed.target)) {
+              return null;
+            }
+            if (parsed.position.length !== 3 || parsed.target.length !== 3) {
+              return null;
+            }
+            return parsed;
+          } catch {
+            return null;
+          }
+        }
+
+        function saveCameraState() {
+          const state = {
+            position: [camera.position.x, camera.position.y, camera.position.z],
+            target: [controls.target.x, controls.target.y, controls.target.z],
+          };
+          localStorage.setItem(CAMERA_STORAGE_KEY, JSON.stringify(state));
+        }
+
+        controls.addEventListener("end", saveCameraState);
+
+        const hemi = new THREE.HemisphereLight(0xffffff, 0x223344, 2.2);
         scene.add(hemi);
 
-        const dir = new THREE.DirectionalLight(0xffffff, 0.9);
+        const dir = new THREE.DirectionalLight(0xffffff, 2.0);
         dir.position.set(4, 6, 2);
         scene.add(dir);
+
+        const ambient = new THREE.AmbientLight(0xffffff, 0.5);
+        scene.add(ambient);
 
         const grid = new THREE.GridHelper(8, 16, 0x1e2a3a, 0x18202c);
         grid.position.y = -0.6;
         scene.add(grid);
 
+        const axesScene = new THREE.Scene();
+        const axesCamera = new THREE.PerspectiveCamera(50, 1, 0.1, 10);
+        axesCamera.position.set(1.4, 1.4, 1.4);
+        axesCamera.lookAt(0, 0, 0);
+
+        function createAxisLabel(text, color) {
+          const canvas = document.createElement("canvas");
+          canvas.width = 64;
+          canvas.height = 64;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "rgba(0,0,0,0)";
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = color;
+          ctx.font = "bold 40px Arial";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+          const texture = new THREE.CanvasTexture(canvas);
+          const material = new THREE.SpriteMaterial({ map: texture, depthTest: false });
+          const sprite = new THREE.Sprite(material);
+          sprite.scale.set(0.35, 0.35, 0.35);
+          return sprite;
+        }
+
+        function buildAxesGroup(size) {
+          const group = new THREE.Group();
+          const helper = new THREE.AxesHelper(size);
+          group.add(helper);
+
+          const labelX = createAxisLabel("X", "#ff4a4a");
+          const labelY = createAxisLabel("Y", "#4aff4a");
+          const labelZ = createAxisLabel("Z", "#4a7bff");
+          const offset = size * 1.15;
+          labelX.position.set(offset, 0, 0);
+          labelY.position.set(0, offset, 0);
+          labelZ.position.set(0, 0, offset);
+          group.add(labelX, labelY, labelZ);
+          return group;
+        }
+
+        const axesCornerGroup = buildAxesGroup(0.45);
+        axesScene.add(axesCornerGroup);
+        const axesOriginGroup = buildAxesGroup(1.1);
+        axesOriginGroup.visible = false;
+        scene.add(axesOriginGroup);
+
+        let axesMode = localStorage.getItem("ethosSimAxesMode") || "corner";
+        function applyAxesMode() {
+          const isCorner = axesMode === "corner";
+          axesCornerGroup.visible = isCorner;
+          axesOriginGroup.visible = !isCorner;
+          axesToggle.textContent = `Axes: ${isCorner ? "Corner" : "Origin"}`;
+          localStorage.setItem("ethosSimAxesMode", axesMode);
+        }
+
         let modelRoot = null;
         let useFallbackSurfaces = false;
         let analogCache = [];
-        let boxPlaneTexturePromise = null;
+        const textureCache = new Map();
+        let nodeEntries = [];
+        let nodeTree = [];
+        let expandState = {};
+        let highlightState = [];
+        let activeNodeEntry = null;
+        let localAxesHelper = null;
+        let localAxesEnabled = false;
+        let observedMaxChannel = 0;
+        let channelDisplayCount = 16;
+        let analogMessageCount = 0;
+        let lastAnalogMessageAt = 0;
+        let lastAnalogCacheLength = 0;
         let surfaceRefs = {
           aileronL: null,
           aileronR: null,
@@ -347,9 +700,96 @@
           }
         }
 
+        function getPlaneSelection() {
+          const override = getQueryParam("plane");
+          if (override && PLANE_BY_ID[override]) return override;
+          const stored = localStorage.getItem("ethosSimPlane");
+          if (stored && PLANE_BY_ID[stored]) return stored;
+          return DEFAULT_PLANE_ID;
+        }
+
+        function getActivePlane() {
+          return PLANE_BY_ID[getPlaneSelection()] || PLANE_BY_ID[DEFAULT_PLANE_ID];
+        }
+
+        function loadPlaneTuning() {
+          try {
+            const raw = localStorage.getItem("ethosSimPlaneTuning");
+            return raw ? JSON.parse(raw) : {};
+          } catch {
+            return {};
+          }
+        }
+
+        function savePlaneTuning(tuning) {
+          localStorage.setItem("ethosSimPlaneTuning", JSON.stringify(tuning));
+        }
+
+        function getPlaneTuning(plane) {
+          const tuning = loadPlaneTuning();
+          const stored = tuning[plane.id] || {};
+          return {
+            aileronAxis: stored.aileronAxis || plane.aileronAxis || "x",
+            aileronSign:
+              typeof stored.aileronSign === "number"
+                ? stored.aileronSign
+                : plane.aileronSign || 1,
+            rudderAxis: stored.rudderAxis || plane.rudderAxis || "y",
+            rudderSign:
+              typeof stored.rudderSign === "number"
+                ? stored.rudderSign
+                : plane.rudderSign || 1,
+          };
+        }
+
+        function applyPlaneTuningControls(plane) {
+          const axes = ["x", "y", "z"];
+          axisAileronSelect.textContent = "";
+          axisRudderSelect.textContent = "";
+          for (const axis of axes) {
+            const optA = document.createElement("option");
+            optA.value = axis;
+            optA.textContent = axis.toUpperCase();
+            axisAileronSelect.appendChild(optA);
+            const optR = document.createElement("option");
+            optR.value = axis;
+            optR.textContent = axis.toUpperCase();
+            axisRudderSelect.appendChild(optR);
+          }
+
+          const tuning = getPlaneTuning(plane);
+          axisAileronSelect.value = tuning.aileronAxis;
+          axisRudderSelect.value = tuning.rudderAxis;
+          flipAileron.checked = tuning.aileronSign === -1;
+          flipRudder.checked = tuning.rudderSign === -1;
+
+          const update = () => {
+            const current = loadPlaneTuning();
+            current[plane.id] = {
+              aileronAxis: axisAileronSelect.value,
+              aileronSign: flipAileron.checked ? -1 : 1,
+              rudderAxis: axisRudderSelect.value,
+              rudderSign: flipRudder.checked ? -1 : 1,
+            };
+            savePlaneTuning(current);
+          };
+
+          axisAileronSelect.onchange = update;
+          axisRudderSelect.onchange = update;
+          flipAileron.onchange = update;
+          flipRudder.onchange = update;
+        }
+
+        function resolvePlaneByUrl(url) {
+          return PLANE_OPTIONS.find((plane) => plane.modelUrl === url) || null;
+        }
+
         function getModelUrl() {
           const override = getQueryParam("model");
           if (override) return override;
+          const planeId = getPlaneSelection();
+          const selectedPlane = PLANE_BY_ID[planeId];
+          if (selectedPlane && selectedPlane.modelUrl) return selectedPlane.modelUrl;
           const typeOverride = getQueryParam("type");
           const type = typeOverride ? Number(typeOverride) : parseModelType();
           if (type !== null && MODEL_BY_TYPE[type]) return MODEL_BY_TYPE[type];
@@ -365,10 +805,6 @@
             if (lowered.some((c) => name.includes(c))) found = node;
           });
           return found;
-        }
-
-        function shouldApplyBoxPlaneTexture(label) {
-          return typeof label === "string" && label.includes("BoxPlane.glb");
         }
 
         function loadTgaTexture(url) {
@@ -458,19 +894,21 @@
             });
         }
 
-        function getBoxPlaneTexture() {
-          if (!boxPlaneTexturePromise) {
-            boxPlaneTexturePromise = loadTgaTexture(DEFAULT_TEXTURE_URL);
+        function getPlaneTexture(url) {
+          if (!url) return Promise.resolve(null);
+          if (!textureCache.has(url)) {
+            textureCache.set(url, loadTgaTexture(url));
           }
-          return boxPlaneTexturePromise;
+          return textureCache.get(url);
         }
 
-        function applyBoxPlaneTexture(root, label) {
-          if (!root || !shouldApplyBoxPlaneTexture(label)) return;
-          if (root.__boxPlaneTextureApplied) return;
-          root.__boxPlaneTextureApplied = true;
-          getBoxPlaneTexture()
+        function applyPlaneTexture(root, textureUrl) {
+          if (!root || !textureUrl) return;
+          if (root.__planeTextureUrl === textureUrl) return;
+          root.__planeTextureUrl = textureUrl;
+          getPlaneTexture(textureUrl)
             .then((texture) => {
+              if (!texture) return;
               root.traverse((node) => {
                 if (!node.isMesh || !node.material) return;
                 const applyToMaterial = (material) => {
@@ -502,13 +940,90 @@
           useFallbackSurfaces = !Object.values(surfaceRefs).some(Boolean);
         }
 
-        function listNodeNames(root) {
-          const names = [];
-          root.traverse((node) => {
-            if (node.name && node.name.trim()) names.push(node.name.trim());
+        function listNodeTree(root) {
+          nodeEntries = [];
+          nodeTree = [];
+          expandState = {};
+          let nextId = 1;
+          const rootEntry = { id: 0, name: "(root)", node: root, children: [] };
+
+          function walk(node, parent) {
+            const name = node.name && node.name.trim();
+            let currentParent = parent;
+            if (name) {
+              const entry = { id: nextId++, name, node, children: [] };
+              nodeEntries.push(entry);
+              parent.children.push(entry);
+              currentParent = entry;
+              expandState[entry.id] = false;
+            }
+            for (const child of node.children || []) {
+              walk(child, currentParent);
+            }
+          }
+
+          walk(root, rootEntry);
+          nodeTree = rootEntry.children;
+          return nodeTree;
+        }
+
+        function clearHighlight() {
+          for (const entry of highlightState) {
+            entry.mesh.material = entry.material;
+          }
+          highlightState = [];
+        }
+
+        function cloneMaterialForHighlight(material) {
+          const clone = material.clone();
+          if (clone.emissive) {
+            clone.emissive.setHex(0x22c1ff);
+            clone.emissiveIntensity = Math.max(
+              0.8,
+              clone.emissiveIntensity || 0,
+            );
+          } else if (clone.color) {
+            clone.color.setHex(0x88c8ff);
+          }
+          clone.needsUpdate = true;
+          return clone;
+        }
+
+        function applyHighlightToMesh(mesh) {
+          if (!mesh.material) return;
+          highlightState.push({ mesh, material: mesh.material });
+          if (Array.isArray(mesh.material)) {
+            mesh.material = mesh.material.map(cloneMaterialForHighlight);
+          } else {
+            mesh.material = cloneMaterialForHighlight(mesh.material);
+          }
+        }
+
+        function highlightNode(node) {
+          clearHighlight();
+          if (!node) return;
+          node.traverse((child) => {
+            if (!child.isMesh || !child.material) return;
+            applyHighlightToMesh(child);
           });
-          names.sort((a, b) => a.localeCompare(b));
-          return names;
+          if (localAxesEnabled) {
+            updateLocalAxes(node);
+          }
+        }
+
+        function updateLocalAxes(node) {
+          if (!node) return;
+          if (!localAxesHelper) {
+            localAxesHelper = new THREE.AxesHelper(0.6);
+            localAxesHelper.renderOrder = 999;
+            if (localAxesHelper.material) {
+              localAxesHelper.material.depthTest = false;
+            }
+          }
+          localAxesHelper.parent?.remove(localAxesHelper);
+          node.add(localAxesHelper);
+          localAxesHelper.position.set(0, 0, 0);
+          localAxesHelper.visible = localAxesEnabled;
         }
 
         function frameModel(root) {
@@ -545,14 +1060,31 @@
           mesh.rotation[axis] = value;
         }
 
+        const USE_OUTPUT_CHANNELS = true;
+
         function readAnalog(index) {
           try {
             const parent = window.parent;
             const analog = parent && parent.__ethosSimAnalog;
             if (!analog || typeof analog[index] !== "number") return 0;
+            observedMaxChannel = Math.max(observedMaxChannel, index + 1);
             return analog[index] / 100;
           } catch {
             return 0;
+          }
+        }
+
+        function readOutputChannel(index) {
+          if (!USE_OUTPUT_CHANNELS) return null;
+          try {
+            const parent = window.parent;
+            const channels = parent && parent.__ethosSimChannels;
+            if (!Array.isArray(channels)) return null;
+            if (typeof channels[index] !== "number") return null;
+            observedMaxChannel = Math.max(observedMaxChannel, index + 1);
+            return channels[index] / 100;
+          } catch {
+            return null;
           }
         }
 
@@ -561,16 +1093,66 @@
           if (!data || data.type !== "ethosSimAnalog") return;
           if (Array.isArray(data.value)) {
             analogCache = data.value;
+            analogMessageCount += 1;
+            lastAnalogMessageAt = performance.now();
+            lastAnalogCacheLength = analogCache.length;
           }
         });
 
         function readAnalogCached(index) {
           const cached = analogCache[index];
-          if (typeof cached === "number") return cached / 100;
+          if (typeof cached === "number") {
+            observedMaxChannel = Math.max(observedMaxChannel, index + 1);
+            return cached / 100;
+          }
           return readAnalog(index);
         }
 
+        function getChannelCount() {
+          return Math.max(10, channelDisplayCount || 0);
+        }
+
+        function getAvailableChannelCount() {
+          const fromCache = Array.isArray(analogCache) ? analogCache.length : 0;
+          let fromParent = 0;
+          let fromOutput = 0;
+          try {
+            const parent = window.parent;
+            const analog = parent && parent.__ethosSimAnalog;
+            const channels = parent && parent.__ethosSimChannels;
+            fromParent = Array.isArray(analog) ? analog.length : 0;
+            fromOutput = Array.isArray(channels) ? channels.length : 0;
+          } catch {
+            fromParent = 0;
+            fromOutput = 0;
+          }
+          return Math.max(fromCache, fromParent, fromOutput, observedMaxChannel);
+        }
+
+        function getParentAnalogLength() {
+          try {
+            const parent = window.parent;
+            const analog = parent && parent.__ethosSimAnalog;
+            return Array.isArray(analog) ? analog.length : 0;
+          } catch {
+            return 0;
+          }
+        }
+
+        function getParentOutputLength() {
+          if (!USE_OUTPUT_CHANNELS) return 0;
+          try {
+            const parent = window.parent;
+            const channels = parent && parent.__ethosSimChannels;
+            return Array.isArray(channels) ? channels.length : 0;
+          } catch {
+            return 0;
+          }
+        }
+
         function readChannel(channelNumber) {
+          const outputValue = readOutputChannel(channelNumber - 1);
+          if (typeof outputValue === "number") return outputValue;
           const order = CHANNEL_ORDER_PRESETS[channelMap.orderKey];
           const mapped = order?.[channelNumber - 1] ?? channelNumber;
           return readAnalogCached(mapped - 1);
@@ -597,13 +1179,24 @@
             if (!raw)
               return {
                 channels: DEFAULT_CHANNELS,
-                invert: DEFAULT_INVERT,
+                invertChannels: DEFAULT_INVERT_CHANNELS,
                 orderKey: DEFAULT_ORDER_KEY,
               };
             const parsed = JSON.parse(raw);
+            const storedInvert = parsed.invert || {};
+            const storedInvertChannels = parsed.invertChannels || {};
             return {
               channels: { ...DEFAULT_CHANNELS, ...parsed.channels },
-              invert: { ...DEFAULT_INVERT, ...parsed.invert },
+              invertChannels: {
+                ...DEFAULT_INVERT_CHANNELS,
+                ...Object.fromEntries(
+                  Object.entries(storedInvert).map(([key, value]) => [
+                    key,
+                    [Boolean(value), Boolean(value)],
+                  ]),
+                ),
+                ...storedInvertChannels,
+              },
               orderKey:
                 typeof parsed.orderKey === "string"
                   ? parsed.orderKey
@@ -612,7 +1205,7 @@
           } catch {
             return {
               channels: DEFAULT_CHANNELS,
-              invert: DEFAULT_INVERT,
+              invertChannels: DEFAULT_INVERT_CHANNELS,
               orderKey: DEFAULT_ORDER_KEY,
             };
           }
@@ -624,7 +1217,54 @@
 
         const channelMap = loadChannelMap();
 
+        function applyPlaneSelector() {
+          planeSelect.textContent = "";
+          for (const plane of PLANE_OPTIONS) {
+            const option = document.createElement("option");
+            option.value = plane.id;
+            option.textContent = plane.label;
+            planeSelect.appendChild(option);
+          }
+          planeSelect.value = getPlaneSelection();
+          applyPlaneTuningControls(getActivePlane());
+          planeSelect.addEventListener("change", () => {
+            const nextId = planeSelect.value;
+            if (!PLANE_BY_ID[nextId]) return;
+            localStorage.setItem("ethosSimPlane", nextId);
+            const plane = PLANE_BY_ID[nextId];
+            applyPlaneTuningControls(plane);
+            if (plane.modelUrl) {
+              loadModel(plane.modelUrl, plane);
+            } else {
+              loadModel(getModelUrl(), plane);
+            }
+          });
+        }
+
         function applyMapperState() {
+          const storedCount = Number(
+            localStorage.getItem("ethosSimChannelCount") || 16,
+          );
+          channelDisplayCount = Number.isFinite(storedCount)
+            ? storedCount
+            : 16;
+          channelCountSelect.textContent = "";
+          const countOptions = [4, 6, 8, 10, 12, 16, 24, 32];
+          for (const count of countOptions) {
+            const opt = document.createElement("option");
+            opt.value = String(count);
+            opt.textContent = String(count);
+            channelCountSelect.appendChild(opt);
+          }
+          channelCountSelect.value = String(channelDisplayCount);
+          channelCountSelect.addEventListener("change", () => {
+            channelDisplayCount = Number(channelCountSelect.value) || 16;
+            localStorage.setItem(
+              "ethosSimChannelCount",
+              String(channelDisplayCount),
+            );
+          });
+
           channelOrderSelect.textContent = "";
           const orderOptions = [
             { key: "aetr", label: "AETR (CH1-4)" },
@@ -642,7 +1282,11 @@
             saveChannelMap(channelMap);
           });
 
-          const options = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+          const maxChannels = getChannelCount();
+          const options = [0];
+          for (let ch = 1; ch <= maxChannels; ch += 1) {
+            options.push(ch);
+          }
           for (const key of Object.keys(mapperSelects)) {
             const selects = mapperSelects[key];
             selects.forEach((select, idx) => {
@@ -659,55 +1303,126 @@
                 saveChannelMap(channelMap);
               });
             });
-            mapperInvert[key].checked = !!channelMap.invert[key];
-            mapperInvert[key].addEventListener("change", () => {
-              channelMap.invert[key] = mapperInvert[key].checked;
-              saveChannelMap(channelMap);
+            const invertInputs = mapperInvertChannels[key];
+            invertInputs.forEach((input, idx) => {
+              input.checked = !!channelMap.invertChannels[key][idx];
+              input.addEventListener("change", () => {
+                channelMap.invertChannels[key][idx] = input.checked;
+                saveChannelMap(channelMap);
+              });
             });
           }
         }
 
+        function readChannelValue(channel) {
+          if (!channel) return null;
+          const value = readChannel(channel);
+          return typeof value === "number" ? value : null;
+        }
+
+        function resolveChannelValue(channels, invertFlags, index, fallback) {
+          const channel = channels[index] || 0;
+          const value = readChannelValue(channel);
+          if (value == null) return fallback;
+          return invertFlags[index] ? -value : value;
+        }
+
+        function resolveSurfacePair(channels, invertFlags) {
+          const leftSet = (channels[0] || 0) > 0;
+          const rightSet = (channels[1] || 0) > 0;
+          let left = resolveChannelValue(channels, invertFlags, 0, null);
+          let right = resolveChannelValue(channels, invertFlags, 1, null);
+          if (!leftSet && rightSet) left = right;
+          if (!rightSet && leftSet) right = left;
+          return {
+            left: left ?? 0,
+            right: right ?? 0,
+            leftSet,
+            rightSet,
+          };
+        }
+
+        function chooseBestValue(left, right) {
+          if (Math.abs(right) > Math.abs(left)) return right;
+          return left;
+        }
+
+        function normalizeFlap(value) {
+          if (value == null) return 0;
+          return Math.max(-1, Math.min(1, value));
+        }
+
         function updateSurfaces() {
-          const roll = readChannelGroup(channelMap.channels.aileron);
-          const pitch = readChannelGroup(channelMap.channels.elevator);
-          const yaw = readChannelGroup(channelMap.channels.rudder);
-          const flapsRaw = readChannelGroup(channelMap.channels.flaps);
-          const rollValue = channelMap.invert.aileron ? -roll : roll;
-          const pitchValue = channelMap.invert.elevator ? -pitch : pitch;
-          const yawValue = channelMap.invert.rudder ? -yaw : yaw;
-          const flapsValue = channelMap.invert.flaps ? -flapsRaw : flapsRaw;
-          const flap = (flapsValue + 1) / 2;
+          const activePlane = getActivePlane();
+          const tuning = getPlaneTuning(activePlane);
+          const aileronPair = resolveSurfacePair(
+            channelMap.channels.aileron,
+            channelMap.invertChannels.aileron,
+          );
+          const elevatorPair = resolveSurfacePair(
+            channelMap.channels.elevator,
+            channelMap.invertChannels.elevator,
+          );
+          const rudderPair = resolveSurfacePair(
+            channelMap.channels.rudder,
+            channelMap.invertChannels.rudder,
+          );
+          const flapPair = resolveSurfacePair(
+            channelMap.channels.flaps,
+            channelMap.invertChannels.flaps,
+          );
+
+          const aileronLeftValue = aileronPair.left;
+          const aileronRightValue = aileronPair.right;
+          const aileronMirrored = !(aileronPair.leftSet && aileronPair.rightSet);
+          const elevatorLeftValue = elevatorPair.left;
+          const elevatorRightValue = elevatorPair.right;
+          const rudderValue = chooseBestValue(rudderPair.left, rudderPair.right);
+          const flapLeft = normalizeFlap(flapPair.left);
+          const flapRight = normalizeFlap(flapPair.right);
+
+          const aileronValue = aileronLeftValue * (tuning.aileronSign ?? 1);
+          const aileronAxis = tuning.aileronAxis || "x";
 
           if (useFallbackSurfaces && modelRoot) {
-            modelRoot.rotation.x = -pitch * 0.25;
-            modelRoot.rotation.y = yaw * 0.25;
-            modelRoot.rotation.z = -roll * 0.35;
+            modelRoot.rotation.x = -chooseBestValue(elevatorLeftValue, elevatorRightValue) * 0.25;
+            modelRoot.rotation.y = rudderValue * 0.25;
+            modelRoot.rotation.z = -chooseBestValue(aileronLeftValue, aileronRightValue) * 0.35;
             return;
           }
 
           setAxisRotation(
             surfaceRefs.aileronL,
-            "x",
-            rollValue * DEFLECTION.aileron,
+            aileronAxis,
+            aileronValue * DEFLECTION.aileron,
           );
           setAxisRotation(
             surfaceRefs.aileronR,
-            "x",
-            -rollValue * DEFLECTION.aileron,
+            aileronAxis,
+            (aileronMirrored ? -1 : 1) *
+              aileronRightValue *
+              (tuning.aileronSign ?? 1) *
+              DEFLECTION.aileron,
           );
           setAxisRotation(
             surfaceRefs.elevatorL,
             "x",
-            pitchValue * DEFLECTION.elevator,
+            elevatorLeftValue * DEFLECTION.elevator,
           );
           setAxisRotation(
             surfaceRefs.elevatorR,
             "x",
-            pitchValue * DEFLECTION.elevator,
+            elevatorRightValue * DEFLECTION.elevator,
           );
-          setAxisRotation(surfaceRefs.rudder, "y", yawValue * DEFLECTION.rudder);
-          setAxisRotation(surfaceRefs.flapL, "x", -flap * DEFLECTION.flaps);
-          setAxisRotation(surfaceRefs.flapR, "x", -flap * DEFLECTION.flaps);
+          const rudderAxis = tuning.rudderAxis || "y";
+          const rudderSign = tuning.rudderSign ?? 1;
+          setAxisRotation(
+            surfaceRefs.rudder,
+            rudderAxis,
+            rudderValue * DEFLECTION.rudder * rudderSign,
+          );
+          setAxisRotation(surfaceRefs.flapL, "x", flapLeft * DEFLECTION.flaps);
+          setAxisRotation(surfaceRefs.flapR, "x", flapRight * DEFLECTION.flaps);
         }
 
         function buildProceduralModel() {
@@ -930,18 +1645,48 @@
           return group;
         }
 
-        function useModel(root, label) {
+        function useModel(root, meta) {
+          const label =
+            meta && typeof meta === "object"
+              ? meta.label
+              : typeof meta === "string"
+                ? meta
+                : "";
+          const textureUrl =
+            meta && typeof meta === "object" ? meta.textureUrl : null;
+          clearHighlight();
           if (modelRoot) scene.remove(modelRoot);
           modelRoot = root;
           scene.add(modelRoot);
           buildSurfaceRefs(modelRoot);
           frameModel(modelRoot);
-          applyBoxPlaneTexture(modelRoot, label);
+          const storedCamera = loadCameraState();
+          if (storedCamera) {
+            camera.position.set(
+              storedCamera.position[0],
+              storedCamera.position[1],
+              storedCamera.position[2],
+            );
+            controls.target.set(
+              storedCamera.target[0],
+              storedCamera.target[1],
+              storedCamera.target[2],
+            );
+            controls.update();
+          }
+          applyPlaneTexture(modelRoot, textureUrl);
           loading.style.display = "none";
-          hudModel.textContent = label;
+          hudModel.textContent = label || "(auto)";
           nodeList.classList.add("hidden");
           nodeList.textContent = "";
-          channelList.classList.add("hidden");
+          nodeEntries = [];
+          nodeTree = [];
+          expandState = {};
+          activeNodeEntry = null;
+          if (localAxesHelper) {
+            localAxesHelper.parent?.remove(localAxesHelper);
+            localAxesHelper = null;
+          }
           channelList.textContent = "";
           mapperPanel.classList.add("hidden");
         }
@@ -949,13 +1694,16 @@
         let loadToken = 0;
         let lastChannelUpdate = 0;
 
-        function loadModel(url) {
+        function loadModel(url, plane) {
           const token = ++loadToken;
           loading.textContent = "Loading model...";
           loading.style.display = "grid";
 
+          const resolvedPlane =
+            plane && plane.id !== "auto" ? plane : resolvePlaneByUrl(url);
+
           if (url === "builtin" || url === "none") {
-            useModel(buildProceduralModel(), "builtin");
+            useModel(buildProceduralModel(), { label: "builtin" });
             return;
           }
 
@@ -971,7 +1719,11 @@
             (gltf) => {
               clearTimeout(fallbackTimer);
               if (token !== loadToken) return;
-              useModel(gltf.scene, url);
+              const label = resolvedPlane?.label || url;
+              useModel(gltf.scene, {
+                label,
+                textureUrl: resolvedPlane?.textureUrl || null,
+              });
             },
             null,
             (err) => {
@@ -1005,40 +1757,181 @@
         window.addEventListener("resize", resize);
         resize();
         updateHudType();
-        loadModel(getModelUrl());
+        applyPlaneSelector();
+        loadModel(getModelUrl(), getActivePlane());
+        applyAxesMode();
+
+        function renderNodeTree(entries, depth) {
+          for (const entry of entries) {
+            const row = document.createElement("div");
+            row.className = "node-row";
+
+            const twisty = document.createElement("button");
+            twisty.type = "button";
+            twisty.className = "twisty";
+            const hasChildren = entry.children.length > 0;
+            if (!hasChildren) {
+              twisty.classList.add("hidden");
+            }
+            twisty.textContent = expandState[entry.id] ? "-" : "+";
+            twisty.addEventListener("click", (event) => {
+              event.stopPropagation();
+              if (!hasChildren) return;
+              expandState[entry.id] = !expandState[entry.id];
+              twisty.textContent = expandState[entry.id] ? "-" : "+";
+              nodeList.textContent = "";
+              renderNodeTree(nodeTree, 0);
+            });
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "node-button";
+            const label = document.createElement("span");
+            label.className = "node-label";
+            label.textContent = entry.name;
+            label.style.paddingLeft = `${depth * 10}px`;
+            btn.appendChild(label);
+            btn.addEventListener("click", () => {
+              for (const child of nodeList.querySelectorAll(".node-button")) {
+                child.classList.remove("active");
+              }
+              btn.classList.add("active");
+              activeNodeEntry = entry;
+              clearHighlight();
+              highlightNode(entry.node);
+            });
+            btn.addEventListener("mouseenter", () => {
+              clearHighlight();
+              highlightNode(entry.node);
+            });
+            btn.addEventListener("mouseleave", () => {
+              clearHighlight();
+              if (activeNodeEntry) {
+                highlightNode(activeNodeEntry.node);
+              }
+            });
+
+            row.appendChild(twisty);
+            row.appendChild(btn);
+            nodeList.appendChild(row);
+
+            if (hasChildren && expandState[entry.id]) {
+              renderNodeTree(entry.children, depth + 1);
+            }
+          }
+        }
 
         dumpButton.addEventListener("click", () => {
           if (!modelRoot) return;
-          const names = listNodeNames(modelRoot);
-          nodeList.textContent = names.length
-            ? names.join("\n")
-            : "(no named nodes found)";
+          listNodeTree(modelRoot);
+          nodeList.textContent = "";
+          clearHighlight();
+          if (!nodeTree.length) {
+            nodeList.textContent = "(no named nodes found)";
+          } else {
+            renderNodeTree(nodeTree, 0);
+          }
           nodeList.classList.toggle("hidden");
-        });
-
-        channelButton.addEventListener("click", () => {
-          channelList.classList.toggle("hidden");
+          if (nodeList.classList.contains("hidden")) {
+            clearHighlight();
+          }
         });
 
         mapperButton.addEventListener("click", () => {
           mapperPanel.classList.toggle("hidden");
         });
 
+        debugButton.addEventListener("click", () => {
+          debugPanel.classList.toggle("hidden");
+        });
+
+        axesToggle.addEventListener("click", () => {
+          axesMode = axesMode === "corner" ? "origin" : "corner";
+          applyAxesMode();
+        });
+
+        localAxesToggle.addEventListener("click", () => {
+          localAxesEnabled = !localAxesEnabled;
+          localAxesToggle.textContent =
+            `Local Axes: ${localAxesEnabled ? "On" : "Off"}`;
+          localStorage.setItem(
+            "ethosSimLocalAxes",
+            localAxesEnabled ? "on" : "off",
+          );
+          if (localAxesEnabled && activeNodeEntry) {
+            updateLocalAxes(activeNodeEntry.node);
+          } else if (localAxesHelper) {
+            localAxesHelper.visible = false;
+          }
+        });
+
         function updateChannelList() {
-          if (channelList.classList.contains("hidden")) return;
+          if (mapperPanel.classList.contains("hidden")) return;
           const now = performance.now();
           if (now - lastChannelUpdate < 150) return;
           lastChannelUpdate = now;
           const lines = [];
-          for (let ch = 1; ch <= 10; ch += 1) {
+          const availableCount = getAvailableChannelCount();
+          const maxChannels = getChannelCount();
+          for (let ch = 1; ch <= maxChannels; ch += 1) {
+            if (availableCount && ch > availableCount) {
+              lines.push(`CH${ch}: --`);
+              continue;
+            }
             const value = readChannel(ch);
             const scaled = Math.round(value * 100) / 100;
             lines.push(`CH${ch}: ${scaled}`);
           }
-          channelList.textContent = lines.join("\n");
+          const parentLen = getParentAnalogLength();
+          const outputLen = getParentOutputLength();
+          const cacheLen = lastAnalogCacheLength;
+          const ageMs = lastAnalogMessageAt
+            ? Math.round(performance.now() - lastAnalogMessageAt)
+            : 0;
+          channelSummary.textContent =
+            `Detected: ${availableCount} (showing ${maxChannels}) ` +
+            `| parent=${parentLen}, out=${outputLen}, msg=${cacheLen}, age=${ageMs}ms`;
+          channelList.textContent = "";
+          const columnSize = 10;
+          for (let i = 0; i < lines.length; i += columnSize) {
+            const col = document.createElement("div");
+            col.className = "channel-col";
+            col.textContent = lines.slice(i, i + columnSize).join("\n");
+            channelList.appendChild(col);
+          }
+        }
+
+        function updateChannelDebug() {
+          if (debugPanel.classList.contains("hidden")) return;
+          const parent = window.parent;
+          const channels = parent && parent.__ethosSimChannels;
+          const analog = parent && parent.__ethosSimAnalog;
+          const outputLen = Array.isArray(channels) ? channels.length : 0;
+          const analogLen = Array.isArray(analog) ? analog.length : 0;
+          const path = parent && parent.__ethosSimChannelsPath;
+          const age = parent && parent.__ethosSimChannelsAt
+            ? Math.round(performance.now() - parent.__ethosSimChannelsAt)
+            : null;
+          const sample = USE_OUTPUT_CHANNELS
+            ? Array.isArray(channels)
+              ? channels.slice(0, 16).join(", ")
+              : "(none)"
+            : Array.isArray(analog)
+              ? analog.slice(0, 16).join(", ")
+              : "(none)";
+          debugPanel.textContent = [
+            `source: ${USE_OUTPUT_CHANNELS ? "output" : "analog"}`,
+            `outputLen: ${outputLen} | analogLen: ${analogLen}`,
+            `path: ${USE_OUTPUT_CHANNELS ? path || "(none)" : "(disabled)"}`,
+            `ageMs: ${USE_OUTPUT_CHANNELS ? age ?? "(n/a)" : "(n/a)"}`,
+            `channels[0..15]: ${sample}`,
+          ].join("\n");
         }
 
         applyMapperState();
+        localAxesEnabled = localStorage.getItem("ethosSimLocalAxes") === "on";
+        localAxesToggle.textContent =
+          `Local Axes: ${localAxesEnabled ? "On" : "Off"}`;
 
         let lastModelType = parseModelType();
         function tick() {
@@ -1050,12 +1943,33 @@
           if (currentType !== lastModelType) {
             lastModelType = currentType;
             updateHudType();
-            loadModel(getModelUrl());
+            const activePlane = getActivePlane();
+            if (activePlane.id === "auto") {
+              loadModel(getModelUrl(), activePlane);
+            }
           }
 
           updateChannelList();
+          updateChannelDebug();
 
+          renderer.setViewport(0, 0, container.clientWidth, container.clientHeight);
+          renderer.setScissor(0, 0, container.clientWidth, container.clientHeight);
+          renderer.setScissorTest(true);
           renderer.render(scene, camera);
+
+          if (axesMode === "corner") {
+            const size = Math.min(container.clientWidth, container.clientHeight);
+            const inset = Math.max(90, Math.round(size * 0.18));
+            const margin = 12;
+            const camDir = camera.position.clone().normalize().multiplyScalar(2.2);
+            axesCamera.position.copy(camDir);
+            axesCamera.quaternion.copy(camera.quaternion);
+            axesCamera.updateProjectionMatrix();
+            renderer.clearDepth();
+            renderer.setScissor(container.clientWidth - inset - margin, margin, inset, inset);
+            renderer.setViewport(container.clientWidth - inset - margin, margin, inset, inset);
+            renderer.render(axesScene, axesCamera);
+          }
         }
         tick();
       })();
