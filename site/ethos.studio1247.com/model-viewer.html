@@ -909,10 +909,23 @@
           getPlaneTexture(textureUrl)
             .then((texture) => {
               if (!texture) return;
+              texture.flipY = false;
               root.traverse((node) => {
                 if (!node.isMesh || !node.material) return;
                 const applyToMaterial = (material) => {
                   material.map = texture;
+                  if (
+                    material.color &&
+                    material.color.r === 0 &&
+                    material.color.g === 0 &&
+                    material.color.b === 0
+                  ) {
+                    material.color.set(0xffffff);
+                  }
+                  if (material.opacity === 0) {
+                    material.opacity = 1;
+                    material.transparent = false;
+                  }
                   material.needsUpdate = true;
                 };
                 if (Array.isArray(node.material)) {
