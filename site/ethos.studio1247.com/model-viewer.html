@@ -19,12 +19,18 @@
         color: #e0e0e0;
         font-family: Arial, sans-serif;
       }
-      #viewer {
+      #layout {
         position: absolute;
         inset: 0;
       }
-      body.props-open #viewer {
-        left: var(--panel-width, 520px);
+      #viewer-panel {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+      }
+      #viewer {
+        position: absolute;
+        inset: 0;
       }
       #hud {
         position: absolute;
@@ -36,13 +42,20 @@
         border-radius: 6px;
         font-size: 12px;
         line-height: 1.4;
+        z-index: 2;
+      }
+      body.props-open #layout {
+        display: grid;
+        grid-template-columns: var(--panel-width, 520px) 1fr;
       }
       body.props-open #hud {
-        top: 0;
-        bottom: 0;
-        left: 0;
+        position: relative;
+        top: auto;
+        bottom: auto;
+        left: auto;
         width: max-content;
-        max-width: 100vw;
+        max-width: 100%;
+        height: 100%;
         border-radius: 0;
         display: flex;
         flex-direction: column;
@@ -50,6 +63,10 @@
         padding: 12px;
         overflow-x: auto;
         overflow-y: hidden;
+      }
+      body.props-open #viewer-panel {
+        position: relative;
+        inset: auto;
       }
       #hud .row {
         display: flex;
@@ -297,9 +314,8 @@
     </style>
   </head>
   <body>
-    <div id="viewer"></div>
-    <div id="loading">Loading model...</div>
-    <div id="hud">
+    <div id="layout">
+      <div id="hud">
       <div class="row">Model: <code id="hud-model">(auto)</code></div>
       <div class="plane-row">
         <select id="plane-select" aria-label="Plane selector"></select>
@@ -520,6 +536,11 @@
             <div id="channel-list"></div>
           </div>
         </div>
+      </div>
+      </div>
+      <div id="viewer-panel">
+        <div id="viewer"></div>
+        <div id="loading">Loading model...</div>
       </div>
     </div>
 
@@ -2546,6 +2567,7 @@
 
         let loadToken = 0;
         let lastChannelUpdate = 0;
+        let panelCameraState = null;
 
         function loadModel(url, plane) {
           const token = ++loadToken;
@@ -2640,9 +2662,25 @@
         mapperButton.addEventListener("click", () => {
           mapperPanel.classList.toggle("hidden");
           const isOpen = !mapperPanel.classList.contains("hidden");
+          if (isOpen) {
+            panelCameraState = {
+              position: [camera.position.x, camera.position.y, camera.position.z],
+              target: [controls.target.x, controls.target.y, controls.target.z],
+            };
+          }
           document.body.classList.toggle("props-open", isOpen);
           requestAnimationFrame(updatePanelWidth);
           resize();
+          if (modelRoot) {
+            frameModel(modelRoot);
+          }
+          if (!isOpen && panelCameraState) {
+            const state = panelCameraState;
+            camera.position.set(state.position[0], state.position[1], state.position[2]);
+            controls.target.set(state.target[0], state.target[1], state.target[2]);
+            controls.update();
+            panelCameraState = null;
+          }
         });
 
 
