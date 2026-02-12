@@ -1,0 +1,125 @@
+{
+  "axis": {
+    "aileronLeft": "x",
+    "aileronRight": "x",
+    "elevatorLeft": "x",
+    "elevatorRight": "x",
+    "flapsLeft": "x",
+    "flapsRight": "x",
+    "gearLeft": "x",
+    "gearNose": "x",
+    "gearRight": "x",
+    "nozzlePitch": "z",
+    "nozzleYaw": "y",
+    "rudderLeft": "z",
+    "rudderRight": "z"
+  },
+  "channelMap": {
+    "channelCount": 16,
+    "channels": {
+      "aileron": [
+        1,
+        5
+      ],
+      "elevator": [
+        2,
+        0
+      ],
+      "flaps": [
+        7,
+        9
+      ],
+      "gearLeft": [
+        0
+      ],
+      "gearNose": [
+        0
+      ],
+      "gearRight": [
+        0
+      ],
+      "nozzle": [
+        11,
+        12
+      ],
+      "rudder": [
+        4,
+        0
+      ]
+    },
+    "invertChannels": {
+      "aileron": [
+        false,
+        false
+      ],
+      "elevator": [
+        false,
+        false
+      ],
+      "flaps": [
+        false,
+        false
+      ],
+      "gearLeft": [
+        false
+      ],
+      "gearNose": [
+        false
+      ],
+      "gearRight": [
+        false
+      ],
+      "nozzle": [
+        false,
+        false
+      ],
+      "rudder": [
+        false,
+        false
+      ]
+    },
+    "orderKey": "aetr"
+  },
+  "flip": {
+    "aileronLeft": false,
+    "aileronRight": false,
+    "elevatorLeft": false,
+    "elevatorRight": false,
+    "flapsLeft": false,
+    "flapsRight": false,
+    "gearLeft": false,
+    "gearNose": false,
+    "gearRight": false,
+    "nozzlePitch": false,
+    "nozzleYaw": false,
+    "rudderLeft": true,
+    "rudderRight": true
+  },
+  "nodes": {
+    "aileron": [
+      "",
+      ""
+    ],
+    "elevator": [
+      "",
+      ""
+    ],
+    "flaps": [
+      "",
+      ""
+    ],
+    "gear": [
+      "",
+      "",
+      ""
+    ],
+    "nozzle": [
+      "",
+      ""
+    ],
+    "rudder": [
+      "",
+      ""
+    ]
+  }
+}
