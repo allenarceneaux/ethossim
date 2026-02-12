@@ -91,62 +91,6 @@
         padding: 4px 6px;
         font-size: 11px;
       }
-      #node-list {
-        max-width: 320px;
-        max-height: 180px;
-        overflow: auto;
-        margin-top: 6px;
-        padding: 6px;
-        background: rgba(0, 0, 0, 0.55);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 4px;
-        font-size: 11px;
-        white-space: pre-wrap;
-      }
-      #node-list .node-row {
-        display: grid;
-        grid-template-columns: 16px 1fr;
-        align-items: center;
-        gap: 4px;
-        margin: 2px 0;
-      }
-      #node-list .node-button {
-        display: block;
-        width: 100%;
-        text-align: left;
-        padding: 2px 6px;
-        border-radius: 4px;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        background: rgba(12, 18, 26, 0.8);
-        color: #d7e6ff;
-        font-size: 11px;
-        cursor: pointer;
-      }
-      #node-list .node-button.active {
-        border-color: rgba(120, 200, 255, 0.8);
-        background: rgba(20, 40, 60, 0.9);
-      }
-      #node-list .twisty {
-        width: 14px;
-        height: 14px;
-        border-radius: 3px;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        background: rgba(10, 16, 24, 0.9);
-        color: #9ad0ff;
-        font-size: 10px;
-        line-height: 12px;
-        padding: 0;
-        cursor: pointer;
-      }
-      #node-list .twisty.hidden {
-        visibility: hidden;
-      }
-      #node-list .node-button .node-label {
-        display: inline-block;
-      }
-      #node-list.hidden {
-        display: none;
-      }
       #channel-list {
         min-width: 220px;
         margin-top: 4px;
@@ -169,25 +113,11 @@
         color: #9ad0ff;
         margin-top: 4px;
       }
-      #channel-debug {
-        max-width: 560px;
-        margin-top: 6px;
-        padding: 8px;
-        background: rgba(0, 0, 0, 0.6);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 6px;
-        font-size: 10px;
-        color: #cde4ff;
-        white-space: pre;
-      }
-      #channel-debug.hidden {
-        display: none;
-      }
       #channel-list.hidden {
         display: none;
       }
       #channel-mapper {
-        max-width: 560px;
+        max-width: 980px;
         margin-top: 6px;
         padding: 8px;
         background: rgba(0, 0, 0, 0.6);
@@ -201,10 +131,10 @@
         align-items: stretch;
       }
       #channel-mapper .mapper-left {
-        flex: 0 0 260px;
+        flex: 0 0 560px;
       }
       #channel-mapper .mapper-right {
-        flex: 1 1 260px;
+        flex: 1 1 360px;
       }
       #channel-mapper .mapper-right .mapper-row {
         margin-top: 0;
@@ -214,13 +144,13 @@
       }
       .mapper-row {
         display: grid;
-        grid-template-columns: 70px 1fr 1fr 90px;
+        grid-template-columns: 100px 1fr 20px;
         gap: 6px;
         align-items: center;
         margin-top: 6px;
       }
       .mapper-row.surface-row {
-        grid-template-columns: 70px 1fr 1fr;
+        grid-template-columns: 100px 1fr 20px;
       }
       .mapper-row select,
       .mapper-row label {
@@ -236,6 +166,71 @@
         display: flex;
         align-items: center;
         gap: 4px;
+        flex-wrap: nowrap;
+      }
+      .map-label {
+        min-width: 48px;
+        text-align: left;
+        color: #9ad0ff;
+      }
+      .map-group {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .axis-pair {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+      .axis-line {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .node-select {
+        min-width: 140px;
+      }
+      .node-picker {
+        position: relative;
+        min-width: 140px;
+      }
+      .node-picker-button {
+        width: 100%;
+        background: rgba(10, 20, 30, 0.8);
+        color: #d7e6ff;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 4px;
+        padding: 2px 6px;
+        font-size: 11px;
+        text-align: left;
+        cursor: pointer;
+      }
+      .node-picker-list {
+        position: absolute;
+        top: calc(100% + 2px);
+        left: 0;
+        right: 0;
+        max-height: 220px;
+        overflow: auto;
+        background: rgba(8, 12, 16, 0.98);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 4px;
+        padding: 4px 0;
+        z-index: 40;
+        display: none;
+      }
+      .node-picker.open .node-picker-list {
+        display: block;
+      }
+      .node-picker-item {
+        padding: 4px 8px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .node-picker-item:hover {
+        background: rgba(90, 140, 200, 0.2);
       }
       .map-pair label {
         white-space: nowrap;
@@ -264,12 +259,9 @@
       <div class="row">Model: <code id="hud-model">(auto)</code></div>
       <div class="row">Type: <code id="hud-type">(unknown)</code></div>
       <select id="plane-select" aria-label="Plane selector"></select>
-      <button id="dump-nodes" type="button">List node names</button>
-      <div id="node-list" class="hidden"></div>
       <button id="axes-toggle" type="button">Axes: Corner</button>
       <button id="local-axes-toggle" type="button">Local Axes: Off</button>
-      <button id="toggle-mapper" type="button">Channel map</button>
-      <button id="toggle-debug" type="button">Channel debug</button>
+      <button id="toggle-mapper" type="button">Properties</button>
       <div id="channel-mapper" class="hidden">
         <div class="mapper-grid">
           <div class="mapper-left">
@@ -285,84 +277,187 @@
               <span></span>
               <span></span>
             </div>
-            <div class="mapper-row">
-              <strong>Ail Axis</strong>
-              <select id="axis-aileron"></select>
-              <label><input id="flip-aileron" type="checkbox" /> Flip</label>
-              <span></span>
-            </div>
-            <div class="mapper-row">
-              <strong>Rud Axis</strong>
-              <select id="axis-rudder"></select>
-              <label><input id="flip-rudder" type="checkbox" /> Flip</label>
-              <span></span>
-            </div>
-            <div class="mapper-row">
-              <strong>Ele Axis</strong>
-              <select id="axis-elevator"></select>
-              <label><input id="flip-elevator" type="checkbox" /> Flip</label>
-              <span></span>
-            </div>
-            <div class="mapper-row">
-              <strong>Flp Axis</strong>
-              <select id="axis-flap"></select>
-              <label><input id="flip-flap" type="checkbox" /> Flip</label>
+            <div class="mapper-row surface-row">
+              <strong>Left Aileron</strong>
+              <div class="map-group">
+                <div class="map-pair">
+                  <select id="map-aileron-1"></select>
+                  <label><input id="inv-aileron-1" type="checkbox" /> Inv</label>
+                  <div id="node-aileron-1" class="node-picker"></div>
+                  <label>Axis</label>
+                  <select id="axis-aileron-left"></select>
+                  <label><input id="flip-aileron-left" type="checkbox" /> Flip</label>
+                </div>
+              </div>
               <span></span>
             </div>
             <div class="mapper-row surface-row">
-              <strong>Aileron</strong>
-              <div class="map-pair">
-                <select id="map-aileron-1"></select>
-                <label><input id="inv-aileron-1" type="checkbox" /> Inv</label>
+              <strong>Right Aileron</strong>
+              <div class="map-group">
+                <div class="map-pair">
+                  <select id="map-aileron-2"></select>
+                  <label><input id="inv-aileron-2" type="checkbox" /> Inv</label>
+                  <div id="node-aileron-2" class="node-picker"></div>
+                  <label>Axis</label>
+                  <select id="axis-aileron-right"></select>
+                  <label><input id="flip-aileron-right" type="checkbox" /> Flip</label>
+                </div>
               </div>
-              <div class="map-pair">
-                <select id="map-aileron-2"></select>
-                <label><input id="inv-aileron-2" type="checkbox" /> Inv</label>
-              </div>
+              <span></span>
             </div>
             <div class="mapper-row surface-row">
-              <strong>Elevator</strong>
-              <div class="map-pair">
-                <select id="map-elevator-1"></select>
-                <label><input id="inv-elevator-1" type="checkbox" /> Inv</label>
+              <strong>Left Elevator</strong>
+              <div class="map-group">
+                <div class="map-pair">
+                  <select id="map-elevator-1"></select>
+                  <label><input id="inv-elevator-1" type="checkbox" /> Inv</label>
+                  <div id="node-elevator-1" class="node-picker"></div>
+                  <label>Axis</label>
+                  <select id="axis-elevator-left"></select>
+                  <label><input id="flip-elevator-left" type="checkbox" /> Flip</label>
+                </div>
               </div>
-              <div class="map-pair">
-                <select id="map-elevator-2"></select>
-                <label><input id="inv-elevator-2" type="checkbox" /> Inv</label>
-              </div>
+              <span></span>
             </div>
             <div class="mapper-row surface-row">
-              <strong>Rudder</strong>
-              <div class="map-pair">
-                <select id="map-rudder-1"></select>
-                <label><input id="inv-rudder-1" type="checkbox" /> Inv</label>
+              <strong>Right Elevator</strong>
+              <div class="map-group">
+                <div class="map-pair">
+                  <select id="map-elevator-2"></select>
+                  <label><input id="inv-elevator-2" type="checkbox" /> Inv</label>
+                  <div id="node-elevator-2" class="node-picker"></div>
+                  <label>Axis</label>
+                  <select id="axis-elevator-right"></select>
+                  <label><input id="flip-elevator-right" type="checkbox" /> Flip</label>
+                </div>
               </div>
-              <div class="map-pair">
-                <select id="map-rudder-2"></select>
-                <label><input id="inv-rudder-2" type="checkbox" /> Inv</label>
-              </div>
+              <span></span>
             </div>
             <div class="mapper-row surface-row">
-              <strong>Flaps</strong>
-              <div class="map-pair">
-                <select id="map-flaps-1"></select>
-                <label><input id="inv-flaps-1" type="checkbox" /> Inv</label>
+              <strong>Left Rudder</strong>
+              <div class="map-group">
+                <div class="map-pair">
+                  <select id="map-rudder-1"></select>
+                  <label><input id="inv-rudder-1" type="checkbox" /> Inv</label>
+                  <div id="node-rudder-1" class="node-picker"></div>
+                  <label>Axis</label>
+                  <select id="axis-rudder-left"></select>
+                  <label><input id="flip-rudder-left" type="checkbox" /> Flip</label>
+                </div>
               </div>
-              <div class="map-pair">
-                <select id="map-flaps-2"></select>
-                <label><input id="inv-flaps-2" type="checkbox" /> Inv</label>
-              </div>
+              <span></span>
             </div>
             <div class="mapper-row surface-row">
-              <strong>Nozzle</strong>
-              <div class="map-pair">
-                <select id="map-nozzle-1"></select>
-                <label><input id="inv-nozzle-1" type="checkbox" /> P Inv</label>
+              <strong>Right Rudder</strong>
+              <div class="map-group">
+                <div class="map-pair">
+                  <select id="map-rudder-2"></select>
+                  <label><input id="inv-rudder-2" type="checkbox" /> Inv</label>
+                  <div id="node-rudder-2" class="node-picker"></div>
+                  <label>Axis</label>
+                  <select id="axis-rudder-right"></select>
+                  <label><input id="flip-rudder-right" type="checkbox" /> Flip</label>
+                </div>
               </div>
-              <div class="map-pair">
-                <select id="map-nozzle-2"></select>
-                <label><input id="inv-nozzle-2" type="checkbox" /> Y Inv</label>
+              <span></span>
+            </div>
+            <div class="mapper-row surface-row">
+              <strong>Left Flaps</strong>
+              <div class="map-group">
+                <div class="map-pair">
+                  <select id="map-flaps-1"></select>
+                  <label><input id="inv-flaps-1" type="checkbox" /> Inv</label>
+                  <div id="node-flaps-1" class="node-picker"></div>
+                  <label>Axis</label>
+                  <select id="axis-flaps-left"></select>
+                  <label><input id="flip-flaps-left" type="checkbox" /> Flip</label>
+                </div>
               </div>
+              <span></span>
+            </div>
+            <div class="mapper-row surface-row">
+              <strong>Right Flaps</strong>
+              <div class="map-group">
+                <div class="map-pair">
+                  <select id="map-flaps-2"></select>
+                  <label><input id="inv-flaps-2" type="checkbox" /> Inv</label>
+                  <div id="node-flaps-2" class="node-picker"></div>
+                  <label>Axis</label>
+                  <select id="axis-flaps-right"></select>
+                  <label><input id="flip-flaps-right" type="checkbox" /> Flip</label>
+                </div>
+              </div>
+              <span></span>
+            </div>
+            <div class="mapper-row surface-row">
+              <strong>Nozzle Pitch</strong>
+              <div class="map-group">
+                <div class="map-pair">
+                  <select id="map-nozzle-1"></select>
+                  <label><input id="inv-nozzle-1" type="checkbox" /> P Inv</label>
+                  <div id="node-nozzle-1" class="node-picker"></div>
+                  <label>Axis</label>
+                  <select id="axis-nozzle-pitch"></select>
+                  <label><input id="flip-nozzle-pitch" type="checkbox" /> Flip</label>
+                </div>
+              </div>
+              <span></span>
+            </div>
+            <div class="mapper-row surface-row">
+              <strong>Nozzle Yaw</strong>
+              <div class="map-group">
+                <div class="map-pair">
+                  <select id="map-nozzle-2"></select>
+                  <label><input id="inv-nozzle-2" type="checkbox" /> Y Inv</label>
+                  <div id="node-nozzle-2" class="node-picker"></div>
+                  <label>Axis</label>
+                  <select id="axis-nozzle-yaw"></select>
+                  <label><input id="flip-nozzle-yaw" type="checkbox" /> Flip</label>
+                </div>
+              </div>
+              <span></span>
+            </div>
+            <div class="mapper-row surface-row">
+              <strong>Nose Gear</strong>
+              <div class="map-group">
+                <div class="map-pair">
+                  <select id="map-gear-nose"></select>
+                  <label><input id="inv-gear-nose" type="checkbox" /> Inv</label>
+                  <div id="node-gear-nose" class="node-picker"></div>
+                  <label>Axis</label>
+                  <select id="axis-gear-nose"></select>
+                  <label><input id="flip-gear-nose" type="checkbox" /> Flip</label>
+                </div>
+              </div>
+              <span></span>
+            </div>
+            <div class="mapper-row surface-row">
+              <strong>Left Gear</strong>
+              <div class="map-group">
+                <div class="map-pair">
+                  <select id="map-gear-left"></select>
+                  <label><input id="inv-gear-left" type="checkbox" /> Inv</label>
+                  <div id="node-gear-left" class="node-picker"></div>
+                  <label>Axis</label>
+                  <select id="axis-gear-left"></select>
+                  <label><input id="flip-gear-left" type="checkbox" /> Flip</label>
+                </div>
+              </div>
+              <span></span>
+            </div>
+            <div class="mapper-row surface-row">
+              <strong>Right Gear</strong>
+              <div class="map-group">
+                <div class="map-pair">
+                  <select id="map-gear-right"></select>
+                  <label><input id="inv-gear-right" type="checkbox" /> Inv</label>
+                  <div id="node-gear-right" class="node-picker"></div>
+                  <label>Axis</label>
+                  <select id="axis-gear-right"></select>
+                  <label><input id="flip-gear-right" type="checkbox" /> Flip</label>
+                </div>
+              </div>
+              <span></span>
             </div>
           </div>
           <div class="mapper-right">
@@ -377,7 +472,6 @@
           </div>
         </div>
       </div>
-      <div id="channel-debug" class="hidden"></div>
     </div>
 
     <script type="importmap">
@@ -470,6 +564,9 @@
           rudder: [4, 0],
           flaps: [8, 9],
           nozzle: [0, 0],
+          gearNose: [0],
+          gearLeft: [0],
+          gearRight: [0],
         };
         const CHANNEL_ORDER_PRESETS = {
           aetr: [4, 3, 2, 1, 5, 6, 7, 8, 9, 10],
@@ -483,6 +580,17 @@
           rudder: [false, false],
           flaps: [false, false],
           nozzle: [false, false],
+          gearNose: [false],
+          gearLeft: [false],
+          gearRight: [false],
+        };
+        const DEFAULT_NODE_OVERRIDES = {
+          aileron: ["", ""],
+          elevator: ["", ""],
+          rudder: ["", ""],
+          flaps: ["", ""],
+          nozzle: ["", ""],
+          gear: ["", "", ""],
         };
 
         const SURFACE_NAMES = {
@@ -518,6 +626,9 @@
           flapL: ["flap_l", "flapl", "left_flap", "flap-left", "~cs_lmf"],
           flapR: ["flap_r", "flapr", "right_flap", "flap-right", "~cs_rmf"],
           nozzle: ["nozzle", "vector", "thrust_vector", "tv_nozzle", "~cs_nozzle"],
+          gearNose: ["gear_nose", "nose_gear", "nosewheel", "gear-front"],
+          gearLeft: ["gear_left", "left_gear", "left_wheel", "gear-l"],
+          gearRight: ["gear_right", "right_gear", "right_wheel", "gear-r"],
         };
 
         const DEG = Math.PI / 180;
@@ -528,14 +639,13 @@
           flaps: 30 * DEG,
           nozzlePitch: 35 * DEG,
           nozzleYaw: 35 * DEG,
+          gear: 90 * DEG,
         };
 
         const container = document.getElementById("viewer");
         const loading = document.getElementById("loading");
         const hudModel = document.getElementById("hud-model");
         const hudType = document.getElementById("hud-type");
-        const dumpButton = document.getElementById("dump-nodes");
-        const nodeList = document.getElementById("node-list");
         const axesToggle = document.getElementById("axes-toggle");
         const localAxesToggle = document.getElementById("local-axes-toggle");
         const channelList = document.getElementById("channel-list");
@@ -543,18 +653,34 @@
         const channelCountSelect = document.getElementById("channel-count");
         const mapperButton = document.getElementById("toggle-mapper");
         const mapperPanel = document.getElementById("channel-mapper");
-        const debugButton = document.getElementById("toggle-debug");
-        const debugPanel = document.getElementById("channel-debug");
         const channelOrderSelect = document.getElementById("channel-order");
         const planeSelect = document.getElementById("plane-select");
-        const axisAileronSelect = document.getElementById("axis-aileron");
-        const axisRudderSelect = document.getElementById("axis-rudder");
-        const flipAileron = document.getElementById("flip-aileron");
-        const flipRudder = document.getElementById("flip-rudder");
-        const axisElevatorSelect = document.getElementById("axis-elevator");
-        const axisFlapSelect = document.getElementById("axis-flap");
-        const flipElevator = document.getElementById("flip-elevator");
-        const flipFlap = document.getElementById("flip-flap");
+        const axisAileronLeftSelect = document.getElementById("axis-aileron-left");
+        const axisAileronRightSelect = document.getElementById("axis-aileron-right");
+        const axisElevatorLeftSelect = document.getElementById("axis-elevator-left");
+        const axisElevatorRightSelect = document.getElementById("axis-elevator-right");
+        const axisRudderLeftSelect = document.getElementById("axis-rudder-left");
+        const axisRudderRightSelect = document.getElementById("axis-rudder-right");
+        const axisFlapsLeftSelect = document.getElementById("axis-flaps-left");
+        const axisFlapsRightSelect = document.getElementById("axis-flaps-right");
+        const axisNozzlePitchSelect = document.getElementById("axis-nozzle-pitch");
+        const axisNozzleYawSelect = document.getElementById("axis-nozzle-yaw");
+        const axisGearNoseSelect = document.getElementById("axis-gear-nose");
+        const axisGearLeftSelect = document.getElementById("axis-gear-left");
+        const axisGearRightSelect = document.getElementById("axis-gear-right");
+        const flipAileronLeft = document.getElementById("flip-aileron-left");
+        const flipAileronRight = document.getElementById("flip-aileron-right");
+        const flipElevatorLeft = document.getElementById("flip-elevator-left");
+        const flipElevatorRight = document.getElementById("flip-elevator-right");
+        const flipRudderLeft = document.getElementById("flip-rudder-left");
+        const flipRudderRight = document.getElementById("flip-rudder-right");
+        const flipFlapsLeft = document.getElementById("flip-flaps-left");
+        const flipFlapsRight = document.getElementById("flip-flaps-right");
+        const flipNozzlePitch = document.getElementById("flip-nozzle-pitch");
+        const flipNozzleYaw = document.getElementById("flip-nozzle-yaw");
+        const flipGearNose = document.getElementById("flip-gear-nose");
+        const flipGearLeft = document.getElementById("flip-gear-left");
+        const flipGearRight = document.getElementById("flip-gear-right");
         const mapperSelects = {
           aileron: [
             document.getElementById("map-aileron-1"),
@@ -576,6 +702,9 @@
             document.getElementById("map-nozzle-1"),
             document.getElementById("map-nozzle-2"),
           ],
+          gearNose: [document.getElementById("map-gear-nose")],
+          gearLeft: [document.getElementById("map-gear-left")],
+          gearRight: [document.getElementById("map-gear-right")],
         };
         const mapperInvertChannels = {
           aileron: [
@@ -597,6 +726,36 @@
           nozzle: [
             document.getElementById("inv-nozzle-1"),
             document.getElementById("inv-nozzle-2"),
+          ],
+          gearNose: [document.getElementById("inv-gear-nose")],
+          gearLeft: [document.getElementById("inv-gear-left")],
+          gearRight: [document.getElementById("inv-gear-right")],
+        };
+        const nodeSelects = {
+          aileron: [
+            document.getElementById("node-aileron-1"),
+            document.getElementById("node-aileron-2"),
+          ],
+          elevator: [
+            document.getElementById("node-elevator-1"),
+            document.getElementById("node-elevator-2"),
+          ],
+          rudder: [
+            document.getElementById("node-rudder-1"),
+            document.getElementById("node-rudder-2"),
+          ],
+          flaps: [
+            document.getElementById("node-flaps-1"),
+            document.getElementById("node-flaps-2"),
+          ],
+          nozzle: [
+            document.getElementById("node-nozzle-1"),
+            document.getElementById("node-nozzle-2"),
+          ],
+          gear: [
+            document.getElementById("node-gear-nose"),
+            document.getElementById("node-gear-left"),
+            document.getElementById("node-gear-right"),
           ],
         };
 
@@ -729,6 +888,7 @@
         let analogMessageCount = 0;
         let lastAnalogMessageAt = 0;
         let lastAnalogCacheLength = 0;
+        let availableNodeNames = [];
         let surfaceRefs = {
           aileronL: null,
           aileronR: null,
@@ -738,6 +898,9 @@
           flapL: null,
           flapR: null,
           nozzle: null,
+          gearNose: null,
+          gearLeft: null,
+          gearRight: null,
         };
 
         function getQueryParam(name) {
@@ -768,109 +931,343 @@
           return PLANE_BY_ID[getPlaneSelection()] || PLANE_BY_ID[DEFAULT_PLANE_ID];
         }
 
-        function loadPlaneTuning() {
-          try {
-            const raw = localStorage.getItem("ethosSimPlaneTuning");
-            return raw ? JSON.parse(raw) : {};
-          } catch {
-            return {};
+        const MODEL_PROPERTIES_KEY_PREFIX = "ethosSimModelProps:";
+        let activeModelKey = null;
+        let modelPropertiesUrl = null;
+        let modelProperties = null;
+
+        function getModelKeyFromUrl(url) {
+          if (!url || url === "builtin") return "builtin";
+          const parts = url.split("/");
+          const filename = parts[parts.length - 1] || "builtin";
+          return filename.replace(/\.[^.]+$/, "");
+        }
+
+        function getModelStorageKey(url) {
+          return `${MODEL_PROPERTIES_KEY_PREFIX}${getModelKeyFromUrl(url)}`;
+        }
+
+        function getModelPropertiesUrl(url) {
+          const key = getModelKeyFromUrl(url);
+          if (!key || key === "builtin") return null;
+          return `/assets/models/${key}.properties.json`;
+        }
+
+        function getDefaultModelProperties(plane) {
+          const channelDefaults = loadChannelMap();
+          return {
+            channelMap: channelDefaults,
+            axis: {
+              aileronLeft: plane.aileronAxis || "x",
+              aileronRight: plane.aileronAxis || "x",
+              elevatorLeft: plane.elevatorAxis || "x",
+              elevatorRight: plane.elevatorAxis || "x",
+              rudderLeft: plane.rudderAxis || "y",
+              rudderRight: plane.rudderAxis || "y",
+              flapsLeft: plane.flapAxis || "x",
+              flapsRight: plane.flapAxis || "x",
+              nozzlePitch: "z",
+              nozzleYaw: "y",
+              gearNose: "x",
+              gearLeft: "x",
+              gearRight: "x",
+            },
+            flip: {
+              aileronLeft: plane.aileronSign === -1,
+              aileronRight: plane.aileronSign === -1,
+              elevatorLeft: plane.elevatorSign === -1,
+              elevatorRight: plane.elevatorSign === -1,
+              rudderLeft: plane.rudderSign === -1,
+              rudderRight: plane.rudderSign === -1,
+              flapsLeft: plane.flapSign === -1,
+              flapsRight: plane.flapSign === -1,
+              nozzlePitch: false,
+              nozzleYaw: false,
+              gearNose: false,
+              gearLeft: false,
+              gearRight: false,
+            },
+            nodes: DEFAULT_NODE_OVERRIDES,
+          };
+        }
+
+        function normalizeNodeOverrides(raw) {
+          const normalized = JSON.parse(JSON.stringify(DEFAULT_NODE_OVERRIDES));
+          if (!raw || typeof raw !== "object") return normalized;
+          for (const [key, fallback] of Object.entries(DEFAULT_NODE_OVERRIDES)) {
+            const incoming = raw[key];
+            if (!Array.isArray(incoming)) continue;
+            normalized[key] = fallback.map((value, index) =>
+              typeof incoming[index] === "string" ? incoming[index] : value,
+            );
+          }
+          return normalized;
+        }
+
+        function normalizeModelProperties(raw, plane) {
+          const defaults = getDefaultModelProperties(plane);
+          if (!raw || typeof raw !== "object") return defaults;
+          const axis = raw.axis && typeof raw.axis === "object" ? raw.axis : {};
+          const flip = raw.flip && typeof raw.flip === "object" ? raw.flip : {};
+          return {
+            channelMap: normalizeChannelMap(raw.channelMap || raw),
+            axis: {
+              aileronLeft: axis.aileronLeft || axis.aileron || defaults.axis.aileronLeft,
+              aileronRight: axis.aileronRight || axis.aileron || defaults.axis.aileronRight,
+              elevatorLeft: axis.elevatorLeft || axis.elevator || defaults.axis.elevatorLeft,
+              elevatorRight: axis.elevatorRight || axis.elevator || defaults.axis.elevatorRight,
+              rudderLeft: axis.rudderLeft || axis.rudder || defaults.axis.rudderLeft,
+              rudderRight: axis.rudderRight || axis.rudder || defaults.axis.rudderRight,
+              flapsLeft: axis.flapsLeft || axis.flaps || defaults.axis.flapsLeft,
+              flapsRight: axis.flapsRight || axis.flaps || defaults.axis.flapsRight,
+              nozzlePitch:
+                axis.nozzlePitch
+                  ? axis.nozzlePitch
+                  : defaults.axis.nozzlePitch,
+              nozzleYaw:
+                axis.nozzleYaw
+                  ? axis.nozzleYaw
+                  : defaults.axis.nozzleYaw,
+              gearNose:
+                axis.gearNose ? axis.gearNose : defaults.axis.gearNose,
+              gearLeft:
+                axis.gearLeft ? axis.gearLeft : defaults.axis.gearLeft,
+              gearRight:
+                axis.gearRight ? axis.gearRight : defaults.axis.gearRight,
+            },
+            flip: {
+              aileronLeft:
+                typeof flip.aileronLeft === "boolean"
+                  ? flip.aileronLeft
+                  : typeof flip.aileron === "boolean"
+                    ? flip.aileron
+                    : defaults.flip.aileronLeft,
+              aileronRight:
+                typeof flip.aileronRight === "boolean"
+                  ? flip.aileronRight
+                  : typeof flip.aileron === "boolean"
+                    ? flip.aileron
+                    : defaults.flip.aileronRight,
+              elevatorLeft:
+                typeof flip.elevatorLeft === "boolean"
+                  ? flip.elevatorLeft
+                  : typeof flip.elevator === "boolean"
+                    ? flip.elevator
+                    : defaults.flip.elevatorLeft,
+              elevatorRight:
+                typeof flip.elevatorRight === "boolean"
+                  ? flip.elevatorRight
+                  : typeof flip.elevator === "boolean"
+                    ? flip.elevator
+                    : defaults.flip.elevatorRight,
+              rudderLeft:
+                typeof flip.rudderLeft === "boolean"
+                  ? flip.rudderLeft
+                  : typeof flip.rudder === "boolean"
+                    ? flip.rudder
+                    : defaults.flip.rudderLeft,
+              rudderRight:
+                typeof flip.rudderRight === "boolean"
+                  ? flip.rudderRight
+                  : typeof flip.rudder === "boolean"
+                    ? flip.rudder
+                    : defaults.flip.rudderRight,
+              flapsLeft:
+                typeof flip.flapsLeft === "boolean"
+                  ? flip.flapsLeft
+                  : typeof flip.flaps === "boolean"
+                    ? flip.flaps
+                    : defaults.flip.flapsLeft,
+              flapsRight:
+                typeof flip.flapsRight === "boolean"
+                  ? flip.flapsRight
+                  : typeof flip.flaps === "boolean"
+                    ? flip.flaps
+                    : defaults.flip.flapsRight,
+              nozzlePitch:
+                typeof flip.nozzlePitch === "boolean"
+                  ? flip.nozzlePitch
+                  : defaults.flip.nozzlePitch,
+              nozzleYaw:
+                typeof flip.nozzleYaw === "boolean"
+                  ? flip.nozzleYaw
+                  : defaults.flip.nozzleYaw,
+              gearNose:
+                typeof flip.gearNose === "boolean" ? flip.gearNose : defaults.flip.gearNose,
+              gearLeft:
+                typeof flip.gearLeft === "boolean" ? flip.gearLeft : defaults.flip.gearLeft,
+              gearRight:
+                typeof flip.gearRight === "boolean" ? flip.gearRight : defaults.flip.gearRight,
+            },
+            nodes: normalizeNodeOverrides(raw.nodes),
+          };
+        }
+
+        async function loadModelProperties(url, plane) {
+          activeModelKey = getModelKeyFromUrl(url);
+          modelPropertiesUrl = getModelPropertiesUrl(url);
+          const storageKey = getModelStorageKey(url);
+          const stored = localStorage.getItem(storageKey);
+          if (stored) {
+            try {
+              modelProperties = normalizeModelProperties(JSON.parse(stored), plane);
+              return modelProperties;
+            } catch {
+              localStorage.removeItem(storageKey);
+            }
+          }
+
+          if (modelPropertiesUrl) {
+            try {
+              const response = await fetch(modelPropertiesUrl, { cache: "no-store" });
+              if (response.ok) {
+                const data = await response.json();
+                modelProperties = normalizeModelProperties(data, plane);
+                persistModelProperties();
+                return modelProperties;
+              }
+            } catch {
+              // Ignore fetch failures; fall back to defaults.
+            }
+          }
+
+          modelProperties = getDefaultModelProperties(plane);
+          persistModelProperties();
+          return modelProperties;
+        }
+
+        function persistModelProperties() {
+          if (!activeModelKey || !modelProperties) return;
+          const storageKey = `${MODEL_PROPERTIES_KEY_PREFIX}${activeModelKey}`;
+          localStorage.setItem(storageKey, JSON.stringify(modelProperties));
+          if (modelPropertiesUrl) {
+            fetch("/api/model-properties", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ modelKey: activeModelKey, properties: modelProperties }),
+            }).catch(() => {});
           }
         }
 
-        function savePlaneTuning(tuning) {
-          localStorage.setItem("ethosSimPlaneTuning", JSON.stringify(tuning));
-        }
-
         function getPlaneTuning(plane) {
-          const tuning = loadPlaneTuning();
-          const stored = tuning[plane.id] || {};
-          return {
-            aileronAxis: stored.aileronAxis || plane.aileronAxis || "x",
-            aileronSign:
-              typeof stored.aileronSign === "number"
-                ? stored.aileronSign
-                : plane.aileronSign || 1,
-            elevatorAxis: stored.elevatorAxis || plane.elevatorAxis || "x",
-            elevatorSign:
-              typeof stored.elevatorSign === "number"
-                ? stored.elevatorSign
-                : plane.elevatorSign || 1,
-            rudderAxis: stored.rudderAxis || plane.rudderAxis || "y",
-            rudderSign:
-              typeof stored.rudderSign === "number"
-                ? stored.rudderSign
-                : plane.rudderSign || 1,
-            flapAxis: stored.flapAxis || plane.flapAxis || "x",
-            flapSign:
-              typeof stored.flapSign === "number"
-                ? stored.flapSign
-                : plane.flapSign || 1,
-          };
+          return modelProperties ? modelProperties : getDefaultModelProperties(plane);
         }
 
         function applyPlaneTuningControls(plane) {
           const axes = ["x", "y", "z"];
-          axisAileronSelect.textContent = "";
-          axisRudderSelect.textContent = "";
-          axisElevatorSelect.textContent = "";
-          axisFlapSelect.textContent = "";
+          const axisSelects = [
+            axisAileronLeftSelect,
+            axisAileronRightSelect,
+            axisElevatorLeftSelect,
+            axisElevatorRightSelect,
+            axisRudderLeftSelect,
+            axisRudderRightSelect,
+            axisFlapsLeftSelect,
+            axisFlapsRightSelect,
+            axisNozzlePitchSelect,
+            axisNozzleYawSelect,
+            axisGearNoseSelect,
+            axisGearLeftSelect,
+            axisGearRightSelect,
+          ];
+          axisSelects.forEach((select) => {
+            select.textContent = "";
+          });
           for (const axis of axes) {
-            const optA = document.createElement("option");
-            optA.value = axis;
-            optA.textContent = axis.toUpperCase();
-            axisAileronSelect.appendChild(optA);
-            const optR = document.createElement("option");
-            optR.value = axis;
-            optR.textContent = axis.toUpperCase();
-            axisRudderSelect.appendChild(optR);
-            const optE = document.createElement("option");
-            optE.value = axis;
-            optE.textContent = axis.toUpperCase();
-            axisElevatorSelect.appendChild(optE);
-            const optF = document.createElement("option");
-            optF.value = axis;
-            optF.textContent = axis.toUpperCase();
-            axisFlapSelect.appendChild(optF);
+            axisSelects.forEach((select) => {
+              const opt = document.createElement("option");
+              opt.value = axis;
+              opt.textContent = axis.toUpperCase();
+              select.appendChild(opt);
+            });
           }
 
           const tuning = getPlaneTuning(plane);
-          const current = loadPlaneTuning();
-          if (!current[plane.id]) {
-            current[plane.id] = { ...tuning };
-            savePlaneTuning(current);
-          }
-          axisAileronSelect.value = tuning.aileronAxis;
-          axisRudderSelect.value = tuning.rudderAxis;
-          axisElevatorSelect.value = tuning.elevatorAxis;
-          axisFlapSelect.value = tuning.flapAxis;
-          flipAileron.checked = tuning.aileronSign === -1;
-          flipRudder.checked = tuning.rudderSign === -1;
-          flipElevator.checked = tuning.elevatorSign === -1;
-          flipFlap.checked = tuning.flapSign === -1;
+          axisAileronLeftSelect.value = tuning.axis.aileronLeft || "x";
+          axisAileronRightSelect.value = tuning.axis.aileronRight || "x";
+          axisElevatorLeftSelect.value = tuning.axis.elevatorLeft || "x";
+          axisElevatorRightSelect.value = tuning.axis.elevatorRight || "x";
+          axisRudderLeftSelect.value = tuning.axis.rudderLeft || "y";
+          axisRudderRightSelect.value = tuning.axis.rudderRight || "y";
+          axisFlapsLeftSelect.value = tuning.axis.flapsLeft || "x";
+          axisFlapsRightSelect.value = tuning.axis.flapsRight || "x";
+          axisNozzlePitchSelect.value = tuning.axis.nozzlePitch || "z";
+          axisNozzleYawSelect.value = tuning.axis.nozzleYaw || "y";
+          axisGearNoseSelect.value = tuning.axis.gearNose || "x";
+          axisGearLeftSelect.value = tuning.axis.gearLeft || "x";
+          axisGearRightSelect.value = tuning.axis.gearRight || "x";
+          flipAileronLeft.checked = !!tuning.flip.aileronLeft;
+          flipAileronRight.checked = !!tuning.flip.aileronRight;
+          flipElevatorLeft.checked = !!tuning.flip.elevatorLeft;
+          flipElevatorRight.checked = !!tuning.flip.elevatorRight;
+          flipRudderLeft.checked = !!tuning.flip.rudderLeft;
+          flipRudderRight.checked = !!tuning.flip.rudderRight;
+          flipFlapsLeft.checked = !!tuning.flip.flapsLeft;
+          flipFlapsRight.checked = !!tuning.flip.flapsRight;
+          flipNozzlePitch.checked = !!tuning.flip.nozzlePitch;
+          flipNozzleYaw.checked = !!tuning.flip.nozzleYaw;
+          flipGearNose.checked = !!tuning.flip.gearNose;
+          flipGearLeft.checked = !!tuning.flip.gearLeft;
+          flipGearRight.checked = !!tuning.flip.gearRight;
 
           const update = () => {
-            const current = loadPlaneTuning();
-            current[plane.id] = {
-              aileronAxis: axisAileronSelect.value,
-              aileronSign: flipAileron.checked ? -1 : 1,
-              elevatorAxis: axisElevatorSelect.value,
-              elevatorSign: flipElevator.checked ? -1 : 1,
-              rudderAxis: axisRudderSelect.value,
-              rudderSign: flipRudder.checked ? -1 : 1,
-              flapAxis: axisFlapSelect.value,
-              flapSign: flipFlap.checked ? -1 : 1,
-            };
-            savePlaneTuning(current);
+            if (!modelProperties) return;
+            modelProperties.axis.aileronLeft = axisAileronLeftSelect.value;
+            modelProperties.axis.aileronRight = axisAileronRightSelect.value;
+            modelProperties.axis.elevatorLeft = axisElevatorLeftSelect.value;
+            modelProperties.axis.elevatorRight = axisElevatorRightSelect.value;
+            modelProperties.axis.rudderLeft = axisRudderLeftSelect.value;
+            modelProperties.axis.rudderRight = axisRudderRightSelect.value;
+            modelProperties.axis.flapsLeft = axisFlapsLeftSelect.value;
+            modelProperties.axis.flapsRight = axisFlapsRightSelect.value;
+            modelProperties.axis.nozzlePitch = axisNozzlePitchSelect.value;
+            modelProperties.axis.nozzleYaw = axisNozzleYawSelect.value;
+            modelProperties.axis.gearNose = axisGearNoseSelect.value;
+            modelProperties.axis.gearLeft = axisGearLeftSelect.value;
+            modelProperties.axis.gearRight = axisGearRightSelect.value;
+            modelProperties.flip.aileronLeft = flipAileronLeft.checked;
+            modelProperties.flip.aileronRight = flipAileronRight.checked;
+            modelProperties.flip.elevatorLeft = flipElevatorLeft.checked;
+            modelProperties.flip.elevatorRight = flipElevatorRight.checked;
+            modelProperties.flip.rudderLeft = flipRudderLeft.checked;
+            modelProperties.flip.rudderRight = flipRudderRight.checked;
+            modelProperties.flip.flapsLeft = flipFlapsLeft.checked;
+            modelProperties.flip.flapsRight = flipFlapsRight.checked;
+            modelProperties.flip.nozzlePitch = flipNozzlePitch.checked;
+            modelProperties.flip.nozzleYaw = flipNozzleYaw.checked;
+            modelProperties.flip.gearNose = flipGearNose.checked;
+            modelProperties.flip.gearLeft = flipGearLeft.checked;
+            modelProperties.flip.gearRight = flipGearRight.checked;
+            persistModelProperties();
+            updateSurfaces();
           };
 
-          axisAileronSelect.onchange = update;
-          axisRudderSelect.onchange = update;
-          flipAileron.onchange = update;
-          flipRudder.onchange = update;
-          axisElevatorSelect.onchange = update;
-          axisFlapSelect.onchange = update;
-          flipElevator.onchange = update;
-          flipFlap.onchange = update;
+          axisAileronLeftSelect.onchange = update;
+          axisAileronRightSelect.onchange = update;
+          axisElevatorLeftSelect.onchange = update;
+          axisElevatorRightSelect.onchange = update;
+          axisRudderLeftSelect.onchange = update;
+          axisRudderRightSelect.onchange = update;
+          axisFlapsLeftSelect.onchange = update;
+          axisFlapsRightSelect.onchange = update;
+          axisNozzlePitchSelect.onchange = update;
+          axisNozzleYawSelect.onchange = update;
+          axisGearNoseSelect.onchange = update;
+          axisGearLeftSelect.onchange = update;
+          axisGearRightSelect.onchange = update;
+          flipAileronLeft.onchange = update;
+          flipAileronRight.onchange = update;
+          flipElevatorLeft.onchange = update;
+          flipElevatorRight.onchange = update;
+          flipRudderLeft.onchange = update;
+          flipRudderRight.onchange = update;
+          flipFlapsLeft.onchange = update;
+          flipFlapsRight.onchange = update;
+          flipNozzlePitch.onchange = update;
+          flipNozzleYaw.onchange = update;
+          flipGearNose.onchange = update;
+          flipGearLeft.onchange = update;
+          flipGearRight.onchange = update;
         }
 
         function resolvePlaneByUrl(url) {
@@ -1033,45 +1430,183 @@
             });
         }
 
-        function buildSurfaceRefs(root) {
-          surfaceRefs = {
-            aileronL: findByName(root, SURFACE_NAMES.aileronL),
-            aileronR: findByName(root, SURFACE_NAMES.aileronR),
-            elevatorL: findByName(root, SURFACE_NAMES.elevatorL),
-            elevatorR: findByName(root, SURFACE_NAMES.elevatorR),
-            rudder: findByName(root, SURFACE_NAMES.rudder),
-            flapL: findByName(root, SURFACE_NAMES.flapL),
-            flapR: findByName(root, SURFACE_NAMES.flapR),
-            nozzle: findByName(root, SURFACE_NAMES.nozzle),
-          };
-          useFallbackSurfaces = !Object.values(surfaceRefs).some(Boolean);
+        function findByExactName(root, name) {
+          if (!name || !root) return null;
+          const target = name.trim().toLowerCase();
+          if (!target) return null;
+          let found = null;
+          root.traverse((node) => {
+            if (found) return;
+            const nodeName = node.name && node.name.trim().toLowerCase();
+            if (nodeName && nodeName === target) {
+              found = node;
+            }
+          });
+          return found;
         }
 
-        function listNodeTree(root) {
-          nodeEntries = [];
-          nodeTree = [];
-          expandState = {};
-          let nextId = 1;
-          const rootEntry = { id: 0, name: "(root)", node: root, children: [] };
+        function buildSurfaceRefs(root) {
+          const overrides = modelProperties?.nodes || DEFAULT_NODE_OVERRIDES;
+          const overrideRudder = overrides.rudder.find((name) => !!name);
+          const overrideNozzle = overrides.nozzle.find((name) => !!name);
+          surfaceRefs = {
+            aileronL:
+              findByExactName(root, overrides.aileron[0]) ||
+              findByName(root, SURFACE_NAMES.aileronL),
+            aileronR:
+              findByExactName(root, overrides.aileron[1]) ||
+              findByName(root, SURFACE_NAMES.aileronR),
+            elevatorL:
+              findByExactName(root, overrides.elevator[0]) ||
+              findByName(root, SURFACE_NAMES.elevatorL),
+            elevatorR:
+              findByExactName(root, overrides.elevator[1]) ||
+              findByName(root, SURFACE_NAMES.elevatorR),
+            rudder:
+              findByExactName(root, overrideRudder) ||
+              findByName(root, SURFACE_NAMES.rudder),
+            flapL:
+              findByExactName(root, overrides.flaps[0]) ||
+              findByName(root, SURFACE_NAMES.flapL),
+            flapR:
+              findByExactName(root, overrides.flaps[1]) ||
+              findByName(root, SURFACE_NAMES.flapR),
+            nozzle:
+              findByExactName(root, overrideNozzle) ||
+              findByName(root, SURFACE_NAMES.nozzle),
+            gearNose:
+              findByExactName(root, overrides.gear[0]) ||
+              findByName(root, SURFACE_NAMES.gearNose),
+            gearLeft:
+              findByExactName(root, overrides.gear[1]) ||
+              findByName(root, SURFACE_NAMES.gearLeft),
+            gearRight:
+              findByExactName(root, overrides.gear[2]) ||
+              findByName(root, SURFACE_NAMES.gearRight),
+          };
+          useFallbackSurfaces = ![
+            surfaceRefs.aileronL,
+            surfaceRefs.aileronR,
+            surfaceRefs.elevatorL,
+            surfaceRefs.elevatorR,
+            surfaceRefs.rudder,
+            surfaceRefs.flapL,
+            surfaceRefs.flapR,
+          ].some(Boolean);
+        }
 
-          function walk(node, parent) {
+        function highlightNodeByName(name) {
+          if (!modelRoot || !name) {
+            clearHighlight();
+            return;
+          }
+          const node = findByExactName(modelRoot, name);
+          if (!node) {
+            clearHighlight();
+            return;
+          }
+          highlightNode(node);
+        }
+
+        function collectNodeNames(root) {
+          if (!root) return [];
+          const names = [];
+          root.traverse((node) => {
             const name = node.name && node.name.trim();
-            let currentParent = parent;
             if (name) {
-              const entry = { id: nextId++, name, node, children: [] };
-              nodeEntries.push(entry);
-              parent.children.push(entry);
-              currentParent = entry;
-              expandState[entry.id] = false;
+              names.push(name);
             }
-            for (const child of node.children || []) {
-              walk(child, currentParent);
-            }
+          });
+          names.sort((a, b) => a.localeCompare(b));
+          return names;
+        }
+
+        function closeAllNodePickers() {
+          document.querySelectorAll(".node-picker.open").forEach((picker) => {
+            picker.classList.remove("open");
+          });
+          clearHighlight();
+        }
+
+        function setNodePickerValue(picker, value) {
+          picker.dataset.value = value || "";
+          const button = picker.querySelector(".node-picker-button");
+          if (button) {
+            button.textContent = value || "(auto)";
+          }
+        }
+
+        function buildNodePicker(picker, options, value, onSelect) {
+          picker.textContent = "";
+          picker.classList.remove("open");
+
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "node-picker-button";
+          button.textContent = value || "(auto)";
+
+          const list = document.createElement("div");
+          list.className = "node-picker-list";
+
+          const buildItem = (label, val) => {
+            const item = document.createElement("div");
+            item.className = "node-picker-item";
+            item.textContent = label;
+            item.dataset.value = val;
+            item.onmouseenter = () => {
+              highlightNodeByName(val);
+            };
+            item.onmouseleave = () => {
+              clearHighlight();
+            };
+            item.onclick = (event) => {
+              event.stopPropagation();
+              setNodePickerValue(picker, val);
+              onSelect(val);
+              closeAllNodePickers();
+            };
+            return item;
+          };
+
+          list.appendChild(buildItem("(auto)", ""));
+          for (const name of options) {
+            list.appendChild(buildItem(name, name));
           }
 
-          walk(root, rootEntry);
-          nodeTree = rootEntry.children;
-          return nodeTree;
+          button.onclick = (event) => {
+            event.stopPropagation();
+            const wasOpen = picker.classList.contains("open");
+            closeAllNodePickers();
+            if (!wasOpen) {
+              picker.classList.add("open");
+              highlightNodeByName(picker.dataset.value || "");
+            }
+          };
+
+          picker.appendChild(button);
+          picker.appendChild(list);
+          setNodePickerValue(picker, value);
+        }
+
+        function populateNodeSelects(names) {
+          availableNodeNames = Array.isArray(names) ? names.slice() : [];
+          for (const [key, pickers] of Object.entries(nodeSelects)) {
+            pickers.forEach((picker, idx) => {
+              const value = modelProperties?.nodes?.[key]?.[idx] || "";
+              buildNodePicker(picker, availableNodeNames, value, (selected) => {
+                if (!modelProperties) return;
+                if (!modelProperties.nodes[key]) {
+                  modelProperties.nodes[key] = [];
+                }
+                modelProperties.nodes[key][idx] = selected || "";
+                persistModelProperties();
+                if (modelRoot) {
+                  buildSurfaceRefs(modelRoot);
+                }
+                updateSurfaces();
+              });
+            });
+          }
         }
 
         function clearHighlight() {
@@ -1280,73 +1815,72 @@
           return found ? best : 0;
         }
 
+        function normalizeChannelMap(raw) {
+          const parsed = raw && typeof raw === "object" ? raw : {};
+          const storedInvert = parsed.invert || {};
+          const storedInvertChannels = parsed.invertChannels || {};
+          const normalizedChannels = {};
+          for (const [key, defPair] of Object.entries(DEFAULT_CHANNELS)) {
+            const storedPair = Array.isArray(parsed.channels?.[key])
+              ? parsed.channels[key]
+              : [];
+            normalizedChannels[key] = defPair.map((defValue, index) =>
+              typeof storedPair[index] === "number" ? storedPair[index] : defValue,
+            );
+          }
+          const legacyInvert = Object.fromEntries(
+            Object.entries(storedInvert).map(([key, value]) => [
+              key,
+              [Boolean(value), Boolean(value)],
+            ]),
+          );
+          const mergedInvert = {
+            ...DEFAULT_INVERT_CHANNELS,
+            ...legacyInvert,
+            ...storedInvertChannels,
+          };
+          const normalizedInvert = {};
+          for (const [key, defPair] of Object.entries(DEFAULT_INVERT_CHANNELS)) {
+            const pair = Array.isArray(mergedInvert[key])
+              ? mergedInvert[key]
+              : defPair;
+            normalizedInvert[key] = defPair.map((defValue, index) =>
+              Boolean(pair[index] ?? defValue),
+            );
+          }
+          return {
+            channels: normalizedChannels,
+            invertChannels: normalizedInvert,
+            orderKey:
+              typeof parsed.orderKey === "string"
+                ? parsed.orderKey
+                : DEFAULT_ORDER_KEY,
+            channelCount:
+              typeof parsed.channelCount === "number"
+                ? parsed.channelCount
+                : DEFAULT_CHANNEL_COUNT,
+          };
+        }
+
         function loadChannelMap() {
           try {
             const raw = localStorage.getItem("ethosSimChannelMap");
-            if (!raw)
-              return {
-                channels: DEFAULT_CHANNELS,
-                invertChannels: DEFAULT_INVERT_CHANNELS,
-                orderKey: DEFAULT_ORDER_KEY,
-                channelCount: DEFAULT_CHANNEL_COUNT,
-              };
-            const parsed = JSON.parse(raw);
-            const storedInvert = parsed.invert || {};
-            const storedInvertChannels = parsed.invertChannels || {};
-            const normalizedChannels = {};
-            for (const [key, defPair] of Object.entries(DEFAULT_CHANNELS)) {
-              const storedPair = parsed.channels?.[key] || [];
-              normalizedChannels[key] = [
-                typeof storedPair[0] === "number" ? storedPair[0] : defPair[0],
-                typeof storedPair[1] === "number" ? storedPair[1] : defPair[1],
-              ];
-            }
-            const legacyInvert = Object.fromEntries(
-              Object.entries(storedInvert).map(([key, value]) => [
-                key,
-                [Boolean(value), Boolean(value)],
-              ]),
-            );
-            const mergedInvert = {
-              ...DEFAULT_INVERT_CHANNELS,
-              ...legacyInvert,
-              ...storedInvertChannels,
-            };
-            const normalizedInvert = {};
-            for (const [key, defPair] of Object.entries(DEFAULT_INVERT_CHANNELS)) {
-              const pair = mergedInvert[key] || defPair;
-              normalizedInvert[key] = [Boolean(pair[0]), Boolean(pair[1])];
-            }
-            return {
-              channels: normalizedChannels,
-              invertChannels: normalizedInvert,
-              orderKey:
-                typeof parsed.orderKey === "string"
-                  ? parsed.orderKey
-                  : DEFAULT_ORDER_KEY,
-              channelCount:
-                typeof parsed.channelCount === "number"
-                  ? parsed.channelCount
-                  : DEFAULT_CHANNEL_COUNT,
-            };
+            return normalizeChannelMap(raw ? JSON.parse(raw) : null);
           } catch {
-            return {
-              channels: DEFAULT_CHANNELS,
-              invertChannels: DEFAULT_INVERT_CHANNELS,
-              orderKey: DEFAULT_ORDER_KEY,
-              channelCount: DEFAULT_CHANNEL_COUNT,
-            };
+            return normalizeChannelMap(null);
           }
         }
 
         function saveChannelMap(state) {
-          localStorage.setItem("ethosSimChannelMap", JSON.stringify(state));
+          if (modelProperties) {
+            modelProperties.channelMap = state;
+            persistModelProperties();
+          } else {
+            localStorage.setItem("ethosSimChannelMap", JSON.stringify(state));
+          }
         }
 
-        const channelMap = loadChannelMap();
-        if (!localStorage.getItem("ethosSimChannelMap")) {
-          saveChannelMap(channelMap);
-        }
+        let channelMap = loadChannelMap();
 
         function applyPlaneSelector() {
           planeSelect.textContent = "";
@@ -1357,13 +1891,11 @@
             planeSelect.appendChild(option);
           }
           planeSelect.value = getPlaneSelection();
-          applyPlaneTuningControls(getActivePlane());
           planeSelect.addEventListener("change", () => {
             const nextId = planeSelect.value;
             if (!PLANE_BY_ID[nextId]) return;
             localStorage.setItem("ethosSimPlane", nextId);
             const plane = PLANE_BY_ID[nextId];
-            applyPlaneTuningControls(plane);
             if (plane.modelUrl) {
               loadModel(plane.modelUrl, plane);
             } else {
@@ -1373,15 +1905,10 @@
         }
 
         function applyMapperState() {
-          const storedCount = Number(
-            localStorage.getItem("ethosSimChannelCount") || 0,
-          );
           const persistedCount = Number.isFinite(channelMap.channelCount)
             ? channelMap.channelCount
             : DEFAULT_CHANNEL_COUNT;
-          channelDisplayCount = Number.isFinite(storedCount) && storedCount > 0
-            ? storedCount
-            : persistedCount;
+          channelDisplayCount = persistedCount;
           channelCountSelect.textContent = "";
           const countOptions = [4, 6, 8, 10, 12, 16, 24, 32];
           for (const count of countOptions) {
@@ -1391,15 +1918,11 @@
             channelCountSelect.appendChild(opt);
           }
           channelCountSelect.value = String(channelDisplayCount);
-          channelCountSelect.addEventListener("change", () => {
+          channelCountSelect.onchange = () => {
             channelDisplayCount = Number(channelCountSelect.value) || 16;
             channelMap.channelCount = channelDisplayCount;
             saveChannelMap(channelMap);
-            localStorage.setItem(
-              "ethosSimChannelCount",
-              String(channelDisplayCount),
-            );
-          });
+          };
 
           channelOrderSelect.textContent = "";
           const orderOptions = [
@@ -1413,10 +1936,10 @@
             channelOrderSelect.appendChild(opt);
           }
           channelOrderSelect.value = channelMap.orderKey || DEFAULT_ORDER_KEY;
-          channelOrderSelect.addEventListener("change", () => {
+          channelOrderSelect.onchange = () => {
             channelMap.orderKey = channelOrderSelect.value;
             saveChannelMap(channelMap);
-          });
+          };
 
           const maxChannels = getChannelCount();
           const options = [0];
@@ -1434,20 +1957,22 @@
                 select.appendChild(opt);
               }
               select.value = String(channelMap.channels[key][idx] || 0);
-              select.addEventListener("change", () => {
+              select.onchange = () => {
                 channelMap.channels[key][idx] = Number(select.value);
                 saveChannelMap(channelMap);
-              });
+              };
             });
             const invertInputs = mapperInvertChannels[key];
             invertInputs.forEach((input, idx) => {
               input.checked = !!channelMap.invertChannels[key][idx];
-              input.addEventListener("change", () => {
+              input.onchange = () => {
                 channelMap.invertChannels[key][idx] = input.checked;
                 saveChannelMap(channelMap);
-              });
+              };
             });
           }
+
+          populateNodeSelects(availableNodeNames);
         }
 
         function readChannelValue(channel) {
@@ -1488,9 +2013,16 @@
           return Math.max(-1, Math.min(1, value));
         }
 
+        function normalizeGear(value) {
+          if (value == null) return 0;
+          return Math.max(0, Math.min(1, value));
+        }
+
         function updateSurfaces() {
           const activePlane = getActivePlane();
           const tuning = getPlaneTuning(activePlane);
+          const axis = tuning.axis || {};
+          const flip = tuning.flip || {};
           const aileronPair = resolveSurfacePair(
             channelMap.channels.aileron,
             channelMap.invertChannels.aileron,
@@ -1519,69 +2051,140 @@
             1,
             0,
           );
+          const gearNoseValue = normalizeGear(
+            resolveChannelValue(
+              channelMap.channels.gearNose,
+              channelMap.invertChannels.gearNose,
+              0,
+              0,
+            ),
+          );
+          const gearLeftValue = normalizeGear(
+            resolveChannelValue(
+              channelMap.channels.gearLeft,
+              channelMap.invertChannels.gearLeft,
+              0,
+              0,
+            ),
+          );
+          const gearRightValue = normalizeGear(
+            resolveChannelValue(
+              channelMap.channels.gearRight,
+              channelMap.invertChannels.gearRight,
+              0,
+              0,
+            ),
+          );
 
           const aileronLeftValue = aileronPair.left;
           const aileronRightValue = aileronPair.right;
           const aileronMirrored = !(aileronPair.leftSet && aileronPair.rightSet);
           const elevatorLeftValue = elevatorPair.left;
           const elevatorRightValue = elevatorPair.right;
-          const rudderValue = chooseBestValue(rudderPair.left, rudderPair.right);
+          const rudderFallbackValue = chooseBestValue(rudderPair.left, rudderPair.right);
           const flapLeft = normalizeFlap(flapPair.left);
           const flapRight = normalizeFlap(flapPair.right);
 
-          const aileronValue = aileronLeftValue * (tuning.aileronSign ?? 1);
-          const aileronAxis = tuning.aileronAxis || "x";
+          const aileronLeftSign = flip.aileronLeft ? -1 : 1;
+          const aileronRightSign = flip.aileronRight ? -1 : 1;
+          const aileronLeftAxis = axis.aileronLeft || "x";
+          const aileronRightAxis = axis.aileronRight || "x";
 
           if (useFallbackSurfaces && modelRoot) {
             modelRoot.rotation.x = -chooseBestValue(elevatorLeftValue, elevatorRightValue) * 0.25;
-            modelRoot.rotation.y = rudderValue * 0.25;
+            modelRoot.rotation.y = rudderFallbackValue * 0.25;
             modelRoot.rotation.z = -chooseBestValue(aileronLeftValue, aileronRightValue) * 0.35;
             return;
           }
 
           setAxisRotation(
             surfaceRefs.aileronL,
-            aileronAxis,
-            aileronValue * DEFLECTION.aileron,
+            aileronLeftAxis,
+            aileronLeftValue * aileronLeftSign * DEFLECTION.aileron,
           );
           setAxisRotation(
             surfaceRefs.aileronR,
-            aileronAxis,
+            aileronRightAxis,
             (aileronMirrored ? -1 : 1) *
               aileronRightValue *
-              (tuning.aileronSign ?? 1) *
+              aileronRightSign *
               DEFLECTION.aileron,
           );
+          const elevatorLeftAxis = axis.elevatorLeft || "x";
+          const elevatorRightAxis = axis.elevatorRight || "x";
+          const elevatorLeftSign = flip.elevatorLeft ? -1 : 1;
+          const elevatorRightSign = flip.elevatorRight ? -1 : 1;
           setAxisRotation(
             surfaceRefs.elevatorL,
-            tuning.elevatorAxis || "x",
-            elevatorLeftValue * DEFLECTION.elevator * (tuning.elevatorSign ?? 1),
+            elevatorLeftAxis,
+            elevatorLeftValue * DEFLECTION.elevator * elevatorLeftSign,
           );
           setAxisRotation(
             surfaceRefs.elevatorR,
-            tuning.elevatorAxis || "x",
-            elevatorRightValue * DEFLECTION.elevator * (tuning.elevatorSign ?? 1),
+            elevatorRightAxis,
+            elevatorRightValue * DEFLECTION.elevator * elevatorRightSign,
           );
-          const rudderAxis = tuning.rudderAxis || "y";
-          const rudderSign = tuning.rudderSign ?? 1;
+          const rudderLeftAxis = axis.rudderLeft || "y";
+          const rudderRightAxis = axis.rudderRight || "y";
+          const rudderLeftSign = flip.rudderLeft ? -1 : 1;
+          const rudderRightSign = flip.rudderRight ? -1 : 1;
+          const useRudderRight = Math.abs(rudderPair.right) > Math.abs(rudderPair.left);
+          const rudderAxis = useRudderRight ? rudderRightAxis : rudderLeftAxis;
+          const rudderSign = useRudderRight ? rudderRightSign : rudderLeftSign;
+          const rudderValue = useRudderRight ? rudderPair.right : rudderPair.left;
           setAxisRotation(
             surfaceRefs.rudder,
             rudderAxis,
             rudderValue * DEFLECTION.rudder * rudderSign,
           );
-          const flapAxis = tuning.flapAxis || "x";
-          const flapSign = tuning.flapSign ?? 1;
-          setAxisRotation(surfaceRefs.flapL, flapAxis, flapLeft * DEFLECTION.flaps * flapSign);
-          setAxisRotation(surfaceRefs.flapR, flapAxis, flapRight * DEFLECTION.flaps * flapSign);
+          const flapLeftAxis = axis.flapsLeft || "x";
+          const flapRightAxis = axis.flapsRight || "x";
+          const flapLeftSign = flip.flapsLeft ? -1 : 1;
+          const flapRightSign = flip.flapsRight ? -1 : 1;
+          setAxisRotation(
+            surfaceRefs.flapL,
+            flapLeftAxis,
+            flapLeft * DEFLECTION.flaps * flapLeftSign,
+          );
+          setAxisRotation(
+            surfaceRefs.flapR,
+            flapRightAxis,
+            flapRight * DEFLECTION.flaps * flapRightSign,
+          );
+          const nozzlePitchAxis = axis.nozzlePitch || "z";
+          const nozzleYawAxis = axis.nozzleYaw || "y";
+          const nozzlePitchSign = flip.nozzlePitch ? -1 : 1;
+          const nozzleYawSign = flip.nozzleYaw ? -1 : 1;
           setAxisRotation(
             surfaceRefs.nozzle,
-            "z",
-            nozzlePitch * DEFLECTION.nozzlePitch,
+            nozzlePitchAxis,
+            nozzlePitch * DEFLECTION.nozzlePitch * nozzlePitchSign,
           );
           setAxisRotation(
             surfaceRefs.nozzle,
-            "y",
-            nozzleYaw * DEFLECTION.nozzleYaw,
+            nozzleYawAxis,
+            nozzleYaw * DEFLECTION.nozzleYaw * nozzleYawSign,
+          );
+          const gearNoseAxis = axis.gearNose || "x";
+          const gearLeftAxis = axis.gearLeft || "x";
+          const gearRightAxis = axis.gearRight || "x";
+          const gearNoseSign = flip.gearNose ? -1 : 1;
+          const gearLeftSign = flip.gearLeft ? -1 : 1;
+          const gearRightSign = flip.gearRight ? -1 : 1;
+          setAxisRotation(
+            surfaceRefs.gearNose,
+            gearNoseAxis,
+            gearNoseValue * DEFLECTION.gear * gearNoseSign,
+          );
+          setAxisRotation(
+            surfaceRefs.gearLeft,
+            gearLeftAxis,
+            gearLeftValue * DEFLECTION.gear * gearLeftSign,
+          );
+          setAxisRotation(
+            surfaceRefs.gearRight,
+            gearRightAxis,
+            gearRightValue * DEFLECTION.gear * gearRightSign,
           );
         }
 
@@ -1819,6 +2422,7 @@
           modelRoot = root;
           scene.add(modelRoot);
           buildSurfaceRefs(modelRoot);
+          populateNodeSelects(collectNodeNames(modelRoot));
           frameModel(modelRoot);
           const storedCamera = loadCameraState();
           if (storedCamera) {
@@ -1837,19 +2441,19 @@
           applyPlaneTexture(modelRoot, textureUrl);
           loading.style.display = "none";
           hudModel.textContent = label || "(auto)";
-          nodeList.classList.add("hidden");
-          nodeList.textContent = "";
-          nodeEntries = [];
-          nodeTree = [];
-          expandState = {};
-          activeNodeEntry = null;
           if (localAxesHelper) {
             localAxesHelper.parent?.remove(localAxesHelper);
             localAxesHelper = null;
           }
           channelList.textContent = "";
           mapperPanel.classList.add("hidden");
+          applyMapperState();
         }
+
+        document.addEventListener("click", (event) => {
+          if (event.target.closest(".node-picker")) return;
+          closeAllNodePickers();
+        });
 
         let loadToken = 0;
         let lastChannelUpdate = 0;
@@ -1861,16 +2465,28 @@
 
           const resolvedPlane =
             plane && plane.id !== "auto" ? plane : resolvePlaneByUrl(url);
+          const planeContext = resolvedPlane || getActivePlane();
+          const propertiesPromise = loadModelProperties(url, planeContext).then(
+            (props) => {
+              channelMap = props.channelMap;
+              applyPlaneTuningControls(planeContext);
+              applyMapperState();
+            },
+          );
 
           if (url === "builtin" || url === "none") {
-            useModel(buildProceduralModel(), { label: "builtin" });
+            propertiesPromise.then(() => {
+              useModel(buildProceduralModel(), { label: "builtin" });
+            });
             return;
           }
 
           const fallbackTimer = setTimeout(() => {
             if (token !== loadToken) return;
             loading.textContent = "Using built-in model.";
-            useModel(buildProceduralModel(), "builtin");
+            propertiesPromise.then(() => {
+              useModel(buildProceduralModel(), "builtin");
+            });
           }, 6000);
 
           const loader = new GLTFLoader();
@@ -1880,9 +2496,11 @@
               clearTimeout(fallbackTimer);
               if (token !== loadToken) return;
               const label = resolvedPlane?.label || url;
-              useModel(gltf.scene, {
-                label,
-                textureUrl: resolvedPlane?.textureUrl || null,
+              propertiesPromise.then(() => {
+                useModel(gltf.scene, {
+                  label,
+                  textureUrl: resolvedPlane?.textureUrl || null,
+                });
               });
             },
             null,
@@ -1891,7 +2509,9 @@
               if (token !== loadToken) return;
               console.error(err);
               loading.textContent = "Using built-in model.";
-              useModel(buildProceduralModel(), "builtin");
+              propertiesPromise.then(() => {
+                useModel(buildProceduralModel(), "builtin");
+              });
             },
           );
         }
@@ -1921,89 +2541,10 @@
         loadModel(getModelUrl(), getActivePlane());
         applyAxesMode();
 
-        function renderNodeTree(entries, depth) {
-          for (const entry of entries) {
-            const row = document.createElement("div");
-            row.className = "node-row";
-
-            const twisty = document.createElement("button");
-            twisty.type = "button";
-            twisty.className = "twisty";
-            const hasChildren = entry.children.length > 0;
-            if (!hasChildren) {
-              twisty.classList.add("hidden");
-            }
-            twisty.textContent = expandState[entry.id] ? "-" : "+";
-            twisty.addEventListener("click", (event) => {
-              event.stopPropagation();
-              if (!hasChildren) return;
-              expandState[entry.id] = !expandState[entry.id];
-              twisty.textContent = expandState[entry.id] ? "-" : "+";
-              nodeList.textContent = "";
-              renderNodeTree(nodeTree, 0);
-            });
-
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "node-button";
-            const label = document.createElement("span");
-            label.className = "node-label";
-            label.textContent = entry.name;
-            label.style.paddingLeft = `${depth * 10}px`;
-            btn.appendChild(label);
-            btn.addEventListener("click", () => {
-              for (const child of nodeList.querySelectorAll(".node-button")) {
-                child.classList.remove("active");
-              }
-              btn.classList.add("active");
-              activeNodeEntry = entry;
-              clearHighlight();
-              highlightNode(entry.node);
-            });
-            btn.addEventListener("mouseenter", () => {
-              clearHighlight();
-              highlightNode(entry.node);
-            });
-            btn.addEventListener("mouseleave", () => {
-              clearHighlight();
-              if (activeNodeEntry) {
-                highlightNode(activeNodeEntry.node);
-              }
-            });
-
-            row.appendChild(twisty);
-            row.appendChild(btn);
-            nodeList.appendChild(row);
-
-            if (hasChildren && expandState[entry.id]) {
-              renderNodeTree(entry.children, depth + 1);
-            }
-          }
-        }
-
-        dumpButton.addEventListener("click", () => {
-          if (!modelRoot) return;
-          listNodeTree(modelRoot);
-          nodeList.textContent = "";
-          clearHighlight();
-          if (!nodeTree.length) {
-            nodeList.textContent = "(no named nodes found)";
-          } else {
-            renderNodeTree(nodeTree, 0);
-          }
-          nodeList.classList.toggle("hidden");
-          if (nodeList.classList.contains("hidden")) {
-            clearHighlight();
-          }
-        });
-
         mapperButton.addEventListener("click", () => {
           mapperPanel.classList.toggle("hidden");
         });
 
-        debugButton.addEventListener("click", () => {
-          debugPanel.classList.toggle("hidden");
-        });
 
         axesToggle.addEventListener("click", () => {
           axesMode = axesMode === "corner" ? "origin" : "corner";
@@ -2061,34 +2602,7 @@
           }
         }
 
-        function updateChannelDebug() {
-          if (debugPanel.classList.contains("hidden")) return;
-          const parent = window.parent;
-          const channels = parent && parent.__ethosSimChannels;
-          const analog = parent && parent.__ethosSimAnalog;
-          const outputLen = Array.isArray(channels) ? channels.length : 0;
-          const analogLen = Array.isArray(analog) ? analog.length : 0;
-          const path = parent && parent.__ethosSimChannelsPath;
-          const age = parent && parent.__ethosSimChannelsAt
-            ? Math.round(performance.now() - parent.__ethosSimChannelsAt)
-            : null;
-          const sample = USE_OUTPUT_CHANNELS
-            ? Array.isArray(channels)
-              ? channels.slice(0, 16).join(", ")
-              : "(none)"
-            : Array.isArray(analog)
-              ? analog.slice(0, 16).join(", ")
-              : "(none)";
-          debugPanel.textContent = [
-            `source: ${USE_OUTPUT_CHANNELS ? "output" : "analog"}`,
-            `outputLen: ${outputLen} | analogLen: ${analogLen}`,
-            `path: ${USE_OUTPUT_CHANNELS ? path || "(none)" : "(disabled)"}`,
-            `ageMs: ${USE_OUTPUT_CHANNELS ? age ?? "(n/a)" : "(n/a)"}`,
-            `channels[0..15]: ${sample}`,
-          ].join("\n");
-        }
 
-        applyMapperState();
         localAxesEnabled = localStorage.getItem("ethosSimLocalAxes") === "on";
         localAxesToggle.textContent =
           `Local Axes: ${localAxesEnabled ? "On" : "Off"}`;
@@ -2110,8 +2624,6 @@
           }
 
           updateChannelList();
-          updateChannelDebug();
-
           renderer.setViewport(0, 0, container.clientWidth, container.clientHeight);
           renderer.setScissor(0, 0, container.clientWidth, container.clientHeight);
           renderer.setScissorTest(true);

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import argparse
+import json
 import mimetypes
 import os
 import ssl
@@ -50,6 +51,55 @@ class COEPRequestHandler(SimpleHTTPRequestHandler):
         else:
             self.path = path
         super().do_GET()
+
+    def do_POST(self):
+        if self.path.startswith("/api/model-properties"):
+            self._handle_model_properties()
+            return
+        self.send_error(404, "Not found")
+
+    def _handle_model_properties(self):
+        length = int(self.headers.get("Content-Length", "0"))
+        if length <= 0:
+            self.send_error(400, "Missing request body")
+            return
+        try:
+            raw = self.rfile.read(length)
+            payload = json.loads(raw.decode("utf-8"))
+        except Exception:
+            self.send_error(400, "Invalid JSON body")
+            return
+
+        model_key = payload.get("modelKey")
+        properties = payload.get("properties")
+        if not model_key or not isinstance(model_key, str):
+            self.send_error(400, "Invalid model key")
+            return
+        if not isinstance(properties, dict):
+            self.send_error(400, "Invalid properties")
+            return
+
+        safe_key = "".join(
+            ch for ch in model_key if ch.isalnum() or ch in {"-", "_", "."}
+        )
+        if safe_key != model_key:
+            self.send_error(400, "Invalid model key")
+            return
+
+        target_path = self.translate_path(
+            f"/assets/models/{safe_key}.properties.json",
+        )
+        os.makedirs(os.path.dirname(target_path), exist_ok=True)
+        with open(target_path, "w", encoding="utf-8") as handle:
+            json.dump(properties, handle, indent=2, sort_keys=True)
+
+        response = {"ok": True, "path": f"/assets/models/{safe_key}.properties.json"}
+        body = json.dumps(response).encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
 
     def _handle_api_download(self, query):
         params = parse_qs(query)

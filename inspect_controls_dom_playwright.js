@@ -1,3 +1,7 @@
+/*
+ *   Copyright (c) 2026 LexisNexis
+ *   All rights reserved.
+ */
 const { chromium } = require("playwright");
 
 const SIM_URL = process.env.ETHOS_SIM_URL || "http://localhost:8000";
