@@ -38,6 +38,12 @@
         display: flex;
         gap: 8px;
       }
+      #hud .plane-row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-top: 6px;
+      }
       #hud code {
         font-family: "SFMono-Regular", ui-monospace, Menlo, monospace;
         color: #9ad0ff;
@@ -82,7 +88,6 @@
         background: rgba(20, 30, 45, 0.9);
       }
       #plane-select {
-        margin-top: 6px;
         width: 100%;
         background: rgba(10, 20, 30, 0.8);
         color: #d7e6ff;
@@ -90,6 +95,10 @@
         border-radius: 4px;
         padding: 4px 6px;
         font-size: 11px;
+      }
+      #toggle-mapper {
+        margin-top: 0;
+        white-space: nowrap;
       }
       #channel-list {
         min-width: 220px;
@@ -100,13 +109,12 @@
         border-radius: 4px;
         font-size: 11px;
         white-space: pre;
-        display: grid;
-        grid-auto-flow: column;
-        grid-auto-columns: minmax(90px, 1fr);
+        display: flex;
         gap: 12px;
       }
       #channel-list .channel-col {
         white-space: pre;
+        flex: 1 1 0;
       }
       #channel-summary {
         font-size: 10px;
@@ -124,6 +132,8 @@
         border: 1px solid rgba(255, 255, 255, 0.12);
         border-radius: 6px;
         font-size: 11px;
+        max-height: 70vh;
+        overflow-y: auto;
       }
       #channel-mapper .mapper-grid {
         display: flex;
@@ -152,6 +162,12 @@
       .mapper-row.surface-row {
         grid-template-columns: 100px 1fr 20px;
       }
+      .channel-actions-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 6px;
+      }
       .mapper-row select,
       .mapper-row label {
         font-size: 11px;
@@ -167,6 +183,9 @@
         align-items: center;
         gap: 4px;
         flex-wrap: nowrap;
+      }
+      .channel-actions {
+        justify-content: flex-start;
       }
       .map-label {
         min-width: 48px;
@@ -257,11 +276,10 @@
     <div id="loading">Loading model...</div>
     <div id="hud">
       <div class="row">Model: <code id="hud-model">(auto)</code></div>
-      <div class="row">Type: <code id="hud-type">(unknown)</code></div>
-      <select id="plane-select" aria-label="Plane selector"></select>
-      <button id="axes-toggle" type="button">Axes: Corner</button>
-      <button id="local-axes-toggle" type="button">Local Axes: Off</button>
-      <button id="toggle-mapper" type="button">Properties</button>
+      <div class="plane-row">
+        <select id="plane-select" aria-label="Plane selector"></select>
+        <button id="toggle-mapper" type="button">Properties</button>
+      </div>
       <div id="channel-mapper" class="hidden">
         <div class="mapper-grid">
           <div class="mapper-left">
@@ -461,6 +479,12 @@
             </div>
           </div>
           <div class="mapper-right">
+            <div class="mapper-row channel-actions-row">
+              <div class="map-pair channel-actions">
+                <button id="axes-toggle" type="button">Axis: Corner</button>
+                <button id="local-axes-toggle" type="button">Local Axis: Off</button>
+              </div>
+            </div>
             <div class="mapper-row">
               <strong>Channels</strong>
               <span></span>
@@ -645,7 +669,6 @@
         const container = document.getElementById("viewer");
         const loading = document.getElementById("loading");
         const hudModel = document.getElementById("hud-model");
-        const hudType = document.getElementById("hud-type");
         const axesToggle = document.getElementById("axes-toggle");
         const localAxesToggle = document.getElementById("local-axes-toggle");
         const channelList = document.getElementById("channel-list");
@@ -771,6 +794,9 @@
         renderer.toneMappingExposure = 1.6;
         container.appendChild(renderer.domElement);
 
+        const raycaster = new THREE.Raycaster();
+        const pointer = new THREE.Vector2();
+
         const controls = new OrbitControls(camera, renderer.domElement);
         controls.enableDamping = true;
         controls.dampingFactor = 0.08;
@@ -868,7 +894,7 @@
           const isCorner = axesMode === "corner";
           axesCornerGroup.visible = isCorner;
           axesOriginGroup.visible = !isCorner;
-          axesToggle.textContent = `Axes: ${isCorner ? "Corner" : "Origin"}`;
+          axesToggle.textContent = `Axis: ${isCorner ? "Corner" : "Origin"}`;
           localStorage.setItem("ethosSimAxesMode", axesMode);
         }
 
@@ -889,6 +915,7 @@
         let lastAnalogMessageAt = 0;
         let lastAnalogCacheLength = 0;
         let availableNodeNames = [];
+        let activeNodePicker = null;
         let surfaceRefs = {
           aileronL: null,
           aileronR: null,
@@ -1495,6 +1522,16 @@
           ].some(Boolean);
         }
 
+        function findNearestNamedNode(node) {
+          let current = node;
+          while (current) {
+            const name = current.name && current.name.trim();
+            if (name) return current;
+            current = current.parent || null;
+          }
+          return null;
+        }
+
         function highlightNodeByName(name) {
           if (!modelRoot || !name) {
             clearHighlight();
@@ -1525,6 +1562,7 @@
           document.querySelectorAll(".node-picker.open").forEach((picker) => {
             picker.classList.remove("open");
           });
+          activeNodePicker = null;
           clearHighlight();
         }
 
@@ -1539,11 +1577,16 @@
         function buildNodePicker(picker, options, value, onSelect) {
           picker.textContent = "";
           picker.classList.remove("open");
+          picker.__onSelect = onSelect;
 
           const button = document.createElement("button");
           button.type = "button";
           button.className = "node-picker-button";
           button.textContent = value || "(auto)";
+          button.onfocus = () => {
+            activeNodePicker = picker;
+            highlightNodeByName(picker.dataset.value || "");
+          };
 
           const list = document.createElement("div");
           list.className = "node-picker-list";
@@ -1579,6 +1622,7 @@
             closeAllNodePickers();
             if (!wasOpen) {
               picker.classList.add("open");
+              activeNodePicker = picker;
               highlightNodeByName(picker.dataset.value || "");
             }
           };
@@ -2450,6 +2494,25 @@
           applyMapperState();
         }
 
+        renderer.domElement.addEventListener("click", (event) => {
+          if (!activeNodePicker || !modelRoot) return;
+          const rect = renderer.domElement.getBoundingClientRect();
+          const x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+          const y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+          pointer.set(x, y);
+          raycaster.setFromCamera(pointer, camera);
+          const hits = raycaster.intersectObject(modelRoot, true);
+          if (!hits.length) return;
+          const target = findNearestNamedNode(hits[0].object);
+          if (!target) return;
+          setNodePickerValue(activeNodePicker, target.name);
+          if (activeNodePicker.__onSelect) {
+            activeNodePicker.__onSelect(target.name);
+          }
+          highlightNode(target);
+          closeAllNodePickers();
+        });
+
         document.addEventListener("click", (event) => {
           if (event.target.closest(".node-picker")) return;
           closeAllNodePickers();
@@ -2516,10 +2579,6 @@
           );
         }
 
-        function updateHudType() {
-          const type = parseModelType();
-          hudType.textContent = type === null ? "(unknown)" : String(type);
-        }
 
         function resize() {
           const w = Math.max(1, container.clientWidth || 0);
@@ -2536,7 +2595,6 @@
 
         window.addEventListener("resize", resize);
         resize();
-        updateHudType();
         applyPlaneSelector();
         loadModel(getModelUrl(), getActivePlane());
         applyAxesMode();
@@ -2554,7 +2612,7 @@
         localAxesToggle.addEventListener("click", () => {
           localAxesEnabled = !localAxesEnabled;
           localAxesToggle.textContent =
-            `Local Axes: ${localAxesEnabled ? "On" : "Off"}`;
+            `Local Axis: ${localAxesEnabled ? "On" : "Off"}`;
           localStorage.setItem(
             "ethosSimLocalAxes",
             localAxesEnabled ? "on" : "off",
@@ -2593,19 +2651,21 @@
             `Detected: ${availableCount} (showing ${maxChannels}) ` +
             `| parent=${parentLen}, out=${outputLen}, msg=${cacheLen}, age=${ageMs}ms`;
           channelList.textContent = "";
-          const columnSize = 10;
-          for (let i = 0; i < lines.length; i += columnSize) {
-            const col = document.createElement("div");
-            col.className = "channel-col";
-            col.textContent = lines.slice(i, i + columnSize).join("\n");
-            channelList.appendChild(col);
-          }
+          const half = Math.ceil(lines.length / 2);
+          const left = document.createElement("div");
+          left.className = "channel-col";
+          left.textContent = lines.slice(0, half).join("\n");
+          const right = document.createElement("div");
+          right.className = "channel-col";
+          right.textContent = lines.slice(half).join("\n");
+          channelList.appendChild(left);
+          channelList.appendChild(right);
         }
 
 
         localAxesEnabled = localStorage.getItem("ethosSimLocalAxes") === "on";
         localAxesToggle.textContent =
-          `Local Axes: ${localAxesEnabled ? "On" : "Off"}`;
+          `Local Axis: ${localAxesEnabled ? "On" : "Off"}`;
 
         let lastModelType = parseModelType();
         function tick() {
@@ -2616,7 +2676,6 @@
           const currentType = parseModelType();
           if (currentType !== lastModelType) {
             lastModelType = currentType;
-            updateHudType();
             const activePlane = getActivePlane();
             if (activePlane.id === "auto") {
               loadModel(getModelUrl(), activePlane);
