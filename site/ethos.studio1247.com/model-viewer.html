@@ -476,6 +476,7 @@
           raw: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
         };
         const DEFAULT_ORDER_KEY = "aetr";
+        const DEFAULT_CHANNEL_COUNT = 16;
         const DEFAULT_INVERT_CHANNELS = {
           aileron: [false, false],
           elevator: [false, false],
@@ -1287,32 +1288,53 @@
                 channels: DEFAULT_CHANNELS,
                 invertChannels: DEFAULT_INVERT_CHANNELS,
                 orderKey: DEFAULT_ORDER_KEY,
+                channelCount: DEFAULT_CHANNEL_COUNT,
               };
             const parsed = JSON.parse(raw);
             const storedInvert = parsed.invert || {};
             const storedInvertChannels = parsed.invertChannels || {};
+            const normalizedChannels = {};
+            for (const [key, defPair] of Object.entries(DEFAULT_CHANNELS)) {
+              const storedPair = parsed.channels?.[key] || [];
+              normalizedChannels[key] = [
+                typeof storedPair[0] === "number" ? storedPair[0] : defPair[0],
+                typeof storedPair[1] === "number" ? storedPair[1] : defPair[1],
+              ];
+            }
+            const legacyInvert = Object.fromEntries(
+              Object.entries(storedInvert).map(([key, value]) => [
+                key,
+                [Boolean(value), Boolean(value)],
+              ]),
+            );
+            const mergedInvert = {
+              ...DEFAULT_INVERT_CHANNELS,
+              ...legacyInvert,
+              ...storedInvertChannels,
+            };
+            const normalizedInvert = {};
+            for (const [key, defPair] of Object.entries(DEFAULT_INVERT_CHANNELS)) {
+              const pair = mergedInvert[key] || defPair;
+              normalizedInvert[key] = [Boolean(pair[0]), Boolean(pair[1])];
+            }
             return {
-              channels: { ...DEFAULT_CHANNELS, ...parsed.channels },
-              invertChannels: {
-                ...DEFAULT_INVERT_CHANNELS,
-                ...Object.fromEntries(
-                  Object.entries(storedInvert).map(([key, value]) => [
-                    key,
-                    [Boolean(value), Boolean(value)],
-                  ]),
-                ),
-                ...storedInvertChannels,
-              },
+              channels: normalizedChannels,
+              invertChannels: normalizedInvert,
               orderKey:
                 typeof parsed.orderKey === "string"
                   ? parsed.orderKey
                   : DEFAULT_ORDER_KEY,
+              channelCount:
+                typeof parsed.channelCount === "number"
+                  ? parsed.channelCount
+                  : DEFAULT_CHANNEL_COUNT,
             };
           } catch {
             return {
               channels: DEFAULT_CHANNELS,
               invertChannels: DEFAULT_INVERT_CHANNELS,
               orderKey: DEFAULT_ORDER_KEY,
+              channelCount: DEFAULT_CHANNEL_COUNT,
             };
           }
         }
@@ -1322,6 +1344,9 @@
         }
 
         const channelMap = loadChannelMap();
+        if (!localStorage.getItem("ethosSimChannelMap")) {
+          saveChannelMap(channelMap);
+        }
 
         function applyPlaneSelector() {
           planeSelect.textContent = "";
@@ -1349,11 +1374,14 @@
 
         function applyMapperState() {
           const storedCount = Number(
-            localStorage.getItem("ethosSimChannelCount") || 16,
+            localStorage.getItem("ethosSimChannelCount") || 0,
           );
-          channelDisplayCount = Number.isFinite(storedCount)
+          const persistedCount = Number.isFinite(channelMap.channelCount)
+            ? channelMap.channelCount
+            : DEFAULT_CHANNEL_COUNT;
+          channelDisplayCount = Number.isFinite(storedCount) && storedCount > 0
             ? storedCount
-            : 16;
+            : persistedCount;
           channelCountSelect.textContent = "";
           const countOptions = [4, 6, 8, 10, 12, 16, 24, 32];
           for (const count of countOptions) {
@@ -1365,6 +1393,8 @@
           channelCountSelect.value = String(channelDisplayCount);
           channelCountSelect.addEventListener("change", () => {
             channelDisplayCount = Number(channelCountSelect.value) || 16;
+            channelMap.channelCount = channelDisplayCount;
+            saveChannelMap(channelMap);
             localStorage.setItem(
               "ethosSimChannelCount",
               String(channelDisplayCount),

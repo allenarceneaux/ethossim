@@ -198,6 +198,108 @@ def cylinder_mesh(radius, length, segments=12, origin=(0.0, 0.0, 0.0)):
     return positions, normals, uvs, indices
 
 
+def cylinder_axis_x_mesh(radius, length, segments=16, origin=(0.0, 0.0, 0.0), cap_ends=True):
+    ox, oy, oz = origin
+    x_left = ox - length / 2
+    x_right = ox + length / 2
+    positions = []
+    normals = []
+    uvs = []
+    indices = []
+
+    ring_left = []
+    ring_right = []
+    for i in range(segments):
+        angle = (i / segments) * math.tau
+        y = math.cos(angle) * radius
+        z = math.sin(angle) * radius
+        ring_left.append((x_left, oy + y, oz + z))
+        ring_right.append((x_right, oy + y, oz + z))
+
+    for i in range(segments):
+        n = (i + 1) % segments
+        v0 = ring_left[i]
+        v1 = ring_right[i]
+        v2 = ring_right[n]
+        v3 = ring_left[n]
+        base = len(positions) // 3
+        positions.extend(v0 + v1 + v2 + v3)
+
+        y0 = v0[1] - oy
+        z0 = v0[2] - oz
+        y1 = v3[1] - oy
+        z1 = v3[2] - oz
+        n0 = (0, y0 / radius if radius else 0, z0 / radius if radius else 0)
+        n1 = (0, y1 / radius if radius else 0, z1 / radius if radius else 0)
+        normals.extend(n0 + n0 + n1 + n1)
+
+        u0 = i / segments
+        u1 = (i + 1) / segments
+        uvs.extend([u0, 0, u0, 1, u1, 1, u1, 0])
+        indices.extend([base, base + 1, base + 2, base, base + 2, base + 3])
+
+    if cap_ends:
+        base_left = len(positions) // 3
+        positions.extend([x_left, oy, oz])
+        normals.extend([-1, 0, 0])
+        uvs.extend([0.5, 0.5])
+        for i in range(segments):
+            v = ring_left[i]
+            positions.extend(v)
+            normals.extend([-1, 0, 0])
+            uvs.extend([0.5, 0.5])
+        for i in range(segments):
+            i1 = base_left + 1 + i
+            i2 = base_left + 1 + ((i + 1) % segments)
+            indices.extend([base_left, i2, i1])
+
+        base_right = len(positions) // 3
+        positions.extend([x_right, oy, oz])
+        normals.extend([1, 0, 0])
+        uvs.extend([0.5, 0.5])
+        for i in range(segments):
+            v = ring_right[i]
+            positions.extend(v)
+            normals.extend([1, 0, 0])
+            uvs.extend([0.5, 0.5])
+        for i in range(segments):
+            i1 = base_right + 1 + i
+            i2 = base_right + 1 + ((i + 1) % segments)
+            indices.extend([base_right, i1, i2])
+
+    return positions, normals, uvs, indices
+
+
+def cone_axis_x_mesh(radius, length, segments=16, origin=(0.0, 0.0, 0.0)):
+    ox, oy, oz = origin
+    tip = (ox + length / 2, oy, oz)
+    base_x = ox - length / 2
+    positions = []
+    normals = []
+    uvs = []
+    indices = []
+    for i in range(segments + 1):
+        angle = (i / segments) * math.tau
+        y = math.cos(angle) * radius
+        z = math.sin(angle) * radius
+        positions.extend([tip[0], tip[1], tip[2]])
+        positions.extend([base_x, oy + y, oz + z])
+        nx = 0
+        ny = y / radius if radius else 0
+        nz = z / radius if radius else 0
+        normals.extend([nx, ny, nz])
+        normals.extend([nx, ny, nz])
+        uvs.extend([i / segments, 0])
+        uvs.extend([i / segments, 1])
+    for i in range(segments):
+        a = i * 2
+        b = a + 1
+        c = a + 2
+        d = a + 3
+        indices.extend([a, b, d, a, d, c])
+    return positions, normals, uvs, indices
+
+
 def euler_to_quat(rx, ry, rz):
     cx = math.cos(rx * 0.5)
     sx = math.sin(rx * 0.5)
@@ -280,6 +382,65 @@ def wing_panel_mesh(
     return positions, normals, uvs, indices
 
 
+def vertical_fin_mesh(
+    height,
+    root_chord,
+    tip_chord,
+    thickness,
+    sweep,
+    origin=(0.0, 0.0, 0.0),
+):
+    ox, oy, oz = origin
+    y_root = oy
+    y_tip = oy + height
+
+    x_root_le = ox
+    x_root_te = ox - root_chord
+    x_tip_le = ox + sweep
+    x_tip_te = x_tip_le - tip_chord
+
+    t = thickness / 2
+
+    root_le_left = (x_root_le, y_root, oz + t)
+    root_te_left = (x_root_te, y_root, oz + t)
+    tip_le_left = (x_tip_le, y_tip, oz + t)
+    tip_te_left = (x_tip_te, y_tip, oz + t)
+
+    root_le_right = (x_root_le, y_root, oz - t)
+    root_te_right = (x_root_te, y_root, oz - t)
+    tip_le_right = (x_tip_le, y_tip, oz - t)
+    tip_te_right = (x_tip_te, y_tip, oz - t)
+
+    positions = []
+    normals = []
+    uvs = []
+    indices = []
+
+    def add_face(v0, v1, v2, v3):
+        base = len(positions) // 3
+        vx0 = (v1[0] - v0[0], v1[1] - v0[1], v1[2] - v0[2])
+        vx1 = (v2[0] - v0[0], v2[1] - v0[1], v2[2] - v0[2])
+        nx = vx0[1] * vx1[2] - vx0[2] * vx1[1]
+        ny = vx0[2] * vx1[0] - vx0[0] * vx1[2]
+        nz = vx0[0] * vx1[1] - vx0[1] * vx1[0]
+        length = math.sqrt(nx * nx + ny * ny + nz * nz) or 1.0
+        normal = (nx / length, ny / length, nz / length)
+        for v in (v0, v1, v2, v3):
+            positions.extend(v)
+            normals.extend(normal)
+        uvs.extend([0, 0, 1, 0, 1, 1, 0, 1])
+        indices.extend([base, base + 1, base + 2, base, base + 2, base + 3])
+
+    add_face(root_le_left, tip_le_left, tip_te_left, root_te_left)
+    add_face(root_te_right, tip_te_right, tip_le_right, root_le_right)
+    add_face(root_le_left, root_le_right, tip_le_right, tip_le_left)
+    add_face(root_te_left, tip_te_left, tip_te_right, root_te_right)
+    add_face(root_le_left, root_te_left, root_te_right, root_le_right)
+    add_face(tip_le_left, tip_le_right, tip_te_right, tip_te_left)
+
+    return positions, normals, uvs, indices
+
+
 def add_mesh(gltf, buffer, buffer_views, accessors, material_index, geom):
     positions, normals, uvs, indices = geom
     pos_view = add_buffer_view(buffer, pack_floats(positions), 34962)
@@ -347,23 +508,24 @@ def build():
     tex_front = add_image("ares_front", "ares-front.jpg")
     tex_ortho = add_image("ares_ortho", "ares-ortho.jpg")
 
-    def add_material(name, tex_index):
-        gltf["materials"].append(
-            {
-                "name": name,
-                "pbrMetallicRoughness": {
-                    "baseColorTexture": {"index": tex_index},
-                    "metallicFactor": 0.1,
-                    "roughnessFactor": 0.8,
-                },
-            }
-        )
+    def add_material(name, tex_index, double_sided=False):
+        material = {
+            "name": name,
+            "pbrMetallicRoughness": {
+                "baseColorTexture": {"index": tex_index},
+                "metallicFactor": 0.1,
+                "roughnessFactor": 0.8,
+            },
+        }
+        if double_sided:
+            material["doubleSided"] = True
+        gltf["materials"].append(material)
         return len(gltf["materials"]) - 1
 
-    mat_side = add_material("ares_side", tex_side)
-    mat_top = add_material("ares_top", tex_top)
-    mat_front = add_material("ares_front", tex_front)
-    mat_ortho = add_material("ares_ortho", tex_ortho)
+    mat_side = add_material("ares_side", tex_side, double_sided=True)
+    mat_top = add_material("ares_top", tex_top, double_sided=True)
+    mat_front = add_material("ares_front", tex_front, double_sided=True)
+    mat_ortho = add_material("ares_ortho", tex_ortho, double_sided=True)
 
     buffer = bytearray()
     buffer_views = gltf["bufferViews"]
@@ -373,22 +535,14 @@ def build():
     length = 1.4
     span = 1.156
 
-    fuselage_front = tapered_box_mesh(
-        0.28, 0.12, 0.16, 0.10, 0.14, origin=(0.56, 0.02, 0.0)
-    )
-    fuselage_mid = tapered_box_mesh(
-        0.62, 0.18, 0.20, 0.16, 0.18, origin=(0.15, 0.0, 0.0)
-    )
-    fuselage_tail = tapered_box_mesh(
-        0.38, 0.20, 0.13, 0.18, 0.12, origin=(-0.28, 0.01, 0.0)
-    )
-    fuselage_boat = tapered_box_mesh(
-        0.18, 0.12, 0.09, 0.12, 0.10, origin=(-0.53, 0.01, 0.0)
-    )
+    fuselage_front = cone_axis_x_mesh(0.10, 0.28, segments=18, origin=(0.60, 0.0, 0.0))
+    fuselage_mid = cylinder_axis_x_mesh(0.10, 0.62, segments=20, origin=(0.15, 0.0, 0.0))
+    fuselage_tail = cylinder_axis_x_mesh(0.09, 0.38, segments=18, origin=(-0.28, 0.0, 0.0))
+    fuselage_boat = cylinder_axis_x_mesh(0.07, 0.18, segments=16, origin=(-0.53, 0.0, 0.0))
 
     wing_left = wing_panel_mesh(
-        root_chord=0.46,
-        tip_chord=0.24,
+        root_chord=0.28,
+        tip_chord=0.16,
         span=0.56,
         thickness=0.03,
         sweep=-0.12,
@@ -397,8 +551,8 @@ def build():
         side=1.0,
     )
     wing_right = wing_panel_mesh(
-        root_chord=0.46,
-        tip_chord=0.24,
+        root_chord=0.28,
+        tip_chord=0.16,
         span=0.56,
         thickness=0.03,
         sweep=-0.12,
@@ -408,33 +562,38 @@ def build():
     )
 
     tail_left = wing_panel_mesh(
-        root_chord=0.22,
-        tip_chord=0.14,
+        root_chord=0.12,
+        tip_chord=0.08,
         span=0.22,
         thickness=0.02,
-        sweep=-0.05,
+        sweep=-0.02,
         dihedral_deg=3,
         origin=(-0.52, 0.02, 0.0),
         side=1.0,
     )
     tail_right = wing_panel_mesh(
-        root_chord=0.22,
-        tip_chord=0.14,
+        root_chord=0.12,
+        tip_chord=0.08,
         span=0.22,
         thickness=0.02,
-        sweep=-0.05,
+        sweep=-0.02,
         dihedral_deg=3,
         origin=(-0.52, 0.02, 0.0),
         side=-1.0,
     )
 
-    fin = tapered_box_mesh(
-        0.22, 0.03, 0.02, 0.22, 0.14, origin=(-0.58, 0.15, 0.0)
+    fin = vertical_fin_mesh(
+        height=0.20,
+        root_chord=0.18,
+        tip_chord=0.08,
+        thickness=0.02,
+        sweep=-0.06,
+        origin=(-0.55, 0.0, 0.0),
     )
 
-    aileron = box_mesh(0.12, 0.012, 0.20, origin=(0.0, 0.0, 0.0))
-    flap = box_mesh(0.14, 0.012, 0.20, origin=(0.0, 0.0, 0.0))
-    elevator = box_mesh(0.11, 0.012, 0.16, origin=(0.0, 0.0, 0.0))
+    aileron = box_mesh(0.12, 0.012, 0.28, origin=(0.0, 0.0, 0.0))
+    flap = box_mesh(0.14, 0.012, 0.28, origin=(0.0, 0.0, 0.0))
+    elevator = box_mesh(0.11, 0.012, 0.22, origin=(0.0, 0.0, 0.0))
     rudder = box_mesh(0.08, 0.20, 0.02, origin=(0.0, 0.0, 0.0))
     nozzle = cylinder_mesh(0.055, 0.08, segments=14, origin=(0.0, 0.0, 0.0))
 
@@ -490,37 +649,45 @@ def build():
 
     # Control surfaces (left = +Z) with hinge pivots
     wing_sweep_angle = math.atan2(-0.12, 0.56)
+    wing_span = 0.56
+    x_root_te = 0.18 - 0.28
+    x_tip_te = (0.18 - 0.12) - 0.16
+
+    def trailing_edge_x(z):
+        t = min(1.0, max(0.0, z / wing_span))
+        return x_root_te + (x_tip_te - x_root_te) * t
+
+    flap_center_z = 0.14
+    aileron_center_z = 0.42
+    flap_te_x = trailing_edge_x(flap_center_z)
+    aileron_te_x = trailing_edge_x(aileron_center_z)
     add_pivot_node(
         "aileron_l",
         aileron_mesh,
-        (-0.08, 0.015, 0.42),
+        (aileron_te_x, 0.015, aileron_center_z),
         (-0.06, 0.015, 0.0),
-        (0.0, -wing_sweep_angle, 0.0),
     )
     add_pivot_node(
         "aileron_r",
         aileron_mesh,
-        (-0.08, 0.015, -0.42),
+        (aileron_te_x, 0.015, -aileron_center_z),
         (-0.06, 0.015, 0.0),
-        (0.0, wing_sweep_angle, 0.0),
     )
     add_pivot_node(
         "flap_l",
         flap_mesh,
-        (-0.10, 0.015, 0.18),
+        (flap_te_x, 0.015, flap_center_z),
         (-0.07, 0.015, 0.0),
-        (0.0, -wing_sweep_angle, 0.0),
     )
     add_pivot_node(
         "flap_r",
         flap_mesh,
-        (-0.10, 0.015, -0.18),
+        (flap_te_x, 0.015, -flap_center_z),
         (-0.07, 0.015, 0.0),
-        (0.0, wing_sweep_angle, 0.0),
     )
-    add_pivot_node("elevator_l", elevator_mesh, (-0.64, 0.03, 0.14), (-0.055, 0.0, 0.0))
-    add_pivot_node("elevator_r", elevator_mesh, (-0.64, 0.03, -0.14), (-0.055, 0.0, 0.0))
-    add_pivot_node("rudder", rudder_mesh, (-0.62, 0.18, 0.0), (-0.04, 0.0, 0.0))
+    add_pivot_node("elevator_l", elevator_mesh, (-0.62, 0.03, 0.11), (-0.055, 0.0, 0.0))
+    add_pivot_node("elevator_r", elevator_mesh, (-0.62, 0.03, -0.11), (-0.055, 0.0, 0.0))
+    add_pivot_node("rudder", rudder_mesh, (-0.62, 0.10, 0.0), (-0.04, 0.0, 0.0))
     add_pivot_node("nozzle", nozzle_mesh, (-0.66, 0.02, 0.0), (-0.06, 0.0, 0.0))
 
     gltf["buffers"][0]["byteLength"] = len(buffer)
