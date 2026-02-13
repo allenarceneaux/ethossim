@@ -696,9 +696,9 @@
           flapL: ["flap_l", "flapl", "left_flap", "flap-left", "~cs_lmf"],
           flapR: ["flap_r", "flapr", "right_flap", "flap-right", "~cs_rmf"],
           nozzle: ["nozzle", "vector", "thrust_vector", "tv_nozzle", "~cs_nozzle"],
-          gearNose: ["gear_nose", "nose_gear", "nosewheel", "gear-front"],
-          gearLeft: ["gear_left", "left_gear", "left_wheel", "gear-l"],
-          gearRight: ["gear_right", "right_gear", "right_wheel", "gear-r"],
+          gearNose: ["gear_nose", "nose_gear", "nosewheel", "gear-front", "~cs_ng"],
+          gearLeft: ["gear_left", "left_gear", "left_wheel", "gear-l", "~cs_lg"],
+          gearRight: ["gear_right", "right_gear", "right_wheel", "gear-r", "~cs_rg"],
         };
 
         const DEG = Math.PI / 180;
@@ -1029,6 +1029,7 @@
 
         function getDefaultModelProperties(plane) {
           const channelDefaults = loadChannelMap();
+          const gearNoseAxis = plane.id === "ares" ? "z" : "x";
           return {
             channelMap: channelDefaults,
             axis: {
@@ -1042,7 +1043,7 @@
               flapsRight: plane.flapAxis || "x",
               nozzlePitch: "z",
               nozzleYaw: "y",
-              gearNose: "x",
+              gearNose: gearNoseAxis,
               gearLeft: "x",
               gearRight: "x",
             },
@@ -2106,7 +2107,8 @@
 
         function normalizeGear(value) {
           if (value == null) return 0;
-          return Math.max(0, Math.min(1, value));
+          const normalized = (value + 1) / 2;
+          return Math.max(0, Math.min(1, normalized));
         }
 
         function updateSurfaces() {
@@ -2181,7 +2183,9 @@
           const aileronLeftAxis = axis.aileronLeft || "x";
           const aileronRightAxis = axis.aileronRight || "x";
 
-          if (useFallbackSurfaces && modelRoot) {
+          const hasGearRefs =
+            surfaceRefs.gearNose || surfaceRefs.gearLeft || surfaceRefs.gearRight;
+          if (useFallbackSurfaces && modelRoot && !hasGearRefs) {
             modelRoot.rotation.x = -chooseBestValue(elevatorLeftValue, elevatorRightValue) * 0.25;
             modelRoot.rotation.y = rudderFallbackValue * 0.25;
             modelRoot.rotation.z = -chooseBestValue(aileronLeftValue, aileronRightValue) * 0.35;
@@ -2718,7 +2722,7 @@
               continue;
             }
             const value = readChannel(ch);
-            const scaled = Math.round(value * 100) / 100;
+            const scaled = Math.round(value * 100);
             lines.push(`CH${ch}: ${scaled}`);
           }
           const parentLen = getParentAnalogLength();

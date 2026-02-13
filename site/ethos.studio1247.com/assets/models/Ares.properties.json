@@ -7,7 +7,7 @@
     "flapsLeft": "z",
     "flapsRight": "z",
     "gearLeft": "x",
-    "gearNose": "x",
+    "gearNose": "z",
     "gearRight": "x",
     "nozzlePitch": "z",
     "nozzleYaw": "y",
@@ -30,13 +30,13 @@
         9
       ],
       "gearLeft": [
-        0
+        10
       ],
       "gearNose": [
-        0
+        10
       ],
       "gearRight": [
-        0
+        10
       ],
       "nozzle": [
         11,
@@ -87,7 +87,7 @@
     "elevatorRight": false,
     "flapsLeft": false,
     "flapsRight": false,
-    "gearLeft": false,
+    "gearLeft": true,
     "gearNose": false,
     "gearRight": false,
     "nozzlePitch": false,
