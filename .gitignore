@@ -1,3 +1,12 @@
 # macOS system files
 .DS_Store
 **/.DS_Store
+
+# Python virtual environment
+.venv/
+venv/
+env/
+ENV/
+
+# Large zip files (over 100MB)
+sdcard_X20PROAW.zip
