@@ -8,5 +8,5 @@ venv/
 env/
 ENV/
 
-# Large zip files (over 100MB)
-sdcard_X20PROAW.zip
+# Large zip files - uncompressed versions
+*_uncompressed.zip
